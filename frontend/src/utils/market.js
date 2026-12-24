@@ -10,7 +10,8 @@ const KEY = 'foodsavo_market';
 export const KG_PER_LB = 0.45359237;
 
 export const getMarket = () => {
-  try { return localStorage.getItem(KEY) === 'IN' ? 'IN' : 'US'; } catch (e) { return 'US'; }
+  // FoodFlow AI edition is India-only: India unless the signed-in account is a US one
+  try { return localStorage.getItem(KEY) === 'US' ? 'US' : 'IN'; } catch (e) { return 'IN'; }
 };
 export const setMarket = (m) => {
   try { localStorage.setItem(KEY, m === 'IN' ? 'IN' : 'US'); } catch (e) { /* storage unavailable */ }

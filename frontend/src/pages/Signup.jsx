@@ -19,7 +19,7 @@ export default function Signup() {
   const [formData, setFormData] = useState({
     email: '', password: '', full_name: '', business_name: '', business_type: '', location_count: 1,
     // Chosen once here; it sets the currency, units, holidays and plan prices for the account
-    country: params.get('market') === 'IN' ? 'IN' : 'US',
+    country: 'IN',
   });
   const isIndia = formData.country === 'IN';
 
@@ -159,22 +159,6 @@ export default function Signup() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Market: picked once, at signup */}
-            <div>
-              <span className={labelCls}>Where is your restaurant?</span>
-              <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Country">
-                {[['US', 'United States', '$ · lb · oz'], ['IN', 'India', '₹ · kg · litres']].map(([code, label, hint]) => (
-                  <button key={code} type="button" role="radio" aria-checked={formData.country === code}
-                    onClick={() => setFormData(prev => ({ ...prev, country: code }))}
-                    className={`text-left rounded-xl border-2 px-3 py-2 transition-all ${formData.country === code ? 'border-brand-500 bg-orange-50' : 'border-stone-200 bg-white hover:border-stone-300'}`}>
-                    <span className="block text-sm font-bold text-stone-800">{label}</span>
-                    <span className="block text-xs text-stone-500">{hint}</span>
-                  </button>
-                ))}
-              </div>
-              <p className="mt-1.5 text-xs text-stone-400">This sets your currency, units and plan prices. It can't be changed later.</p>
-            </div>
-
             {/* Full Name */}
             <div>
               <label className={labelCls + ' flex items-center gap-1.5'}><User className="w-3 h-3" /> Full Name</label>

@@ -298,8 +298,12 @@ def forecast_job(job_id: int, current_user: User = Depends(CurrentUser()), db: S
 
 def _generate(db: Session, current_user: User, req: GenerateRequest) -> dict:
     loc = get_location_or_404(db, current_user, req.location_id)
+    # Forecast from today, so the morning prep list has a forecast for the day it is cooked for. Any sales already
+    # entered for today are left out of training (a part-day would look like a slow day).
+    start = local_today(loc.timezone)
     sales = _sales_frame(db, current_user.organization_id, loc.id)
-    start = local_today(loc.timezone) + timedelta(days=1)
+    if not sales.empty:
+        sales = sales[sales["sale_date"] < start]
     horizon_end = start + timedelta(days=req.horizon_days + 14)
     ctx = build_context(db, current_user.organization_id, loc.id, start, horizon_end, include_weather=True,
                         include_service_levels=True)
@@ -506,7 +510,7 @@ def get_forecasts(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
     loc = get_location_or_404(db, current_user, location_id)
-    start = start or (local_today(loc.timezone) + timedelta(days=1))
+    start = start or local_today(loc.timezone)       # today first: the morning prep list is made from it
     end = start + timedelta(days=min(max(days, 1), 30) - 1)
     mix = location_mix(db, current_user.organization_id, location_id, local_today(loc.timezone))
     from app.channel_mix import model_shares, share_for_day
