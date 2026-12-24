@@ -1,0 +1,64 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pizza base/crust -->
+  <circle cx="120" cy="120" r="100" fill="#D4A574"/>
+  <path d="M 20 120 A 100 100 0 0 1 220 120" fill="#E8B88A" opacity="0.4"/>
+  
+  <!-- Cheese base -->
+  <circle cx="120" cy="120" r="95" fill="#FDB913"/>
+  
+  <!-- Tomato sauce under cheese -->
+  <circle cx="120" cy="120" r="88" fill="#D32F2F" opacity="0.3"/>
+  
+  <!-- Pepperoni circles -->
+  <circle cx="90" cy="80" r="12" fill="#C1272D"/>
+  <circle cx="90" cy="80" r="10" fill="#E53935"/>
+  <circle cx="90" cy="80" r="3" fill="#B71C1C" opacity="0.6"/>
+  
+  <circle cx="150" cy="90" r="12" fill="#C1272D"/>
+  <circle cx="150" cy="90" r="10" fill="#E53935"/>
+  <circle cx="150" cy="90" r="3" fill="#B71C1C" opacity="0.6"/>
+  
+  <circle cx="120" cy="100" r="13" fill="#C1272D"/>
+  <circle cx="120" cy="100" r="11" fill="#E53935"/>
+  <circle cx="120" cy="100" r="3" fill="#B71C1C" opacity="0.6"/>
+  
+  <circle cx="75" cy="130" r="12" fill="#C1272D"/>
+  <circle cx="75" cy="130" r="10" fill="#E53935"/>
+  <circle cx="75" cy="130" r="3" fill="#B71C1C" opacity="0.6"/>
+  
+  <circle cx="170" cy="125" r="12" fill="#C1272D"/>
+  <circle cx="170" cy="125" r="10" fill="#E53935"/>
+  <circle cx="170" cy="125" r="3" fill="#B71C1C" opacity="0.6"/>
+  
+  <circle cx="120" cy="140" r="13" fill="#C1272D"/>
+  <circle cx="120" cy="140" r="11" fill="#E53935"/>
+  <circle cx="120" cy="140" r="3" fill="#B71C1C" opacity="0.6"/>
+  
+  <!-- Mushrooms -->
+  <ellipse cx="110" cy="70" rx="7" ry="9" fill="#8B7355"/>
+  <circle cx="110" cy="68" r="5" fill="#A0826D"/>
+  
+  <ellipse cx="145" cy="140" rx="7" ry="9" fill="#8B7355"/>
+  <circle cx="145" cy="138" r="5" fill="#A0826D"/>
+  
+  <!-- Basil leaves -->
+  <ellipse cx="100" cy="115" rx="8" ry="6" fill="#4CAF50" transform="rotate(-25 100 115)"/>
+  <ellipse cx="140" cy="110" rx="8" ry="6" fill="#4CAF50" transform="rotate(30 140 110)"/>
+  <ellipse cx="130" cy="150" rx="8" ry="6" fill="#4CAF50" transform="rotate(-15 130 150)"/>
+  
+  <!-- Cheese strings/drip -->
+  <path d="M 95 85 Q 92 100 95 115" stroke="#FDB913" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M 145 95 Q 148 110 145 125" stroke="#FDB913" stroke-width="3" fill="none" opacity="0.6"/>
+  
+  <!-- Slice cut lines -->
+  <line x1="120" y1="20" x2="120" y2="220" stroke="#C39A6B" stroke-width="2" opacity="0.3"/>
+  <line x1="40" y1="120" x2="200" y2="120" stroke="#C39A6B" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Cheese texture -->
+  <circle cx="85" cy="110" r="2" fill="#F5DEB3" opacity="0.4"/>
+  <circle cx="155" cy="95" r="2" fill="#F5DEB3" opacity="0.4"/>
+  <circle cx="120" cy="155" r="2" fill="#F5DEB3" opacity="0.4"/>
+  
+  <!-- Shadow -->
+  <ellipse cx="120" cy="225" rx="100" ry="12" fill="#000" opacity="0.1"/>
+</svg>

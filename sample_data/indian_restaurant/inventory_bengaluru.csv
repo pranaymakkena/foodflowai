@@ -1,0 +1,33 @@
+name,unit,current_stock,reorder_level,avg_daily_usage,unit_cost,supplier
+Atta (Wheat Flour),kg,89.57,62.77,13.949,40,Wholesale Market
+Basmati Rice,kg,71.56,142.8,31.732,110,Wholesale Market
+Biryani Masala,kg,13.87,7.34,1.631,700,Wholesale Market
+Black Lentils (Urad),kg,38.04,28.43,6.317,130,Wholesale Market
+Butter,kg,20.45,13.55,5.418,520,Dairy Supplier
+Cashew Nuts,kg,5.53,4.06,0.902,900,Wholesale Market
+Chicken (bone-in),kg,121.94,57.73,23.09,220,Meat Supplier
+Chicken (boneless),kg,34.27,26.12,10.448,320,Meat Supplier
+Chickpeas (Chole),kg,36.59,18.72,4.161,100,Wholesale Market
+Chole Masala,kg,2.56,1.5,0.333,600,Wholesale Market
+Cooking Oil,l,105.03,64.39,14.31,150,Wholesale Market
+Cream,l,25.44,15.04,6.017,220,Dairy Supplier
+Curd (Yogurt),kg,174.71,62.51,25.002,70,Dairy Supplier
+Dosa Batter,kg,73.48,35.99,14.394,60,Batter Supplier
+Garam Masala,kg,3.2,2.26,0.502,600,Wholesale Market
+Ghee,kg,16.02,8.75,3.501,600,Dairy Supplier
+Ginger-Garlic Paste,kg,35.8,18.17,4.039,150,Wholesale Market
+Green Peas,kg,7.75,3.06,1.222,80,Vegetable Mandi
+Idli Batter,kg,66.01,25.57,10.228,60,Batter Supplier
+Khoya (Mawa),kg,10.98,4.99,1.996,400,Dairy Supplier
+Maida (Refined Flour),kg,208.95,126.06,28.013,45,Wholesale Market
+Milk,l,73.87,59.86,23.943,56,Dairy Supplier
+Mint Leaves,kg,2.66,1.44,0.577,100,Vegetable Mandi
+Mixed Vegetables,kg,69.05,39.67,15.869,50,Vegetable Mandi
+Onion,kg,102.51,63.67,25.466,35,Vegetable Mandi
+Paneer,kg,20.24,27.13,10.854,340,Dairy Supplier
+Potato,kg,111.98,47.12,18.848,30,Vegetable Mandi
+Rajma,kg,5.93,3.42,0.761,140,Wholesale Market
+Sugar,kg,42.14,25.07,5.572,45,Wholesale Market
+Tea Leaves,kg,3.14,2.72,0.605,400,Wholesale Market
+Tomato,kg,97.46,58.53,23.41,30,Vegetable Mandi
+Toor Dal,kg,15.31,13.09,2.909,150,Wholesale Market

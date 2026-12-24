@@ -1,0 +1,48 @@
+<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bun Top -->
+  <ellipse cx="100" cy="60" rx="55" ry="35" fill="#D4A574"/>
+  <path d="M 45 60 Q 45 40 100 40 Q 155 40 155 60" fill="#E8B88A"/>
+  
+  <!-- Sesame seeds -->
+  <circle cx="75" cy="50" r="3" fill="#F5DEB3"/>
+  <circle cx="95" cy="45" r="3" fill="#F5DEB3"/>
+  <circle cx="115" cy="48" r="3" fill="#F5DEB3"/>
+  <circle cx="130" cy="55" r="3" fill="#F5DEB3"/>
+  <circle cx="85" cy="65" r="2.5" fill="#F5DEB3"/>
+  <circle cx="120" cy="62" r="2.5" fill="#F5DEB3"/>
+  
+  <!-- Lettuce -->
+  <path d="M 45 95 Q 50 80 100 80 Q 150 80 155 95 L 155 110 Q 100 115 45 110 Z" fill="#7CB342"/>
+  <path d="M 50 90 Q 70 85 100 85 Q 130 85 150 90" fill="#9CCC65" opacity="0.6"/>
+  
+  <!-- Cheese -->
+  <rect x="50" y="110" width="100" height="15" fill="#FDB913" rx="3"/>
+  <circle cx="70" cy="115" r="2" fill="#F5DEB3" opacity="0.4"/>
+  <circle cx="100" cy="118" r="2" fill="#F5DEB3" opacity="0.4"/>
+  <circle cx="130" cy="116" r="2" fill="#F5DEB3" opacity="0.4"/>
+  
+  <!-- Patty -->
+  <rect x="48" y="125" width="104" height="20" fill="#6D4C41" rx="5"/>
+  <circle cx="70" cy="135" r="2" fill="#4E342E" opacity="0.5"/>
+  <circle cx="100" cy="138" r="2" fill="#4E342E" opacity="0.5"/>
+  <circle cx="130" cy="134" r="2" fill="#4E342E" opacity="0.5"/>
+  
+  <!-- Tomato -->
+  <ellipse cx="75" cy="155" rx="18" ry="16" fill="#EF5350"/>
+  <path d="M 75 145 Q 70 148 75 140" fill="#8B4513"/>
+  <circle cx="70" cy="160" r="3" fill="#FF7043" opacity="0.6"/>
+  <circle cx="80" cy="158" r="3" fill="#FF7043" opacity="0.6"/>
+  
+  <!-- Tomato 2 -->
+  <ellipse cx="125" cy="157" rx="18" ry="15" fill="#EF5350"/>
+  <path d="M 125 147 Q 120 150 125 142" fill="#8B4513"/>
+  <circle cx="120" cy="162" r="3" fill="#FF7043" opacity="0.6"/>
+  
+  <!-- Bottom Bun -->
+  <ellipse cx="100" cy="190" rx="55" ry="30" fill="#D4A574"/>
+  <path d="M 45 190 Q 45 200 100 210 Q 155 200 155 190" fill="#C39A6B"/>
+  <path d="M 50 185 Q 75 188 100 188 Q 125 188 150 185" fill="#E8B88A" opacity="0.5"/>
+  
+  <!-- Shadow -->
+  <ellipse cx="100" cy="225" rx="60" ry="8" fill="#000" opacity="0.1"/>
+</svg>

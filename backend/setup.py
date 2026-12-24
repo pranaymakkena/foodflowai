@@ -1,0 +1,32 @@
+from setuptools import setup, find_packages
+
+setup(
+    name="foodsavo-backend",
+    version="1.0.0",
+    packages=find_packages(),
+    install_requires=[
+        "fastapi==0.111.0",
+        "uvicorn[standard]==0.29.0",
+        "sqlalchemy==2.0.30",
+        "pg8000==1.31.2",
+        "pandas==2.2.2",
+        "numpy==1.26.4",
+        "scikit-learn==1.4.2",
+        "xgboost==2.0.3",
+        "python-dotenv==1.0.1",
+        "pydantic==2.7.1",
+        "pydantic-settings==2.3.0",
+        "httpx==0.27.0",
+        "python-multipart==0.0.9",
+        "openpyxl==3.1.2",
+        "pyjwt==2.15.1",
+        "bcrypt==4.1.2",
+        "email-validator==2.1.0",
+        "slowapi==0.1.9",
+        "gunicorn==21.2.0",
+        "aiosqlite==0.19.0",
+        "python-jose[cryptography]==3.3.0",
+        "psycopg2-binary==2.9.9",
+    ],
+    python_requires=">=3.11",
+)

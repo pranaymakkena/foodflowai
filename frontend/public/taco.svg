@@ -1,0 +1,37 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Taco Shell -->
+  <path d="M 40 80 Q 50 40 100 35 Q 150 40 160 80 L 140 160 Q 100 170 60 160 Z" fill="#D4A574" stroke="#C39A6B" stroke-width="1.5"/>
+  <path d="M 45 85 Q 55 50 100 45 Q 145 50 155 85" fill="#E8B88A" opacity="0.4"/>
+  
+  <!-- Grill marks -->
+  <line x1="60" y1="70" x2="140" y2="75" stroke="#C39A6B" stroke-width="1" opacity="0.6"/>
+  <line x1="58" y1="90" x2="142" y2="88" stroke="#C39A6B" stroke-width="1" opacity="0.6"/>
+  <line x1="62" y1="110" x2="138" y2="105" stroke="#C39A6B" stroke-width="1" opacity="0.6"/>
+  
+  <!-- Lettuce -->
+  <path d="M 50 100 Q 60 95 100 92 Q 140 95 150 100" fill="#7CB342"/>
+  <path d="M 52 105 Q 65 98 100 95 Q 135 98 148 105" fill="#9CCC65" opacity="0.5"/>
+  <ellipse cx="70" cy="105" rx="8" ry="12" fill="#7CB342" opacity="0.4" transform="rotate(-20 70 105)"/>
+  <ellipse cx="130" cy="108" rx="8" ry="12" fill="#7CB342" opacity="0.4" transform="rotate(25 130 108)"/>
+  
+  <!-- Meat -->
+  <path d="M 60 115 Q 70 110 100 108 Q 130 110 140 115 L 135 135 Q 100 138 65 135 Z" fill="#8B4513"/>
+  <path d="M 70 120 Q 85 115 100 114 Q 115 115 130 120" fill="#6D4C41" opacity="0.6"/>
+  
+  <!-- Cheese -->
+  <ellipse cx="85" cy="125" rx="12" ry="8" fill="#FDB913" transform="rotate(-15 85 125)"/>
+  <ellipse cx="115" cy="128" rx="12" ry="8" fill="#FDB913" transform="rotate(20 115 128)"/>
+  
+  <!-- Tomato -->
+  <circle cx="100" cy="125" r="8" fill="#EF5350"/>
+  <path d="M 100 118 L 98 120 L 102 120" fill="#8B4513"/>
+  <circle cx="97" cy="128" r="2" fill="#FF7043" opacity="0.5"/>
+  <circle cx="103" cy="127" r="2" fill="#FF7043" opacity="0.5"/>
+  
+  <!-- Sour cream -->
+  <path d="M 55 130 Q 65 128 80 130 L 75 145 Q 65 143 55 140 Z" fill="#F5F5F5" opacity="0.7"/>
+  <path d="M 120 132 Q 135 130 145 135 L 135 148 Q 125 145 120 142 Z" fill="#F5F5F5" opacity="0.7"/>
+  
+  <!-- Shadow -->
+  <ellipse cx="100" cy="185" rx="50" ry="8" fill="#000" opacity="0.1"/>
+</svg>

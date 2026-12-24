@@ -1,0 +1,86 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Warm gradient background -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FEF3E2;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFE4CC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FED7B8;stop-opacity:1" />
+    </linearGradient>
+    <pattern id="foodPattern" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+      <rect width="200" height="200" fill="url(#bgGradient)"/>
+    </pattern>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="800" fill="url(#bgGradient)"/>
+  
+  <!-- Top left decorative burgers -->
+  <g opacity="0.15" transform="translate(80, 100)">
+    <circle cx="0" cy="0" r="50" fill="#D97706"/>
+    <ellipse cx="0" cy="-20" rx="45" ry="15" fill="#F59E0B"/>
+    <rect x="-40" y="-5" width="80" height="25" rx="5" fill="#DC2626"/>
+    <circle cx="0" cy="25" r="50" fill="#D97706"/>
+  </g>
+  
+  <!-- Top right pizza -->
+  <g opacity="0.12" transform="translate(1100, 120)">
+    <circle cx="0" cy="0" r="55" fill="#EA580C"/>
+    <circle cx="-20" cy="-10" r="8" fill="#FBBF24"/>
+    <circle cx="15" cy="5" r="7" fill="#FBBF24"/>
+    <circle cx="0" cy="25" r="6" fill="#FBBF24"/>
+    <line x1="-55" y1="0" x2="55" y2="0" stroke="#D97706" stroke-width="2"/>
+    <line x1="0" y1="-55" x2="0" y2="55" stroke="#D97706" stroke-width="2"/>
+  </g>
+  
+  <!-- Middle left hot dog -->
+  <g opacity="0.14" transform="translate(100, 400)">
+    <rect x="-15" y="-40" width="30" height="80" rx="15" fill="#A16207"/>
+    <ellipse cx="0" cy="-50" rx="20" ry="12" fill="#F97316"/>
+    <rect x="-18" y="-35" width="36" height="20" fill="#EF4444"/>
+    <ellipse cx="0" cy="30" rx="20" ry="12" fill="#A16207"/>
+  </g>
+  
+  <!-- Middle right taco -->
+  <g opacity="0.13" transform="translate(1050, 380)">
+    <path d="M -40 -20 Q 0 -50 40 -20 L 30 30 Q 0 40 -30 30 Z" fill="#D97706"/>
+    <circle cx="-15" cy="8" r="6" fill="#FBBF24"/>
+    <circle cx="0" cy="12" r="5" fill="#EF4444"/>
+    <circle cx="15" cy="10" r="6" fill="#16A34A"/>
+    <circle cx="5" cy="3" r="4" fill="#FBBF24"/>
+  </g>
+  
+  <!-- Bottom left fries -->
+  <g opacity="0.15" transform="translate(120, 650)">
+    <rect x="-25" y="-50" width="50" height="60" rx="8" fill="#D97706"/>
+    <rect x="-20" y="-40" width="8" height="50" fill="#FBBF24"/>
+    <rect x="-5" y="-45" width="8" height="55" fill="#FBBF24"/>
+    <rect x="10" y="-42" width="8" height="52" fill="#FBBF24"/>
+  </g>
+  
+  <!-- Bottom right fried chicken -->
+  <g opacity="0.14" transform="translate(1080, 680)">
+    <ellipse cx="0" cy="0" rx="35" ry="45" fill="#DC2626"/>
+    <ellipse cx="-15" cy="-15" rx="18" ry="22" fill="#FCA5A5"/>
+    <ellipse cx="15" cy="-10" rx="16" ry="20" fill="#FCA5A5"/>
+    <circle cx="0" cy="35" r="12" fill="#F59E0B"/>
+  </g>
+  
+  <!-- Center decorative corn -->
+  <g opacity="0.11" transform="translate(600, 200)">
+    <rect x="-12" y="-60" width="24" height="80" rx="4" fill="#92400E"/>
+    <circle cx="-8" cy="-40" r="5" fill="#FBBF24"/>
+    <circle cx="0" cy="-42" r="5" fill="#FBBF24"/>
+    <circle cx="8" cy="-40" r="5" fill="#FBBF24"/>
+    <circle cx="-10" cy="-30" r="5" fill="#FBBF24"/>
+    <circle cx="0" cy="-32" r="5" fill="#FBBF24"/>
+    <circle cx="10" cy="-30" r="5" fill="#FBBF24"/>
+    <circle cx="-8" cy="-20" r="5" fill="#FBBF24"/>
+    <circle cx="0" cy="-22" r="5" fill="#FBBF24"/>
+    <circle cx="8" cy="-20" r="5" fill="#FBBF24"/>
+  </g>
+  
+  <!-- Subtle accent circles -->
+  <circle cx="150" cy="150" r="120" fill="#F97316" opacity="0.08"/>
+  <circle cx="1050" cy="700" r="140" fill="#FBBF24" opacity="0.08"/>
+  <circle cx="600" cy="50" r="100" fill="#EA580C" opacity="0.06"/>
+</svg>

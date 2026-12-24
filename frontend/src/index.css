@@ -1,0 +1,122 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: #1c1917;
+  font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #e8e0d8; }
+::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #22c55e, #f97316, #eab308); border-radius: 3px; }
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(3deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Landing page motion. Transform/opacity only (GPU-composited, no layout shift).
+   --------------------------------------------------------------------------- */
+/* Form controls use the page font everywhere, including when the browser autofills them
+   (Chrome paints autofilled fields blue and can swap in its own font). */
+input, select, textarea, button { font-family: inherit; }
+
+/* iOS Safari zooms the page in when a form field with text smaller than 16px gets focus, and stays zoomed
+   after the form is submitted. On touch screens every text field is at least 16px, so it never zooms.
+   (Pinch-to-zoom keeps working; we don't use maximum-scale.) Desktop sizes are unchanged. */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+select:-webkit-autofill,
+textarea:-webkit-autofill {
+  font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif !important;
+  font-size: inherit;
+  font-weight: inherit;
+  -webkit-text-fill-color: #1c1917;
+  caret-color: #1c1917;
+  /* paint the field white instead of Chrome's blue */
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* Animate `translate` (not `transform`) so elements keep their own hover/rotate transforms */
+@keyframes fs-fade-up {
+  from { opacity: 0; translate: 0 18px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes fs-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
+}
+
+/* Hero copy enters in sequence on load */
+.fs-hero-copy > * { animation: fs-fade-up 0.7s cubic-bezier(.2, .7, .2, 1) both; }
+.fs-hero-copy > *:nth-child(1) { animation-delay: 0.05s; }
+.fs-hero-copy > *:nth-child(2) { animation-delay: 0.15s; }
+.fs-hero-copy > *:nth-child(3) { animation-delay: 0.25s; }
+.fs-hero-copy > *:nth-child(4) { animation-delay: 0.35s; }
+.fs-hero-copy > *:nth-child(n+5) { animation-delay: 0.45s; }
+
+/* Desktop food collage drifts gently. `translate` stacks with each card's existing rotate */
+.fs-collage > div { animation: fs-float 6s ease-in-out infinite; }
+.fs-collage > div:nth-child(2n) { animation-duration: 7s; animation-delay: -2.5s; }
+.fs-collage > div:nth-child(3n) { animation-duration: 8s; animation-delay: -4s; }
+
+/* Scroll reveal. Hidden only once JS has confirmed it can reveal (html.fs-reveal-ready),
+   so content can never get stuck invisible. */
+.fs-reveal-ready [data-reveal] {
+  opacity: 0;
+  translate: 0 22px;
+  /* reveal is slow and staggered; hover effects (transform, shadow, border) stay quick */
+  transition:
+    opacity 0.6s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms),
+    translate 0.6s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms),
+    transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.fs-reveal-ready [data-reveal][data-revealed] { opacity: 1; translate: 0 0; }
+
+/* Cookie banner slides up instead of popping in over the page */
+@keyframes fs-banner-in {
+  from { opacity: 0; translate: 0 100%; }
+  to   { opacity: 1; translate: 0 0; }
+}
+.fs-banner-in { animation: fs-banner-in 0.45s cubic-bezier(.2, .7, .2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-hero-copy > *, .fs-collage > div, .animate-float, .fs-banner-in { animation: none !important; }
+  .fs-reveal-ready [data-reveal] { opacity: 1 !important; translate: none !important; transition: none !important; }
+}

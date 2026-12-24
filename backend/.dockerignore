@@ -1,0 +1,16 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.db
+.git
+.gitignore
+*.md
+tests/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
