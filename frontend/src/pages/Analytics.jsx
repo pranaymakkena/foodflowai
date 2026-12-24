@@ -150,12 +150,13 @@ export default function Analytics() {
           {/* Accuracy */}
           {accuracy && (accuracy.data_points ?? 0) > 0 ? (
             <div className="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
-              <h2 className="font-black text-stone-900 mb-4">Prediction Accuracy</h2>
+              <h2 className="font-black text-stone-900">Prediction Accuracy</h2>
+              <p className="text-sm text-stone-500 mb-4">{accuracy.note || 'Meal-count predictions compared with actual guests.'}</p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {[
-                  { l: 'Data Points', v: safeNum(accuracy.data_points),         bg: 'bg-sky-50 border-sky-100',    tc: 'text-sky-700',    note: null },
+                  { l: accuracy.source === 'backtest' ? 'Dish-days tested' : 'Data Points', v: safeNum(accuracy.data_points), bg: 'bg-sky-50 border-sky-100', tc: 'text-sky-700', note: null },
                   { l: 'MAE',         v: `±${safeNum(accuracy.mae, 1)}`,         bg: 'bg-green-50 border-green-100', tc: 'text-green-700',  note: accuracy.interpretation?.mae },
-                  { l: 'MAPE',        v: `${safeNum(accuracy.mape, 1)}%`,        bg: 'bg-green-50 border-green-100', tc: 'text-green-700',  note: accuracy.interpretation?.mape },
+                  { l: accuracy.metric_label || 'MAPE', v: `${safeNum(accuracy.mape, 1)}%`, bg: 'bg-green-50 border-green-100', tc: 'text-green-700', note: accuracy.interpretation?.mape },
                   { l: 'Bias',        v: safeNum(accuracy.bias, 1),              bg: 'bg-sky-50 border-sky-100',    tc: 'text-sky-700',    note: accuracy.interpretation?.bias },
                 ].map(({ l, v, bg, tc, note }) => (
                   <div key={l} className={`rounded-xl p-3 sm:p-4 border min-w-0 ${bg}`}>
@@ -174,7 +175,7 @@ export default function Analytics() {
                   <div key={l} className="rounded-xl p-4 border bg-stone-50 border-stone-100">
                     <p className="text-[11px] font-black uppercase tracking-widest text-stone-400 mb-1">{l}</p>
                     <p className="text-2xl font-black text-stone-300">0</p>
-                    <p className="text-xs text-stone-400 mt-1 font-semibold">Log meals with predictions to track accuracy</p>
+                    <p className="text-xs text-stone-400 mt-1 font-semibold">Import sales and update the forecast to see accuracy</p>
                   </div>
                 ))}
               </div>

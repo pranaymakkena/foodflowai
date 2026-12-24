@@ -14,6 +14,64 @@ from sklearn.metrics import mean_absolute_error, mean_absolute_percentage_error
 import numpy as np
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
+MIN_MEAL_LOGS_FOR_ACCURACY = 7
+
+
+def _dish_backtest_accuracy(db: Session, user: User, location_id: Optional[int]) -> Optional[dict]:
+    """
+    Dish-level forecast accuracy from each store's latest forecast run: the backtest of the method the run chose,
+    on the last 4 weeks of sales. Used when no meal-count predictions have been logged. Stores are combined exactly:
+    MAE x n is the total absolute error, total error / WAPE is total units sold, and bias x units is the net error.
+    """
+    import json
+    from sqlalchemy import func
+    from app.access import accessible_location_ids
+    from app.models.db_models import ForecastRun
+
+    q = db.query(ForecastRun.location_id, func.max(ForecastRun.id)).filter(
+        ForecastRun.organization_id == user.organization_id)
+    allowed = accessible_location_ids(db, user)
+    if location_id is not None:
+        if allowed is not None and location_id not in allowed:
+            return None
+        q = q.filter(ForecastRun.location_id == location_id)
+    elif allowed is not None:
+        q = q.filter(ForecastRun.location_id.in_(allowed))
+    run_ids = [rid for _, rid in q.group_by(ForecastRun.location_id).all()]
+    n = abs_err = sold = net = 0.0
+    stores = 0
+    for run in db.query(ForecastRun).filter(ForecastRun.id.in_(run_ids)).all() if run_ids else []:
+        try:
+            bt = (json.loads(run.metrics) if isinstance(run.metrics, str) else (run.metrics or {})).get("backtest") or {}
+        except (TypeError, ValueError):
+            continue
+        m = bt.get(run.method_selected) if isinstance(bt.get(run.method_selected), dict) else None
+        if not m or not m.get("n") or m.get("mae") is None or m.get("wape") is None:
+            continue                                   # e.g. a new store using another store's forecast
+        e = float(m["mae"]) * m["n"]
+        if e > 0 and not m["wape"]:
+            continue                                   # no units sold in the test window: can't be combined
+        units = e / float(m["wape"]) if e > 0 else 0.0  # a perfect backtest adds no error
+        n += m["n"]; abs_err += e; sold += units; net += float(m.get("bias_pct") or 0.0) * units
+        stores += 1
+    if not n:
+        return None
+    mae, wape, bias = abs_err / n, (abs_err / sold * 100 if sold else 0.0), net / n
+    return {
+        "data_points": int(n),
+        "mae": round(mae, 2),
+        "mape": round(wape, 1),
+        "bias": round(bias, 2),
+        "metric_label": "WAPE",
+        "source": "backtest",
+        "stores": stores,
+        "interpretation": {
+            "mae": f"Per dish per day, forecasts are off by {mae:.1f} plates on average",
+            "mape": f"Total error is {wape:.1f}% of plates sold",
+            "bias": f"Forecasts {'over' if bias > 0 else 'under'}-estimate by {abs(bias):.1f} plates per dish-day",
+        },
+        "note": f"Backtest on the last 4 weeks of sales, {stores} store{'s' if stores != 1 else ''}, dish level.",
+    }
 
 
 @router.get("/demand")
@@ -76,6 +134,11 @@ def get_prediction_accuracy(
         query = query.filter(MealLog.location_id == location_id)
     meals = query.all()
     
+    # A handful of logged meals is not a fair accuracy figure; use the dish-level backtest until there are enough
+    if len(meals) < MIN_MEAL_LOGS_FOR_ACCURACY:
+        bt = _dish_backtest_accuracy(db, current_user, location_id)
+        if bt:
+            return bt
     if not meals or len(meals) == 0:
         return {
             "data_points": 0,

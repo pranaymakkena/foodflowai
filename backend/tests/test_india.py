@@ -138,6 +138,15 @@ def test_forecast_runs_for_an_indian_organization(client):
     res = client.post("/forecast/generate", json={"location_id": loc["id"], "horizon_days": 7}, headers=org["headers"])
     assert res.status_code == 200 and res.json()["method"] in ("xgboost", "seasonal_naive", "weekday_average")
 
+    # Analytics shows the dish-level backtest when no meal-count predictions have been logged
+    chosen = res.json()["backtest"][res.json()["method"]]
+    acc = client.get(f"/analytics/predictions/accuracy?location_id={loc['id']}", headers=org["headers"]).json()
+    assert acc["source"] == "backtest" and acc["metric_label"] == "WAPE" and acc["stores"] == 1
+    assert acc["data_points"] == chosen["n"] and abs(acc["mape"] - chosen["wape"] * 100) < 0.1
+    assert abs(acc["mae"] - chosen["mae"]) < 0.01
+    other = register(client, "Other Org")
+    assert client.get(f"/analytics/predictions/accuracy?location_id={loc['id']}", headers=other["headers"]).json()["data_points"] == 0
+
 
 # ---- ROI in rupees and kilograms ----------------------------------------------
 
