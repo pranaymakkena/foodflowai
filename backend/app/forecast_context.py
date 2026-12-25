@@ -169,4 +169,21 @@ def build_context(db: Session, org_id: int, location_id: int, start: date, end: 
         weather=location_weather(db, org_id, location_id, end) if include_weather else {},
         service_levels=service_levels(db, org_id, location_id, start - timedelta(days=1)) if include_service_levels else {},
         closures=closure_days(db, org_id, location_id),
+        level_skip_days=past_event_days(db, org_id, location_id, start),
     )
+
+
+def past_event_days(db: Session, org_id: int, location_id: int, before: date) -> set:
+    """Days before `before` with an active local event at this store. The event's lift is added on top of the
+    forecast for future event days (app.local_events), so past event days are left out of the recent demand level;
+    otherwise a carnival last weekend would raise every weekend of the next month."""
+    from app.models.db_models import LocalEvent
+    out = set()
+    for s, e in db.query(LocalEvent.start_date, LocalEvent.end_date).filter(
+            LocalEvent.organization_id == org_id, LocalEvent.location_id == location_id,
+            LocalEvent.is_active.is_(True), LocalEvent.start_date < before).all():
+        d = s
+        while d <= min(e, before - timedelta(days=1)):
+            out.add(d)
+            d += timedelta(days=1)
+    return out

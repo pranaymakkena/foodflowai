@@ -180,13 +180,20 @@ in Maharashtra, Durga Puja in West Bengal and Bihu in Assam. That covers 28 stat
   more than one extra plate costs.
 - **Low confidence:** +20% for a new dish or store and +10% with limited history, with a "Low confidence" note for
   the chef.
+- **Shared across dishes:** each dish's buffer is sized as if it had to cover its own bad day alone, but guests
+  switch dishes when one runs out and not every dish peaks at once. So the day's buffers are pooled (square root of
+  the sum of squares, not the plain sum) and split back in proportion. Together with the two level fixes below, this
+  took Kammani's next-14-day forecast from 74.7 to 56.7 items a day, against about 45 on a typical day (the window
+  includes Christmas and New Year). It matters most for small kitchens with many small dishes.
 - **Leftovers:** usable leftovers from earlier prep are used before anything new is made.
 
 **Data cleaning:**
 
 - Sold-out days (confirmed by staff, or an ingredient at zero) are replaced with estimated true demand before
   training, so a dish that ran out isn't forecast lower.
-- Closed days are left out of training.
+- Closed days are left out of training. Past local-event days are left out of the store's normal level (the event
+  lift is added separately for future events), and one-off spikes such as a bulk order are capped when working out
+  that level, so last weekend's carnival doesn't raise every weekend of the next month.
 - New dishes and new stores borrow a similar dish's or store's pattern until they have their own history (21 days).
 
 ---
@@ -199,7 +206,7 @@ from the app's own backtest, the same numbers shown on its Analytics page.
 | Demo store | History | Best method | Error (WAPE) | Mean error |
 |---|---|---|---|---|
 | Spice Route, 3 branches (≈1,000–1,500 plates a day each) | 5 months | 4-weekday average | 10.9–13.0% | 6–11 plates per dish-day |
-| Kammani (≈45 items a day) | 12 months | XGBoost (beat the baseline's 57.7%) | 51.9% | 1.8 plates per dish-day |
+| Kammani (≈45 items a day) | 12 months | XGBoost (beat the baseline's 55.5%) | 52.3% | 1.8 plates per dish-day |
 
 How to read this:
 

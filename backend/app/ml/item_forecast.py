@@ -119,6 +119,8 @@ class ForecastContext:
     closures: Dict[date, str] = field(default_factory=dict)             # date -> reason (store closed all day)
     # Baselines allowed to compete with XGBoost (None = all of BASELINES). Lets a store pin the model.
     baselines: Optional[Tuple[str, ...]] = None
+    # Past days with a recorded local event: left out of the recent demand level (see origin_stats)
+    level_skip_days: Set[date] = field(default_factory=set)
 
 
 def _key(name: str) -> str:
@@ -255,6 +257,7 @@ class _Data:
     promos: PromoBook
     imputed: Set[Tuple[date, str]]
     days: DayContext = field(default_factory=DayContext)
+    level_skip: Optional[np.ndarray] = None       # ordinals of days left out of level features (past event days)
 
 
 # ---------------------------------------------------------------------------
@@ -281,13 +284,34 @@ def _index_arrays(index: pd.Index) -> Tuple[np.ndarray, np.ndarray]:
     return ords, wds
 
 
-def origin_stats(s: pd.Series, p: pd.Series, origin: date) -> dict:
+# One-off spikes (a bulk order, a viral day) must not set the level for the next weeks: in the level features
+# (last week's and the 4-week means, same weekdays) a day is capped at the larger of 1.5 x the 90th percentile and
+# median + 3 of the item's last 8 weeks. Recorded sales and the targets the model learns from are not changed.
+SPIKE_FACTOR = 1.5
+SPIKE_MIN_EXTRA = 3.0
+SPIKE_WINDOW = 56
+
+
+def _cap_spikes(hv: np.ndarray) -> np.ndarray:
+    if len(hv) < 14:
+        return hv
+    srt = np.sort(hv[-SPIKE_WINDOW:])
+    n = len(srt)
+    q90 = srt[min(n - 1, int(round(0.9 * (n - 1))))]
+    med = srt[n // 2] if n % 2 else 0.5 * (srt[n // 2 - 1] + srt[n // 2])
+    return np.minimum(hv, max(float(q90) * SPIKE_FACTOR, float(med) + SPIKE_MIN_EXTRA))
+
+
+def origin_stats(s: pd.Series, p: pd.Series, origin: date, skip: Optional[np.ndarray] = None) -> dict:
+    """Level features as of `origin`. skip: ordinals of days left out (past local-event days)."""
     ords, wds = _index_arrays(s.index)
     vals = s.to_numpy(dtype=float)
     o = origin.toordinal()
     keep = (ords <= o) & ~np.isnan(vals)
+    if skip is not None and len(skip):
+        keep &= ~np.isin(ords, skip)
     hist = s[keep]
-    hv, ho = vals[keep], ords[keep]
+    hv, ho = _cap_spikes(vals[keep]), ords[keep]
     last7, last28 = hv[ho > o - 7], hv[ho > o - 28]
     pv = p.to_numpy(dtype=float) if p is not None else np.array([])
     if len(pv) == len(ords):
@@ -378,7 +402,7 @@ def _training_rows(data: _Data, up_to: date, horizon: int) -> pd.DataFrame:
     for item in qty.columns:
         s, p = qty[item], price[item]
         for origin in origins:
-            stats = origin_stats(s, p, origin)
+            stats = origin_stats(s, p, origin, data.level_skip)
             if len(stats["hist"]) < 7:
                 continue
             for h in range(1, horizon + 1):
@@ -622,7 +646,7 @@ def backtest(data: _Data) -> dict:
         batch_rows, batch_meta = [], []      # every item's rows for this window, predicted in one call below
         for item in qty.columns:
             s, p = qty[item], price[item]
-            stats = origin_stats(s, p, origin)
+            stats = origin_stats(s, p, origin, data.level_skip)
             if len(stats["hist"]) < 7:
                 continue
             rows, meta = [], []
@@ -764,7 +788,8 @@ def prepare(sales: pd.DataFrame, ctx: Optional[ForecastContext] = None):
     qty, price, open_days = build_daily_matrix(cleaning.sales)
     data = _Data(qty=qty, price=price, open_days=open_days,
                  promos=PromoBook(cleaning.sales, qty, price, ctx), imputed=cleaning.imputed_cells(),
-                 days=DayContext(ctx.weather))
+                 days=DayContext(ctx.weather),
+                 level_skip=np.array(sorted(d.toordinal() for d in ctx.level_skip_days)) if ctx.level_skip_days else None)
     return cleaning, data
 
 
@@ -853,6 +878,7 @@ def forecast_location(sales: pd.DataFrame, start: date, horizon_days: int,
         if len(d) >= MIN_RESIDUALS_FOR_INTERVAL:
             resid = ((d["actual"] - d[col].astype(float)) / d["scale"]).to_numpy(float)
     sl_used = 0
+    centers_by_item: Dict[str, List[float]] = {}      # expected demand per item and target day (for share_buffers)
 
     out = ForecastOutput(method=method, reason=reason, history_days=history_days,
                          horizon_days=horizon_days, horizon_note=horizon_note, metrics=metrics,
@@ -869,7 +895,7 @@ def forecast_location(sales: pd.DataFrame, start: date, horizon_days: int,
 
     for item in qty.columns:
         s, p = qty[item], price[item]
-        stats = origin_stats(s, p, origin)
+        stats = origin_stats(s, p, origin, data.level_skip)
         n = len(stats["hist"])
         if n == 0:
             out.skipped_items.append(item)
@@ -920,7 +946,7 @@ def forecast_location(sales: pd.DataFrame, start: date, horizon_days: int,
                     for t, b0 in zip([open_targets[i] for i in hidx], models.predict(0.50, item, fh)):
                         holiday_effect[t] = (float(xgb_med[t]) / b0 - 1.0) if b0 > 0 else None
 
-        preds, lows, highs, expl = [], [], [], []
+        preds, lows, highs, expl, centers = [], [], [], [], []
         item_alpha = None
         sl = (context.service_levels or {}).get(_key(item)) if method in METHOD_COLUMN else None
         sl = sl if (sl and resid is not None and suff != "insufficient") else None
@@ -932,12 +958,12 @@ def forecast_location(sales: pd.DataFrame, start: date, horizon_days: int,
         stale = bool(n >= 14 and recent is not None and float(recent.sum()) == 0 and item_avg > 0)
         for t in targets:
             if t in closures:
-                preds.append(0.0); lows.append(0.0); highs.append(0.0)
+                preds.append(0.0); lows.append(0.0); highs.append(0.0); centers.append(0.0)
                 expl.append({"closed": True, "note": f"Store closed: {closures[t] or 'closure entered by a manager'}.",
                              "action": "Nothing to prep.", "reliability": {"level": "high", "score": 100, "reasons": []}})
                 continue
             if t.weekday() in closed:
-                preds.append(0.0); lows.append(0.0); highs.append(0.0)
+                preds.append(0.0); lows.append(0.0); highs.append(0.0); centers.append(0.0)
                 expl.append({"closed": True, "note": f"No sales recorded on {t.strftime('%A')}s in the last 8 weeks."})
                 continue
             center = None
@@ -971,6 +997,7 @@ def forecast_location(sales: pd.DataFrame, start: date, horizon_days: int,
                 lo = max(0.0, c + q[0] * scale)
                 hi = max(lo, c + q[1] * scale, yhat)
             preds.append(round(yhat, 2))
+            centers.append(yhat if center is None else center)       # expected demand, before the buffer
             lows.append(None if lo is None else round(lo, 2))
             highs.append(None if hi is None else round(hi, 2))
             ex = _explain(item, t, stats, item_avg, yhat, lo, hi, suff, n, item_method,
@@ -991,6 +1018,7 @@ def forecast_location(sales: pd.DataFrame, start: date, horizon_days: int,
                                 "otherwise check that its sales are being recorded.")
             ex["warnings"] = warnings
             expl.append(ex)
+        centers_by_item[item] = centers
 
         out.items.append(ItemResult(
             item=item, dates=targets, predicted=preds, lower=lows, upper=highs,
@@ -1000,7 +1028,48 @@ def forecast_location(sales: pd.DataFrame, start: date, horizon_days: int,
             imputed_days=len(imp_days), volume_28d=tiers.get(item, {}).get("volume_28d", 0.0),
         ))
     metrics["service_levels_used"] = sl_used
+    metrics["shared_buffer"] = share_buffers(out.items, centers_by_item)
     return out
+
+
+def share_buffers(items: List["ItemResult"], centers: Dict[str, List[float]]) -> dict:
+    """
+    Risk pooling across the day's dishes. Each dish's buffer (prep above its expected demand, from its service level)
+    is sized as if that dish had to cover its own bad day alone. Guests switch dishes when one runs out, and not
+    every dish has its busy day at once, so for the store the buffers add like independent errors:
+        shared buffer = sqrt(sum of each dish's buffer squared)      (not the plain sum)
+    It is split back in proportion to each dish's own buffer, so best-sellers still get most of it. Expected
+    demand is not changed. Days with a single buffered dish are unchanged.
+    Returns {"days": n, "kept_share": total buffer kept / total buffer before} for the run's metrics.
+    """
+    if not items:
+        return {"days": 0, "kept_share": None}
+    before = after = 0.0
+    days = 0
+    for j in range(len(items[0].dates)):
+        rows = []
+        for it in items:
+            c = centers.get(it.item)
+            if not c or j >= len(it.predicted) or it.predicted[j] is None or j >= len(c):
+                continue
+            b = max(0.0, float(it.predicted[j]) - float(c[j]))
+            if b > 0:
+                rows.append((it, float(c[j]), b))
+        total = sum(b for _, _, b in rows)
+        if len(rows) < 2 or total <= 0:
+            continue
+        pooled = math.sqrt(sum(b * b for _, _, b in rows))
+        factor = pooled / total
+        for it, c, b in rows:
+            new = round(c + b * factor, 2)
+            it.predicted[j] = new
+            ex = it.explanations[j] if j < len(it.explanations) else None
+            if isinstance(ex, dict):
+                ex["shared_buffer"] = {"own_buffer": round(b, 2), "after_sharing": round(b * factor, 2)}
+        before += total
+        after += pooled
+        days += 1
+    return {"days": days, "kept_share": round(after / before, 3) if before else None}
 
 
 def _explain(item, t, stats, item_avg, yhat, lo, hi, suff, n, method,

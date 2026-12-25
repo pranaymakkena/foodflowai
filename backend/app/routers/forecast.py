@@ -168,7 +168,8 @@ def _channel_forecasts(db: Session, org_id: int, loc, run_id: int, out, ctx, sta
     names = {it.item.strip().lower(): it.item for it in out.items}
     raw = {}
     ctx_c = ForecastContext(groups=ctx.groups, future_promos=ctx.future_promos, depletion=ctx.depletion,
-                            hourly=None, weather=ctx.weather, closures=ctx.closures)
+                            hourly=None, weather=ctx.weather, closures=ctx.closures,
+                            level_skip_days=ctx.level_skip_days)
     with use_market(market), use_region(loc.state):
         for ch, frame in cf.channel_frames(sales, today).items():
             if frame.empty:
