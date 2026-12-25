@@ -259,7 +259,7 @@ Repository layout:
 | `backend/scripts/` | Demo seed scripts and the festival calendar generators |
 | `backend/tests/` | Automated tests |
 | `frontend/src/pages/` | Screens; `pages/kitchen/` is Kitchen mode |
-| `sample_data/` | Demo data generators and their output (`kammani/`, `indian_restaurant/`) |
+| `sample_data/` | Real data, demo data generator and its output (`kammani/`, `indian_restaurant/`) |
 | `docs/workflow.svg` | The workflow diagram above |
 
 ---
@@ -285,19 +285,15 @@ npm ci
 npm start                        # calls http://localhost:8000 unless REACT_APP_API_URL is set
 ```
 
-**Demo accounts**, with the backend running:
+**Demo account**, with the backend running:
 
 ```powershell
-# Kammani (one store, about 45 items a day)
-python sample_data/make_kammani_data.py
-python backend/scripts/seed_demo_kammani.py http://localhost:8000
-
 # Spice Route Kitchens (chain of 4)
 python sample_data/make_indian_data.py
 python backend/scripts/seed_demo_in.py http://localhost:8000
 ```
 
-The generators write data ending yesterday, so forecasts and prep lists start today. Running a seed script again only
+The generator writes data ending yesterday, so forecasts and prep lists start today. Running a seed script again only
 adds what is missing.
 
 ### Dates and times
@@ -324,17 +320,46 @@ model), and an end-to-end customer workflow.
 
 ## Limitations and roadmap
 
-- **Not yet piloted.** The next step is a 4–6 week pilot in one canteen, comparing waste per plate sold before and
-  after, ideally against a similar kitchen that doesn't use the app.
-- **Taste and quality** (a new cook, bad reviews) are seen only indirectly, through sales and the drift check. Guest
-  ratings as a forecast input are planned.
-- **Unannounced crowds** can't be predicted. They are caught during the day by the pace check, and known ones are
-  entered as events or bulk orders.
-- **Sales come in by import or Kitchen mode.** Live billing-software sync (Petpooja) is planned; scheduled CSV
-  import is the bridge.
-- **Festival weeks in the backtest** need more than a year of history. Telangana and Andhra Pradesh festival lists
-  beyond 2026 still need adding.
+FoodFlow AI is designed for real-world kitchen operations, with continuous improvements focused on
+forecasting accuracy, operational scalability, automation and measurable food waste reduction.
+
+- **Extended operational validation.** The next phase involves structured 4–6 week deployments across
+  restaurants, canteens and cloud kitchens to evaluate forecasting accuracy, food waste reduction,
+  ingredient utilization and financial savings under different operating conditions.
+
+- **Customer preferences and food quality.** Changes in taste, portion sizes, cooking quality and
+  customer satisfaction are currently captured indirectly through sales patterns and demand drift.
+  Customer ratings, feedback analysis and portion-level waste tracking are planned enhancements.
+
+- **Unexpected demand fluctuations.** Unannounced crowds, spontaneous bulk orders and viral promotions
+  cannot always be predicted in advance. Intraday sales monitoring and adaptive preparation
+  recommendations help kitchens respond to such fluctuations.
+
+- **POS and billing integration.** Sales data can currently be recorded through CSV/Excel imports
+  and Kitchen mode. Direct integrations with Petpooja, Restroworks and other billing platforms
+  are planned to enable automated data synchronization.
+
+- **Regional and seasonal intelligence.** The forecasting engine incorporates regional festivals,
+  weather conditions and local events. Expanding historical datasets and regional festival calendars
+  will improve forecasting across different locations and seasonal cycles.
+
+- **Forecasting for low-volume kitchens.** Small businesses with limited daily sales naturally
+  experience higher percentage-based forecasting errors. Further model optimization, intermittent
+  demand forecasting and adaptive learning are planned to improve accuracy.
+
+- **Computer vision and waste intelligence.** Future improvements will focus on more accurate food
+  recognition, portion estimation, plate-level waste measurement and ingredient-level waste analysis.
+
+- **Scalability and accessibility.** Planned enhancements include multi-branch management, regional
+  language support, mobile applications, automated procurement recommendations and supplier integrations.
+
+The long-term objective is to evolve FoodFlow AI into an intelligent kitchen operating platform
+that continuously connects demand forecasting, preparation planning, inventory optimization,
+waste intelligence and operational decision-making.
 
 ---
+
+## Disclosure of AI Use
+Kiro IDE was used to build the project.
 
 Photo credit on the landing page: Zoshua Colah / Unsplash.
