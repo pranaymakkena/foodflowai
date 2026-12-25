@@ -4,8 +4,7 @@ import { api } from '../../api/api';
 import { cachedGet, sendOrQueue, updateCache } from '../../utils/offline';
 import { useAuth } from '../../context/AuthContext';
 import { useT } from '../../i18n/LanguageContext';
-import { dishIcon } from '../../utils/foodIcons';
-import { EmptyNote, KitchenScreen, Result, StorePicker, useKitchenLocation } from './KitchenUI';
+import { EmptyNote, KitchenScreen, dishVisual, Result, StorePicker, useKitchenLocation } from './KitchenUI';
 
 const fmt = (n) => (n == null ? '' : Number.isInteger(n) ? String(n) : String(Math.ceil(n)));
 
@@ -82,7 +81,7 @@ export default function MakeToday() {
         <ul className="grid gap-3 md:grid-cols-2">
           {pending.map((x) => (
             <li key={x.id} className="rounded-3xl bg-white border-2 border-orange-200 p-4 flex items-center gap-4">
-              <span className="text-5xl leading-none" aria-hidden>{dishIcon(x.menu_item_name)}</span>
+              <span className="text-5xl leading-none flex-shrink-0" aria-hidden>{dishVisual({ name: x.menu_item_name })}</span>
               <div className="flex-1 min-w-0">
                 <p className="text-lg font-bold text-stone-900 leading-tight">{x.menu_item_name}</p>
                 <p className="text-5xl font-black text-orange-600 tabular-nums leading-tight">{fmt(x.planned_qty)}
@@ -100,7 +99,7 @@ export default function MakeToday() {
             {done.map((x) => (
               <li key={x.id} className="rounded-3xl bg-green-50 border-2 border-green-200 p-3 flex items-center gap-3">
                 <CheckCircle2 className="w-8 h-8 text-green-600 flex-shrink-0" aria-hidden />
-                <span className="text-3xl" aria-hidden>{dishIcon(x.menu_item_name)}</span>
+                <span className="text-3xl flex-shrink-0" aria-hidden>{dishVisual({ name: x.menu_item_name }, 'w-12 h-12')}</span>
                 <div className="flex-1 min-w-0">
                   <p className="font-bold text-green-900 truncate">{x.menu_item_name} · {fmt(x.actual_prepared_qty ?? x.planned_qty)}</p>
                   {x.top_up_qty ? <p className="text-base font-black text-orange-700">{t('mk_more', { n: fmt(x.top_up_qty) })}</p> : null}
@@ -114,7 +113,10 @@ export default function MakeToday() {
         {covered.length > 0 && (
           <div className="rounded-3xl bg-blue-50 border-2 border-blue-200 p-4">
             <p className="font-bold text-blue-900 mb-1">♻️ {t('mk_covered')}</p>
-            <p className="text-blue-900">{covered.map((x) => `${dishIcon(x.menu_item_name)} ${x.menu_item_name}`).join('   ')}</p>
+            <p className="text-blue-900 flex flex-wrap items-center gap-x-5 gap-y-2">{covered.map((x) => (
+              <span key={x.id} className="inline-flex items-center gap-2">
+                <span className="text-2xl" aria-hidden>{dishVisual({ name: x.menu_item_name }, 'w-9 h-9')}</span>{x.menu_item_name}
+              </span>))}</p>
           </div>)}
       </>)}
     </KitchenScreen>
