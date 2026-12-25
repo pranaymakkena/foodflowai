@@ -97,14 +97,28 @@ COORDS = {"Bengaluru - Indiranagar": (12.9784, 77.6408), "Hyderabad - Gachibowli
           "Chennai - T. Nagar": (13.0418, 80.2341)}
 
 
+CHANNEL_OF = {"dine in": "DINE_IN", "pick up": "PICKUP", "delivery": "DELIVERY_3PD"}
+
+
+def sales_rows(rows, factor):
+    """CSV rows -> /sales/items rows x factor, one per date, dish, meal period and order type (Zomato and Swiggy
+    rows are both delivery, so they are added together first)."""
+    agg = {}
+    for r in rows:
+        key = (r["date"], r["menu_item"], r["daypart"], CHANNEL_OF.get((r.get("order_type") or "").lower(), "ALL"))
+        q, rev = agg.get(key, (0.0, 0.0))
+        agg[key] = (q + float(r["quantity"]), rev + float(r["revenue"]))
+    return [{"sale_date": d, "menu_item_name": n, "daypart": p, "channel": ch,
+             "quantity": round(q * factor), "revenue": round(rev * factor, 2)} for (d, n, p, ch), (q, rev) in agg.items()]
+
+
 def bengaluru_stockouts(loc_id):
     rows = [r for r in csv.DictReader(open(os.path.join(DATA, "item_sales_bengaluru.csv"), encoding="utf-8"))
             if r["menu_item"] == "Paneer Butter Masala" and r["date"] in STOCKOUT_DAYS and r["daypart"] == "dinner"]
-    cut = [{"sale_date": r["date"], "menu_item_name": r["menu_item"], "daypart": r["daypart"],
-            "quantity": round(float(r["quantity"]) * 0.25), "revenue": round(float(r["revenue"]) * 0.25, 2)} for r in rows]
+    cut = sales_rows(rows, 0.25)
     if cut:
         ok(c.post("/sales/items", json={"location_id": loc_id, "rows": cut, "replace_existing": True}, headers=h))
-    print(f"  paneer stockouts: {len(cut)} dinner services cut short")
+    print(f"  paneer stockouts: {len({r['sale_date'] for r in cut})} dinner services cut short")
 
 
 for tag, name, *_ in LOCS:
@@ -192,9 +206,7 @@ if PUNE not in {l["name"]: 1 for l in ok(c.get(f"/organizations/{org}/locations"
     ok(c.post("/starter-packs/import", json={"location_id": pune["id"], "dish_keys": keys}, headers=h))
     rows = list(csv.DictReader(open(os.path.join(DATA, "item_sales_bengaluru.csv"), encoding="utf-8")))
     last10 = sorted({r["date"] for r in rows})[-10:]
-    mini = [{"sale_date": r["date"], "menu_item_name": r["menu_item"], "daypart": r["daypart"],
-             "quantity": round(float(r["quantity"]) * 0.6), "revenue": round(float(r["revenue"]) * 0.6, 2)}
-            for r in rows if r["date"] in last10]
+    mini = sales_rows([r for r in rows if r["date"] in last10], 0.6)
     for i in range(0, len(mini), 400):
         ok(c.post("/sales/items", json={"location_id": pune["id"], "rows": mini[i:i + 400]}, headers=h))
     f = ok(c.post("/forecast/generate", json={"location_id": pune["id"], "horizon_days": 14}, headers=h))

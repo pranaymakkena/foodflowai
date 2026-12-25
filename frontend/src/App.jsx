@@ -22,6 +22,7 @@ import ImportWizard from './pages/ImportWizard';
 import WasteTracking from './pages/WasteTracking';
 import ROIDashboard from './pages/ROIDashboard';
 import Forecast from './pages/Forecast';
+import SalesOverview from './pages/SalesOverview';
 import KitchenPrep from './pages/KitchenPrep';
 import Recipes from './pages/Recipes';
 import HQDashboard from './pages/HQDashboard';
@@ -156,6 +157,7 @@ function AppRoutes() {
         { path: '/waste',           element: <WasteTracking /> },
         { path: '/roi',             element: <ROIDashboard /> },
         { path: '/forecast',        element: <Forecast /> },
+        { path: '/sales-overview',  element: <SalesOverview /> },
         { path: '/prep',            element: <KitchenPrep /> },
         { path: '/recipes',         element: <Recipes /> },
         { path: '/hq',              element: <HQDashboard /> },

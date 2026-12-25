@@ -19,7 +19,7 @@ from app import monitoring
 from app.routers import (
     auth, two_step, organizations, menu, dish_photos, starter_packs, weather, events,
     imports, importer, quick_entry, meals, predictions, feedback, forecast, demand_overrides,
-    forecast_quality, prep, waste, waste_scan, hq, analytics, roi, privacy,
+    forecast_quality, prep, waste, waste_scan, hq, analytics, roi, privacy, sales_overview,
 )
 
 logger = logging.getLogger("uvicorn.error")
@@ -165,7 +165,7 @@ async def add_security_headers(request: Request, call_next):
 # Include routers (order matters for route specificity)
 for _r in (auth, two_step, organizations, menu, dish_photos, starter_packs, weather, events, imports,
            importer, quick_entry, meals, predictions, feedback, forecast, demand_overrides, forecast_quality,
-           prep, waste, waste_scan, hq, analytics, roi, privacy):
+           prep, waste, waste_scan, hq, analytics, roi, privacy, sales_overview):
     app.include_router(_r.router)
 
 

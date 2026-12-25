@@ -26,6 +26,14 @@ def run_migrations():
         existing_tables = set(insp.get_table_names())
         logger.info(f"[Migration] Existing tables: {existing_tables}")
 
+        # Sales overview and accuracy read one organization's sales for a date range, branch by branch
+        try:
+            with engine.begin() as conn:
+                conn.execute(text("CREATE INDEX IF NOT EXISTS ix_item_sales_org_date_loc "
+                                  "ON item_sales (organization_id, sale_date, location_id)"))
+        except Exception as e:
+            logger.warning(f"[Migration] item_sales index not created: {e}")
+
         # 1. Column renames (legacy South-Asian / metric names -> US categories)
         column_renames = [
             # very old metric columns -> US names

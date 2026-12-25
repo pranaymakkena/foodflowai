@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, NavLink } from 'react-router-dom';
 import {
   LayoutDashboard, TrendingUp, LogOut, Menu as MenuIcon, X, User, Upload, Trash2, DollarSign,
-  ClipboardList, BookOpen, Zap, ChevronDown, Building2, Settings, BarChart3, ChefHat, CalendarDays,
+  ClipboardList, BookOpen, Zap, ChevronDown, Building2, Settings, BarChart3, ChefHat, CalendarDays, PieChart,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { LanguagePicker, useT } from '../i18n/LanguageContext';
@@ -37,6 +37,7 @@ function menuGroups(user) {
       { label: 'nav_import', path: '/import', Icon: Upload },
     ] },
     { key: 'reports', label: 'grp_reports', items: [
+      { label: 'nav_online_offline', path: '/sales-overview', Icon: PieChart },
       ...(owner ? [{ label: 'nav_hq', path: '/hq', Icon: Building2 }] : []),
       { label: 'nav_roi', path: '/roi', Icon: DollarSign },
       { label: 'nav_analytics', path: '/analytics', Icon: BarChart3 },

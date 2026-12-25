@@ -185,16 +185,56 @@ def build(scale, biryani_boost):
     return sales, logs, usage
 
 
+# Order type (offline: dine-in, counter parcel; online: delivery apps). Shares of a meal period's plates,
+# (dine in, pick up, delivery): breakfast is mostly eaten in, dinner is close to half delivery.
+CHANNEL_BASE = {B: (0.72, 0.20, 0.08), L: (0.52, 0.16, 0.32), D: (0.46, 0.10, 0.44)}
+CITY_ONLINE = {"bengaluru": 0.06, "hyderabad": 0.02, "chennai": -0.04, "pune": 0.03}   # extra delivery share
+ORDER_TYPES = ("Dine In", "Pick Up", "Delivery")
+DELIVERY_APPS = (("Zomato", 0.55), ("Swiggy", 0.45))
+
+
+def channel_shares(d, part, tag, rainy):
+    """(dine in, pick up, delivery) shares for one meal period: weekends eat in more, rain orders in more."""
+    dine, pick, dlv = CHANNEL_BASE.get(part, CHANNEL_BASE[L])
+    shift = CITY_ONLINE.get(tag, 0.0) + (0.10 if rainy else 0.0) - (0.08 if d.weekday() >= 5 else 0.0)
+    shift = min(max(shift, -dlv + 0.02), dine - 0.05)
+    dine, dlv = dine - shift, dlv + shift
+    total = dine + pick + dlv
+    return dine / total, pick / total, dlv / total
+
+
+def split_by_channel(sales, tag):
+    """(date, dish, daypart, qty, revenue) -> one row per order type (and delivery app); totals are unchanged."""
+    out = []
+    for d_iso, name, part, q, rev in sales:
+        d = date.fromisoformat(d_iso)
+        counts = rng.multinomial(q, channel_shares(d, part, tag, monsoon_rain(d)))
+        price = rev / q if q else 0.0
+        for order_type, n in zip(ORDER_TYPES, counts):
+            if n <= 0:
+                continue
+            if order_type != "Delivery":
+                out.append((d_iso, name, part, int(n), round(n * price, 2), order_type, ""))
+                continue
+            for (app, _), m in zip(DELIVERY_APPS, rng.multinomial(int(n), [s for _, s in DELIVERY_APPS])):
+                if m > 0:
+                    out.append((d_iso, name, part, int(m), round(m * price, 2), order_type, app))
+    return out
+
+
 def main():
     write("menu.csv", ["dish_name", "category", "selling_price", "cost_per_serving", "serving_size"],
           [(n, DISH[n][2], DISH[n][3], "", "") for n in MENU])
     for tag, loc_name, city, scale, boost, style in LOCATIONS:
         sales, logs, usage = build(scale, boost)
+        tagged = split_by_channel(sales, tag)
         if style == "billing":
-            write(f"item_sales_{tag}.csv", ["Bill Date", "Item Name", "Meal Period", "Quantity", "Net Amount"],
-                  [(d, n, p.title(), q, r) for d, n, p, q, r in sales])
+            write(f"item_sales_{tag}.csv", ["Bill Date", "Item Name", "Meal Period", "Quantity", "Net Amount",
+                                            "Order Type", "Order From"],
+                  [(d, n, p.title(), q, r, t, f) for d, n, p, q, r, t, f in tagged])
         else:
-            write(f"item_sales_{tag}.csv", ["date", "menu_item", "daypart", "quantity", "revenue"], sales)
+            write(f"item_sales_{tag}.csv", ["date", "menu_item", "daypart", "quantity", "revenue", "order_type",
+                                            "order_from"], tagged)
         write(f"meal_logs_{tag}.csv",
               ["date", "meal_type", "actual_count", "main_prepared_kg", "side_prepared_kg", "starch_prepared_kg",
                "main_wasted_kg", "side_wasted_kg", "starch_wasted_kg", "is_holiday", "weather"], logs)
