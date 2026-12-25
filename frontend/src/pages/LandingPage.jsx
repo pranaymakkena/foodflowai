@@ -73,7 +73,7 @@ export default function LandingPage() {
       <header className="absolute top-0 inset-x-0 z-20 px-4 sm:px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
           <Link to="/" className="bg-white/95 rounded-xl px-3 py-2 shadow-sm" aria-label={BRAND.name}>
-            <img src="/foodsavo.png" alt={`${BRAND.name} logo`} className="h-7 w-auto" />
+            <img src="/foodsavo.png" alt={`${BRAND.name} logo`} className="h-10 sm:h-12 w-auto" />
           </Link>
           <nav className="flex items-center gap-2">
             {!user && (

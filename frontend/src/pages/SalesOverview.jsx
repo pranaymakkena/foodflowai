@@ -3,7 +3,7 @@ import { Chart as ChartJS, ArcElement, BarElement, CategoryScale, Legend, Linear
 import { Bar, Doughnut } from 'react-chartjs-2';
 import { ChevronDown, Download, Search, Store, X } from 'lucide-react';
 import { api, parseApiError } from '../api/api';
-import { money } from '../utils/market';
+import { fmtDateLocal, isoLocal, money } from '../utils/market';
 import { Card, ErrorBox, PageHeader, Spinner, btnGhost, input } from '../components/ui';
 
 ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
@@ -26,7 +26,7 @@ const share = (v) => (v == null ? '—' : `${Math.round(v * 100)}%`);
 function weekStart(iso) {
   const d = new Date(`${iso}T00:00:00`);
   d.setDate(d.getDate() - ((d.getDay() + 6) % 7));            // back to Monday
-  return d.toISOString().slice(0, 10);
+  return isoLocal(d);
 }
 
 function Toggle({ value, onChange, options, label }) {
@@ -144,7 +144,7 @@ export default function SalesOverview() {
       buckets.set(k, b);
     }
     const keys = [...buckets.keys()];
-    const lbl = (k) => new Date(`${k}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    const lbl = (k) => fmtDateLocal(k);
     return {
       weekly,
       data: {
@@ -198,7 +198,7 @@ export default function SalesOverview() {
       b.revenue.untagged, b.total_qty, b.total_revenue].map(esc).join(','));
     const url = URL.createObjectURL(new Blob([[head.map(esc).join(','), ...lines].join('\n')], { type: 'text/csv' }));
     const a = document.createElement('a');
-    a.href = url; a.download = `branches_${data.period.start}_to_${data.period.end}.csv`; a.click();
+    a.href = url; a.download = `branches_${fmtDateLocal(data.period.start)}_to_${fmtDateLocal(data.period.end)}.csv`; a.click();
     URL.revokeObjectURL(url);
   };
   const th = (key, text, right = true) => (
@@ -353,7 +353,7 @@ export default function SalesOverview() {
           </Card>
         </>)}
         <p className="text-xs text-slate-400">
-          {data.period.start} to {data.period.end}. Plates are summed per day, dish and order type in the database, so this page stays fast with
+          {fmtDateLocal(data.period.start)} to {fmtDateLocal(data.period.end)}. Plates are summed per day, dish and order type in the database, so this page stays fast with
           thousands of orders and hundreds of branches.
         </p>
       </>)}

@@ -5,7 +5,7 @@ import useLocations, { LocationPicker, NoLocations } from '../hooks/useLocations
 import { Card, ChannelPills, ErrorBox, PageHeader, Spinner, Stat, TagPills, btn, usd } from '../components/ui';
 import OverrideDrawer from '../components/OverrideDrawer';
 import BulkOrderDialog from '../components/BulkOrderDialog';
-import { formatWeight } from '../utils/market';
+import { fmtDayDate, formatWeight } from '../utils/market';
 import { useAuth } from '../context/AuthContext';
 
 const CHANNEL_NAME = { DINE_IN: 'dine-in', PICKUP: 'pickup', DELIVERY_3PD: 'delivery apps' };
@@ -53,7 +53,7 @@ export default function StoreDashboard() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-5 py-4 px-4">
-      <PageHeader title={data.location.name} subtitle={`Today, ${new Date(`${data.location.today}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}`}>
+      <PageHeader title={data.location.name} subtitle={`Today, ${fmtDayDate(data.location.today, 'long')}`}>
         <LocationPicker locations={locations} locationId={locationId} setLocationId={setLocationId} />
         {canAdjust && <button type="button" className={btn} onClick={() => setBulk(true)}>🍱 Bulk order</button>}
         {canAdjust && <button type="button" className={btn} onClick={() => setDrawer(true)}>📣 Busy day / promo</button>}

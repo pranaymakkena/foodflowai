@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { Download } from 'lucide-react';
 import { api, parseApiError } from '../api/api';
 import { Card, Empty, ErrorBox, PageHeader, Spinner, Stat, btnGhost, input, pct, usd } from '../components/ui';
+import { fmtDateLocal, isoLocal } from '../utils/market';
 
-const iso = (d) => d.toISOString().slice(0, 10);
+const iso = (d) => isoLocal(d);           // local date, not UTC (toISOString gives yesterday before 5:30 am in India)
 
 export default function HQDashboard() {
   const today = new Date();
@@ -32,7 +33,7 @@ export default function HQDashboard() {
     try {
       const r = await api.get(`/hq/overview.csv?${query()}`, { responseType: 'blob' });
       const url = URL.createObjectURL(r.data);
-      Object.assign(document.createElement('a'), { href: url, download: `foodsavo_locations_${start}_${end}.csv` }).click();
+      Object.assign(document.createElement('a'), { href: url, download: `foodsavo_locations_${fmtDateLocal(start)}_${fmtDateLocal(end)}.csv` }).click();
       URL.revokeObjectURL(url);
     } catch (e) { setError(parseApiError(e, 'Export failed')); }
   };
@@ -51,7 +52,7 @@ export default function HQDashboard() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-5 py-4 px-4">
-      <PageHeader title="Franchise overview" subtitle={`${t.locations} location${t.locations === 1 ? '' : 's'} · ${data.start} to ${data.end}`}>
+      <PageHeader title="Franchise overview" subtitle={`${t.locations} location${t.locations === 1 ? '' : 's'} · ${fmtDateLocal(data.start)} to ${fmtDateLocal(data.end)}`}>
         <input type="date" value={start} onChange={(e) => setStart(e.target.value)} className={input} aria-label="Start date" />
         <input type="date" value={end} onChange={(e) => setEnd(e.target.value)} className={input} aria-label="End date" />
         {data.regions.length > 0 && (

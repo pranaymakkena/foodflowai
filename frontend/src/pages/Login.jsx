@@ -149,13 +149,7 @@ export default function Login() {
         <nav className="bg-white/80 backdrop-blur-sm border-b border-stone-100 px-6 py-4">
           <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
             <button onClick={() => navigate('/')} className="flex items-center gap-2.5 group hover:opacity-80 transition-opacity">
-              <img 
-                src="/foodsavo.png" 
-                alt="FoodSavo Logo" 
-                width="2172" height="724"src="/foodsavo.png" 
-                alt="FoodSavo Logo" 
-                className="h-9 w-auto object-contain"
-              />
+              <img src="/foodsavo.png" alt="FoodSavo Logo" width="2087" height="495" className="h-12 w-auto object-contain" />
             </button>
             <div className="flex items-center gap-2">
               <LanguagePicker />

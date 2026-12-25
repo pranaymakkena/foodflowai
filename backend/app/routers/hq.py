@@ -29,6 +29,7 @@ from app.models.db_models import (
 from app import demand_adjust as da
 from app.demand_adjust import effective_forecasts, effective_servings
 from app.us_calendar import local_today
+from app.markets import fmt_day
 
 router = APIRouter(prefix="/hq", tags=["hq"])
 
@@ -248,12 +249,12 @@ def overview_csv(start: Optional[date] = None, end: Optional[date] = None, days:
             "forecast_wape", "forecast_bias_pct", "low_stock_items"]
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow([f"FoodSavo location report {data['start']} to {data['end']}"])
+    w.writerow([f"FoodSavo location report {fmt_day(data['start'])} to {fmt_day(data['end'])}"])
     w.writerow(cols)
     for r in data["locations"]:
         w.writerow([r.get(c) for c in cols])
     return Response(buf.getvalue(), media_type="text/csv",
-                    headers={"Content-Disposition": f"attachment; filename=foodsavo_locations_{data['start']}_{data['end']}.csv"})
+                    headers={"Content-Disposition": f"attachment; filename=foodsavo_locations_{fmt_day(data['start'])}_{fmt_day(data['end'])}.csv"})
 
 
 @router.get("/store/{location_id}")
@@ -325,11 +326,11 @@ def store(location_id: int, channel: str = "ALL", current_user: User = Depends(C
     missing, partial = sales_entry_gaps(db, org, loc.id, today)
 
     def days_txt(ds):
-        return ", ".join(d.strftime("%a %d %b") for d in ds[:4]) + (f" and {len(ds) - 4} more" if len(ds) > 4 else "")
+        return ", ".join(d.strftime("%a %d-%m-%Y") for d in ds[:4]) + (f" and {len(ds) - 4} more" if len(ds) > 4 else "")
     if missing:
         actions.append({"type": "missing_sales", "severity": "medium", "count": len(missing),
                         "message": f"No sales entered for {days_txt(missing)}. Add them, or mark the store closed, so "
-                                   "the forecast doesn't read them as quiet days.", "link": "/import"})
+                                   "the forecast doesn't read them as quiet days.", "link": "/import", "dates": [d.isoformat() for d in missing]})
     if partial:
         actions.append({"type": "missing_sales", "severity": "medium", "count": len(partial), "partial": True,
                         "message": f"Sales look incomplete for {days_txt(partial)} (far below a usual day). Add the "

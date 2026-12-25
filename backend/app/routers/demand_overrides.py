@@ -129,7 +129,7 @@ def _recalc_today(db: Session, user: User, o: DemandOverride) -> List[dict]:
         res = da.build_prep_plan(db, user.organization_id, loc.id, today)
         out.append({"location_id": loc.id, "location_name": loc.name, "prep_date": today.isoformat(),
                     "recalculated": res is not None,
-                    **(res or {"reason": f"No forecast for {today.isoformat()} yet, so there is no prep list to update."})})
+                    **(res or {"reason": f"No forecast for {today:%d-%m-%Y} yet, so there is no prep list to update."})})
     return out
 
 
@@ -275,7 +275,7 @@ def nowcast(
 
     eff = da.effective_forecasts(db, org_id, loc.id, d, d)
     if not eff:
-        raise HTTPException(status_code=409, detail=f"No forecast for {d.isoformat()}. Generate a demand forecast first.")
+        raise HTTPException(status_code=409, detail=f"No forecast for {d:%d-%m-%Y}. Generate a demand forecast first.")
 
     if req.sales is not None:
         sold, source = {}, "request"

@@ -1,5 +1,5 @@
 """
-Item-level demand forecasting: Location × Date × Daypart × Menu item.
+Item-level demand forecasting: Location Ã— Date Ã— Daypart Ã— Menu item.
 
 Pipeline
   1. Demand cleaning (app.ml.demand_cleaning): days where an item sold out, from the stock log, hourly POS
@@ -14,7 +14,7 @@ Pipeline
      so the items that matter most run out less often. Features are computed as of the forecast origin.
      Promo features: own promo, number of same-substitution-group items on promo, and their deepest discount
      (a promo on one burger pulls demand from the other burgers).
-  6. Rolling-origin backtest → MAE, WAPE, bias, per-item errors and Tier A coverage. XGBoost is only selected
+  6. Rolling-origin backtest â†’ MAE, WAPE, bias, per-item errors and Tier A coverage. XGBoost is only selected
      if its median model beats the baseline on WAPE.
   7. Prediction intervals from the median model's (or baseline's) backtest residuals, scaled by item volume.
   8. Daily forecasts are split into dayparts using each item's recent daypart mix.
@@ -24,6 +24,8 @@ Not used (no data source configured yet): weather, local events. These are repor
 from __future__ import annotations
 
 import math
+import os
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Dict, List, Optional, Set, Tuple
@@ -130,8 +132,8 @@ def _key(name: str) -> str:
 def build_daily_matrix(sales: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame, List[date]]:
     """
     Returns (qty, price, open_days):
-      qty   — index=open dates, columns=items, values=units (0 where open but not sold)
-      price — same shape, average price where revenue known else NaN (recorded units, not imputed ones)
+      qty   â€” index=open dates, columns=items, values=units (0 where open but not sold)
+      price â€” same shape, average price where revenue known else NaN (recorded units, not imputed ones)
     """
     df = sales.copy()
     df["sale_date"] = pd.to_datetime(df["sale_date"]).dt.date
@@ -156,7 +158,7 @@ def build_daily_matrix(sales: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame,
 
 
 def closed_weekdays(open_days: List[date]) -> set:
-    """Weekdays with no recorded sales in the last 8 weeks of history → treated as closed."""
+    """Weekdays with no recorded sales in the last 8 weeks of history â†’ treated as closed."""
     if not open_days:
         return set()
     last = open_days[-1]
@@ -411,10 +413,10 @@ def weighted_quantile(values: np.ndarray, weights: np.ndarray, alpha: float) -> 
 
 def _pinball_objective(alpha: float):
     """
-    Pinball loss L = w·α·(y − p) if y > p, else w·(1 − α)·(p − y).
-    Gradient wrt p: −α·w when the prediction is below the actual, (1 − α)·w otherwise. The true second
+    Pinball loss L = wÂ·Î±Â·(y âˆ’ p) if y > p, else wÂ·(1 âˆ’ Î±)Â·(p âˆ’ y).
+    Gradient wrt p: âˆ’Î±Â·w when the prediction is below the actual, (1 âˆ’ Î±)Â·w otherwise. The true second
     derivative is 0, so a constant hessian (= w) is used: each leaf then moves by the weighted imbalance
-    of rows above and below it, which converges on the α-quantile.
+    of rows above and below it, which converges on the Î±-quantile.
     """
     def obj(preds: np.ndarray, dtrain):
         y = dtrain.get_label()
@@ -428,7 +430,7 @@ def _pinball_objective(alpha: float):
 
 
 def _design(df: pd.DataFrame) -> Tuple[pd.DataFrame, np.ndarray]:
-    """Model inputs. The target is units ÷ scale (scale = 28-day mean, at least 1), so level features are
+    """Model inputs. The target is units Ã· scale (scale = 28-day mean, at least 1), so level features are
     divided by the same scale and log(scale) is added; one pooled model then serves fast and slow items."""
     X = df[FEATURES].astype(float).copy()
     scale = np.maximum(X["mean_28"].fillna(1.0).to_numpy(), 1.0)
@@ -442,9 +444,11 @@ def _design(df: pd.DataFrame) -> Tuple[pd.DataFrame, np.ndarray]:
 
 
 class QuantileXGB:
-    # Weights are normalised to mean 1, so the hessian of a leaf ≈ its row count and min_child_weight=30 keeps
+    # Weights are normalised to mean 1, so the hessian of a leaf â‰ˆ its row count and min_child_weight=30 keeps
     # leaves from memorising a handful of rows (with a constant hessian every leaf otherwise takes a full step).
     ROUNDS = 200
+    # nthread=1 because whole fits run in parallel instead (see _fit_many). tree_method "hist" was tried: about 0.4 s
+    # faster per store but it moved backtest WAPE by up to 0.5 points, so the default (exact) method is kept.
     PARAMS = {"max_depth": 3, "eta": 0.075, "subsample": 0.8, "colsample_bytree": 0.9,
               "min_child_weight": 30, "lambda": 1.0, "seed": 42, "nthread": 1,
               "disable_default_eval_metric": 1, "verbosity": 0}
@@ -473,7 +477,7 @@ class QuantileXGB:
 
 
 PROMO_MIN_DAYS = 3          # past promo days an item needs before its own lift is estimated
-PROMO_SHRINK_DAYS = 5       # lift = 1 + (raw − 1) × n / (n + 5): few promo days → closer to no effect
+PROMO_SHRINK_DAYS = 5       # lift = 1 + (raw âˆ’ 1) Ã— n / (n + 5): few promo days â†’ closer to no effect
 PROMO_LIFT_BOUNDS = (0.3, 3.0)
 HOLIDAY_MIN_DAYS = 3        # distinct past holidays (or eves) before a pooled holiday lift is applied
 HOLIDAY_SHRINK_DAYS = 3
@@ -485,7 +489,7 @@ class ModelBundle:
 
     A promo day is rare for any one item (a few rows out of thousands), and leaves need 30 rows, so the trees
     alone under-learn an item's own promo lift and its response to sibling promos. Calibration fixes that from
-    the item's own history: lift = Σ actual ÷ Σ median-model prediction over its past own-promo days (and,
+    the item's own history: lift = Î£ actual Ã· Î£ median-model prediction over its past own-promo days (and,
     separately, over days a same-group item was on promo), shrunk toward 1. Because it is measured against the
     model's predictions, whatever promo effect the trees did learn is not counted twice.
     """
@@ -539,12 +543,38 @@ class ModelBundle:
     def predict(self, alpha: float, item: str, feats: pd.DataFrame) -> np.ndarray:
         return self.models[alpha].predict(feats) * self.factors(item, feats)
 
+    def predict_many(self, alpha: float, items: np.ndarray, feats: pd.DataFrame) -> np.ndarray:
+        """predict() for rows of many items in one model call (inputs are built row by row, so results match)."""
+        out = self.models[alpha].predict(feats).astype(float)
+        for item in pd.unique(items):
+            idx = np.flatnonzero(items == item)
+            out[idx] = out[idx] * self.factors(item, feats.iloc[idx].reset_index(drop=True))
+        return out
+
 
 def _fit_models(train: pd.DataFrame) -> Optional[ModelBundle]:
-    if len(train) < 50:
-        return None
+    return _fit_many([train])[0]
+
+
+# XGBoost releases the GIL while it builds trees, so independent fits (each backtest window x each quantile) can run
+# side by side. The custom objective runs in Python every round, so more than 2 threads only queue for the GIL
+# (measured: 16 fits 3.4 s on 1 thread, 2.1 s on 2, 2.7 s on 8). Every model keeps nthread=1 and its seed, so results
+# are the same as fitting one by one.
+FIT_WORKERS = max(1, min(2, os.cpu_count() or 1))
+
+
+def _fit_many(trains: List[pd.DataFrame]) -> List[Optional[ModelBundle]]:
     alphas = sorted(set(TIER_ALPHA.values()))
-    return ModelBundle({a: QuantileXGB(a).fit(train) for a in alphas}, train)
+    jobs = [(i, a) for i, t in enumerate(trains) if len(t) >= 50 for a in alphas]
+    fitted: Dict[Tuple[int, float], QuantileXGB] = {}
+    if FIT_WORKERS > 1 and len(jobs) > 1:
+        with ThreadPoolExecutor(max_workers=min(FIT_WORKERS, len(jobs))) as ex:
+            futures = {(i, a): ex.submit(QuantileXGB(a).fit, trains[i]) for i, a in jobs}
+            fitted = {k: f.result() for k, f in futures.items()}
+    else:
+        fitted = {(i, a): QuantileXGB(a).fit(trains[i]) for i, a in jobs}
+    return [ModelBundle({a: fitted[(i, a)] for a in alphas}, t) if len(t) >= 50 else None
+            for i, t in enumerate(trains)]
 
 
 # ---------------------------------------------------------------------------
@@ -584,12 +614,12 @@ def backtest(data: _Data) -> dict:
     open_set = set(open_days)
     records = []  # (item, actual, naive, weekday avg, xgb median, xgb q75, scale, tier, was_imputed)
     xgb_available = True
-    for origin in origins:
-        train = _training_rows(data, origin, BACKTEST_HORIZON)
-        models = _fit_models(train)
+    bundles = _fit_many([_training_rows(data, origin, BACKTEST_HORIZON) for origin in origins])
+    for origin, models in zip(origins, bundles):
         if models is None:
             xgb_available = False
         tiers = velocity_tiers(qty, origin)
+        batch_rows, batch_meta = [], []      # every item's rows for this window, predicted in one call below
         for item in qty.columns:
             s, p = qty[item], price[item]
             stats = origin_stats(s, p, origin)
@@ -607,15 +637,20 @@ def backtest(data: _Data) -> dict:
                 meta.append((t, float(y), seasonal_naive(stats, t), weekday_average(stats, t)))
             if not rows:
                 continue
-            med = q75 = [None] * len(rows)
-            if models is not None:
-                f = pd.DataFrame(rows)
-                med = list(models.predict(0.50, item, f))
-                q75 = list(models.predict(0.75, item, f))
             scale = max(stats["mean_28"] if not np.isnan(stats["mean_28"]) else 1.0, 1.0)
             tier = tiers.get(item, {}).get("tier", "C")
-            for (t, y, naive, wavg), m, q in zip(meta, med, q75):
-                records.append((item, y, naive, wavg, m, q, scale, tier, (t, item) in data.imputed))
+            batch_rows.extend(rows)
+            batch_meta.extend((item, t, y, naive, wavg, scale, tier) for t, y, naive, wavg in meta)
+        if not batch_rows:
+            continue
+        med = q75 = [None] * len(batch_rows)
+        if models is not None:
+            f = pd.DataFrame(batch_rows)
+            items = np.array([m[0] for m in batch_meta], dtype=object)
+            med = list(models.predict_many(0.50, items, f))
+            q75 = list(models.predict_many(0.75, items, f))
+        for (item, t, y, naive, wavg, scale, tier), m, q in zip(batch_meta, med, q75):
+            records.append((item, y, naive, wavg, m, q, scale, tier, (t, item) in data.imputed))
 
     if not records:
         return {"available": False}
@@ -734,11 +769,13 @@ def prepare(sales: pd.DataFrame, ctx: Optional[ForecastContext] = None):
 
 
 def forecast_location(sales: pd.DataFrame, start: date, horizon_days: int,
-                      context: Optional[ForecastContext] = None) -> ForecastOutput:
+                      context: Optional[ForecastContext] = None, method: Optional[str] = None) -> ForecastOutput:
     """
     sales: DataFrame[sale_date, menu_item_name, quantity, (daypart), (revenue), (on_promotion)]
     start: first forecast date (normally tomorrow in the location's time zone)
     context: substitution groups, planned promos, ingredient stockout dates, hourly sales (all optional)
+    method: use this method without a backtest (the per-channel forecasts reuse the method the total's backtest
+            chose; they are reconciled to the total anyway, so a second backtest per channel adds time, not accuracy)
     """
     context = context or ForecastContext()
     closures = context.closures or {}
@@ -776,8 +813,11 @@ def forecast_location(sales: pd.DataFrame, start: date, horizon_days: int,
             "Using each item's median daily sales; treat as a starting point."
         ), {"available": False}, None
     else:
-        bt = backtest(data)
-        method, reason = choose_method(bt, context.baselines)
+        if method in METHOD_COLUMN:
+            bt, reason = {"available": False}, f"Same method as the total forecast ({method})."
+        else:
+            bt = backtest(data)
+            method, reason = choose_method(bt, context.baselines)
         if method == "xgboost":
             train = _training_rows(data, origin, max(horizon_days, BACKTEST_HORIZON))
             models = _fit_models(train)
@@ -944,7 +984,7 @@ def forecast_location(sales: pd.DataFrame, start: date, horizon_days: int,
             warnings = []
             if missing:
                 warnings.append(f"No sales recorded on {len(missing)} recent open day{'s' if len(missing) > 1 else ''} "
-                                f"({', '.join(d.strftime('%d %b') for d in missing[-3:])}). If the store was closed, "
+                                f"({', '.join(d.strftime('%d-%m-%Y') for d in missing[-3:])}). If the store was closed, "
                                 "mark it closed; otherwise add the missing sales.")
             if stale:
                 warnings.append("Not sold in the last 7 open days. If it is off the menu, remove it; "
@@ -984,7 +1024,7 @@ def _explain(item, t, stats, item_avg, yhat, lo, hi, suff, n, method,
             drivers.append(f"Last 7 days are {abs(trend):.0%} {'up' if trend > 0 else 'down'} vs the 28-day average.")
 
     tags: List[str] = []
-    effect = item_ctx.get("promo_effect")      # forecast with promos ÷ same day without them − 1
+    effect = item_ctx.get("promo_effect")      # forecast with promos Ã· same day without them âˆ’ 1
     effect_txt = (f"; the forecast is {abs(effect):.0%} {'higher' if effect >= 0 else 'lower'} than the same day "
                   "without promos" if effect is not None and abs(effect) >= 0.01 else "")
     if promo.get("own_promo"):

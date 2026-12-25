@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { fmtDateTime, fmtDayDate } from '../utils/market';
 import { Link } from 'react-router-dom';
 import { api, parseApiError } from '../api/api';
 import { AlertCircle, ChevronDown, ChevronUp, CloudRain, PartyPopper, RefreshCw, Snowflake, Sun } from 'lucide-react';
@@ -7,7 +8,7 @@ import { ChannelPills, GroupBadge, TagPills, TierBadge } from '../components/ui'
 
 const pct = (v) => (v === null || v === undefined ? '—' : `${(v * 100).toFixed(1)}%`);
 const num = (v, d = 1) => (v === null || v === undefined ? '—' : Number(v).toFixed(d));
-const dayLabel = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' });
+const dayLabel = (iso) => fmtDayDate(iso);
 
 const SUFFICIENCY = {
   sufficient: { cls: 'bg-green-100 text-green-700', label: '8+ weeks of data' },
@@ -451,7 +452,7 @@ export default function Forecast() {
       {!result && (
         <div className="bg-white rounded-2xl border border-slate-200 p-5 text-sm text-slate-600">
           {latestRun
-            ? <>Last forecast: model v{latestRun.version} ({METHOD_LABEL[latestRun.method] || latestRun.method}), {new Date(latestRun.created_at).toLocaleString('en-US')}. FoodSavo retrains every store daily, and sooner if accuracy slips. Click <strong>Update forecast</strong> to refresh now.</>
+            ? <>Last forecast: model v{latestRun.version} ({METHOD_LABEL[latestRun.method] || latestRun.method}), {fmtDateTime(latestRun.created_at)}. FoodSavo retrains every store daily, and sooner if accuracy slips. Click <strong>Update forecast</strong> to refresh now.</>
             : <>Click <strong>Update forecast</strong> to train on this location's sales history. This takes a few seconds.</>}
         </div>
       )}

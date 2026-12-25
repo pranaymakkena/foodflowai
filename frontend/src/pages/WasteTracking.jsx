@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { getWasteSummary, getWasteRecords, createWasteRecord, parseApiError } from '../api/api';
 import useLocations, { LocationPicker, NoLocations } from '../hooks/useLocations';
 import { Plus, AlertCircle } from 'lucide-react';
-import { fromLbs, getMarket, marketInfo, money, toLbs } from '../utils/market';
+import { fmtDateLocal, fromLbs, getMarket, isoLocal, marketInfo, money, toLbs } from '../utils/market';
 
 const REASONS = [
   { id: 'overproduction', label: 'Overproduction', emoji: '📦' },
@@ -32,7 +32,7 @@ export default function WasteTracking() {
     waste_cost: '',
     reason: 'overproduction',
     notes: '',
-    waste_date: new Date().toISOString().split('T')[0],
+    waste_date: isoLocal(),
   });
 
   const loadData = async () => {
@@ -268,7 +268,7 @@ export default function WasteTracking() {
                   const reasonDef = REASONS.find(x => x.id === r.reason) || { emoji: '❓', label: r.reason || 'Other' };
                   return (
                     <tr key={r.id} className="border-b border-slate-50 hover:bg-slate-50 transition-colors">
-                      <td className="py-2.5 pr-4 text-slate-500">{r.waste_date || '—'}</td>
+                      <td className="py-2.5 pr-4 text-slate-500">{fmtDateLocal(r.waste_date)}</td>
                       <td className="py-2.5 pr-4 font-semibold text-slate-800">{r.item_name || '—'}</td>
                       <td className="py-2.5 pr-4 text-slate-500">{reasonDef.emoji} {reasonDef.label}</td>
                       <td className="py-2.5 pr-4 text-right font-semibold text-slate-700">{fromLbs(r.waste_lbs || 0).toFixed(1)}</td>

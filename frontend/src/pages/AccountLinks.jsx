@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 const Shell = ({ title, children }) => (
   <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4">
     <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 w-full max-w-md">
-      <Link to="/" className="block text-center mb-6"><img src="/foodsavo.png" alt="FoodSavo" className="h-8 mx-auto" /></Link>
+      <Link to="/" className="block text-center mb-6"><img src="/foodsavo.png" alt="FoodSavo" className="h-12 mx-auto" /></Link>
       <h1 className="text-2xl font-black text-slate-900 mb-3">{title}</h1>
       {children}
     </div>

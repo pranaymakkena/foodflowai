@@ -11,6 +11,7 @@ Dish names, recipes and ingredient names come from the app's Indian starter menu
 purchasing works from day one.
 """
 import csv
+import re
 import os
 import sys
 from datetime import date, timedelta
@@ -125,7 +126,16 @@ def monsoon_rain(d):
     return rng.random() < (0.40 if 6 <= d.month <= 9 else 0.08)
 
 
+ISO_DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def dmy(value):
+    """'2026-11-05' -> '05-11-2026' (the date format used in FoodFlow AI files); anything else unchanged."""
+    return f"{value[8:10]}-{value[5:7]}-{value[:4]}" if isinstance(value, str) and ISO_DAY.match(value) else value
+
+
 def write(name, header, rows):
+    rows = [[dmy(v) for v in r] for r in rows]
     path = os.path.join(OUT, name)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as fh:

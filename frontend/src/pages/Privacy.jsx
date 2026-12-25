@@ -17,7 +17,7 @@ export default function Privacy() {
             <img 
               src="/foodsavo.png" 
               alt="FoodSavo" 
-              className="h-9 w-auto object-contain"
+              className="h-11 w-auto object-contain"
             />
           </button>
           <button onClick={() => navigate('/')} className="text-sm text-stone-600 hover:text-stone-900 font-semibold px-3 py-1.5 transition-colors">

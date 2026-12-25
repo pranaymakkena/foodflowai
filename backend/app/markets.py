@@ -14,7 +14,7 @@ and paise, entered and shown as such. Nothing is converted between currencies.
 """
 from contextlib import contextmanager
 from contextvars import ContextVar
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 
 from sqlalchemy.orm import Session
@@ -142,10 +142,67 @@ def holiday_flags(d: date, market: Optional[str] = None) -> dict:
     }
 
 
-def holiday_name(d: date, market: Optional[str] = None) -> Optional[str]:
+def holiday_name(d: date, market: Optional[str] = None, region: Optional[str] = None) -> Optional[str]:
+    """National holiday or festival name, plus the store's state festivals in India (Ugadi in Karnataka, Onam in
+    Kerala, ...). region: state code; defaults to the store set with use_region()."""
     market = market or _current_market.get()
     if market == "IN":
         from app.in_holidays_data import INDIA_HOLIDAYS
-        return INDIA_HOLIDAYS.get(d.year, {}).get(d.isoformat())
+        national = INDIA_HOLIDAYS.get(d.year, {}).get(d.isoformat())
+        code = region if region is not None else _current_region.get()
+        if code:
+            from app.in_regional_holidays_data import REGIONAL_HOLIDAYS
+            regional = REGIONAL_HOLIDAYS.get(code, {}).get(d.year, {}).get(d.isoformat())
+            if regional:
+                return regional          # the state's name already includes a national day on the same date
+        return national
     from app.us_calendar import holiday_name as us_holiday_name
     return us_holiday_name(d)
+
+
+IST = timezone(timedelta(hours=5, minutes=30), "IST")
+
+
+def fmt_day(value) -> str:
+    """A date for people to read: DD-MM-YYYY. Accepts a date, a datetime or an ISO string; '' for nothing.
+    (The API and database keep ISO YYYY-MM-DD, which sorts and parses safely.)"""
+    if value is None or value == "":
+        return ""
+    if isinstance(value, str):
+        try:
+            value = date.fromisoformat(value[:10])
+        except ValueError:
+            return value
+    return value.strftime("%d-%m-%Y")
+
+
+def fmt_ts_ist(value) -> str:
+    """A timestamp for people to read, in India time (UTC+5:30): 'DD-MM-YYYY HH:MM IST'. Naive values are UTC,
+    as the server stores them."""
+    if value is None:
+        return ""
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(IST).strftime("%d-%m-%Y %H:%M IST")
+
+
+# The store's Indian state code while one store is being forecast or shown (see use_region)
+_current_region: ContextVar[Optional[str]] = ContextVar("foodsavo_region", default=None)
+
+
+def state_code(state: Optional[str]) -> Optional[str]:
+    """'Karnataka', 'karnataka', 'KA', 'Telangana' or 'TG' -> the state code used by the regional calendar."""
+    if not state or not str(state).strip():
+        return None
+    from app.in_regional_holidays_data import STATE_CODES
+    return STATE_CODES.get(str(state).strip().lower())
+
+
+@contextmanager
+def use_region(state: Optional[str]):
+    """Use this store's state festivals in holiday lookups inside the block (India only)."""
+    token = _current_region.set(state_code(state))
+    try:
+        yield
+    finally:
+        _current_region.reset(token)

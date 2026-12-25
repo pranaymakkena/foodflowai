@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { api, parseApiError } from '../api/api';
 import { btn, input } from './ui';
+import { fmtDateLocal } from '../utils/market';
 
 const DAYPARTS = [['', 'Whole day'], ['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner']];
 
@@ -39,7 +40,7 @@ export default function BulkOrderDialog({ open, onClose, locationId, today, item
         multiplier: 1, additive_units: plates, label: 'Bulk order', notes: f.who.trim() || null,
       });
       const prep = (res.data.prep || []).find((p) => p.recalculated);
-      setMsg({ ok: true, text: `Added ${plates} plates of ${f.item} on ${f.date}.${prep ? " Today's prep list was updated." : ''}` });
+      setMsg({ ok: true, text: `Added ${plates} plates of ${f.item} on ${fmtDateLocal(f.date)}.${prep ? " Today's prep list was updated." : ''}` });
       setF(blank());
       onChanged();
     } catch (x) { setMsg({ ok: false, text: parseApiError(x, 'Could not add the bulk order') }); } finally { setBusy(false); }

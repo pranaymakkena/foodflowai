@@ -13,6 +13,7 @@ import io
 import json
 import logging
 import difflib
+import re
 from datetime import datetime, date
 from typing import Any, Dict, List, Optional
 
@@ -86,6 +87,27 @@ COLUMN_ALIASES: Dict[str, List[str]] = {
 # Marketplaces whose orders leave as delivery (India and US)
 DELIVERY_PLATFORMS = ("zomato", "swiggy", "magicpin", "ondc", "dunzo", "eatsure", "uber eats", "ubereats", "doordash",
                       "grubhub", "postmates", "deliveroo", "foodpanda", "talabat")
+
+
+_ISO_DATE = re.compile(r"^\s*\d{4}-\d{1,2}-\d{1,2}")
+
+
+def parse_day(value) -> date:
+    """
+    A date from an import file. YYYY-MM-DD is read as written; anything else is read day first (DD-MM-YYYY,
+    DD/MM/YYYY, DD.MM.YYYY, '05 Nov 2026'), as Indian billing software and FoodFlow AI templates write dates.
+    Excel date cells arrive as timestamps and are used as they are.
+    """
+    if isinstance(value, pd.Timestamp):
+        return value.date()
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    text = str(value).strip()
+    if _ISO_DATE.match(text):
+        return pd.to_datetime(text, yearfirst=True).date()
+    return pd.to_datetime(text, dayfirst=True).date()
 
 
 def normalize_channel(order_type, source=None) -> str:
@@ -502,7 +524,7 @@ def _import_sales(
             meal_col = col("meal_type")
             count_col = col("actual_count")
 
-            raw_date = pd.to_datetime(row[date_col]).date()
+            raw_date = parse_day(row[date_col])
             meal_type = str(row[meal_col]).strip().lower()
             if meal_type not in ("breakfast", "lunch", "dinner"):
                 # Try to infer from common patterns
@@ -760,7 +782,7 @@ def _import_item_sales(df, mapping, org_id, loc_id, db, import_job_id) -> tuple:
     for idx, row in df.iterrows():
         row_num = idx + 2
         try:
-            sale_date = pd.to_datetime(row[col("date")]).date()
+            sale_date = parse_day(row[col("date")])
             name = str(row[col("menu_item")]).strip()
             if not name or name.lower() in ("nan", "none"):
                 errors.append(f"Row {row_num}: menu item is empty")
@@ -820,22 +842,22 @@ TEMPLATES = {
     "item_sales": {
         "description": "Item-level sales (one row per item per day or daypart) — used for forecasting",
         "content": """date,menu_item,quantity,daypart,revenue
-2026-11-01,Chicken Burger,118,lunch,1532.82
-2026-11-01,Chicken Burger,64,dinner,831.36
-2026-11-01,French Fries,176,lunch,878.24
-2026-11-01,Veg Burger,41,lunch,491.59
-2026-11-02,Chicken Burger,124,lunch,1610.76
-2026-11-02,French Fries,181,lunch,903.19
+01-11-2026,Chicken Burger,118,lunch,1532.82
+01-11-2026,Chicken Burger,64,dinner,831.36
+01-11-2026,French Fries,176,lunch,878.24
+01-11-2026,Veg Burger,41,lunch,491.59
+02-11-2026,Chicken Burger,124,lunch,1610.76
+02-11-2026,French Fries,181,lunch,903.19
 """,
     },
     "sales": {
         "description": "Sales / meal log data",
         "content": """date,meal_type,actual_count,location_id,menu_item,is_holiday,has_event,weather
-2026-11-01,lunch,142,1,Grilled Chicken Sandwich,FALSE,FALSE,clear
-2026-11-01,dinner,98,1,BBQ Burger,FALSE,FALSE,clear
-2026-11-02,breakfast,65,1,Avocado Toast,FALSE,FALSE,cloudy
-2026-11-02,lunch,155,1,Caesar Salad,FALSE,FALSE,cloudy
-2026-11-03,lunch,180,1,Fish Tacos,TRUE,FALSE,rainy
+01-11-2026,lunch,142,1,Grilled Chicken Sandwich,FALSE,FALSE,clear
+01-11-2026,dinner,98,1,BBQ Burger,FALSE,FALSE,clear
+02-11-2026,breakfast,65,1,Avocado Toast,FALSE,FALSE,cloudy
+02-11-2026,lunch,155,1,Caesar Salad,FALSE,FALSE,cloudy
+03-11-2026,lunch,180,1,Fish Tacos,TRUE,FALSE,rainy
 """,
     },
     "inventory": {
@@ -869,12 +891,12 @@ TEMPLATES.update({
     "item_sales_in": {
         "description": "Item-level sales for an Indian restaurant (rupees)",
         "content": """date,menu_item,quantity,daypart,revenue
-2026-11-01,Chicken Biryani,64,lunch,17920
-2026-11-01,Chicken Biryani,41,dinner,11480
-2026-11-01,Masala Dosa,52,lunch,6240
-2026-11-01,Paneer Butter Masala,33,dinner,9240
-2026-11-01,Butter Naan,88,dinner,5280
-2026-11-02,Masala Chai,120,all_day,3600
+01-11-2026,Chicken Biryani,64,lunch,17920
+01-11-2026,Chicken Biryani,41,dinner,11480
+01-11-2026,Masala Dosa,52,lunch,6240
+01-11-2026,Paneer Butter Masala,33,dinner,9240
+01-11-2026,Butter Naan,88,dinner,5280
+02-11-2026,Masala Chai,120,all_day,3600
 """,
     },
     "inventory_in": {

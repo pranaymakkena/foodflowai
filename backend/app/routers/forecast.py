@@ -32,7 +32,7 @@ from app.models.db_models import (
     User, AuditLog,
 )
 from app.demand_adjust import effective_forecasts
-from app.markets import org_market, use_market
+from app.markets import org_market, use_market, use_region
 from app.us_calendar import local_today
 
 router = APIRouter(tags=["forecast"])
@@ -169,11 +169,11 @@ def _channel_forecasts(db: Session, org_id: int, loc, run_id: int, out, ctx, sta
     raw = {}
     ctx_c = ForecastContext(groups=ctx.groups, future_promos=ctx.future_promos, depletion=ctx.depletion,
                             hourly=None, weather=ctx.weather, closures=ctx.closures)
-    with use_market(market):
+    with use_market(market), use_region(loc.state):
         for ch, frame in cf.channel_frames(sales, today).items():
             if frame.empty:
                 continue
-            oc = forecast_location(frame, start, horizon, ctx_c)
+            oc = forecast_location(frame, start, horizon, ctx_c, method=out.method)
             if oc.method == "none":
                 continue
             raw[ch] = {(d, i.item.strip().lower()): p for i in oc.items for d, p in zip(i.dates, i.predicted)}
@@ -308,7 +308,7 @@ def _generate(db: Session, current_user: User, req: GenerateRequest) -> dict:
     ctx = build_context(db, current_user.organization_id, loc.id, start, horizon_end, include_weather=True,
                         include_service_levels=True)
     market = org_market(db, current_user.organization_id)
-    with use_market(market):
+    with use_market(market), use_region(loc.state):
         out = forecast_location(sales, start, req.horizon_days, ctx)
         targets = out.items[0].dates if out.items else [start + timedelta(days=i) for i in range(req.horizon_days)]
         if out.days:
@@ -485,7 +485,7 @@ def _days_context(db: Session, org_id: int, loc: Location, start: date, end: dat
     weather = {r.date: {"temp_max_f": r.temp_max_f, "temp_min_f": r.temp_min_f, "precip_prob": r.precip_prob,
                         "precip_mm": r.precip_mm, "weather_code": r.weather_code, "source": r.source} for r in rows}
     days = [start + timedelta(days=i) for i in range((end - start).days + 1)]
-    with use_market(org_market(db, org_id)):
+    with use_market(org_market(db, org_id)), use_region(loc.state):
         dc = DayContext(weather)
         dc.mark_targets(days)
         return [dc.info(d) for d in days]

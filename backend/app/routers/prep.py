@@ -99,7 +99,7 @@ def generate_plan(
     if result is None:
         raise HTTPException(
             status_code=409,
-            detail=f"No forecast exists for {d.isoformat()}. Generate a demand forecast first.",
+            detail=f"No forecast exists for {d:%d-%m-%Y}. Generate a demand forecast first.",
         )
     db.commit()
     return result

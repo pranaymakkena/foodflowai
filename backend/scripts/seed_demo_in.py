@@ -100,12 +100,18 @@ COORDS = {"Bengaluru - Indiranagar": (12.9784, 77.6408), "Hyderabad - Gachibowli
 CHANNEL_OF = {"dine in": "DINE_IN", "pick up": "PICKUP", "delivery": "DELIVERY_3PD"}
 
 
+def iso(day: str) -> str:
+    """CSV date (DD-MM-YYYY, or already YYYY-MM-DD) -> YYYY-MM-DD for the API."""
+    day = day.strip()
+    return day if day[4:5] == "-" else f"{day[6:10]}-{day[3:5]}-{day[:2]}"
+
+
 def sales_rows(rows, factor):
     """CSV rows -> /sales/items rows x factor, one per date, dish, meal period and order type (Zomato and Swiggy
     rows are both delivery, so they are added together first)."""
     agg = {}
     for r in rows:
-        key = (r["date"], r["menu_item"], r["daypart"], CHANNEL_OF.get((r.get("order_type") or "").lower(), "ALL"))
+        key = (iso(r["date"]), r["menu_item"], r["daypart"], CHANNEL_OF.get((r.get("order_type") or "").lower(), "ALL"))
         q, rev = agg.get(key, (0.0, 0.0))
         agg[key] = (q + float(r["quantity"]), rev + float(r["revenue"]))
     return [{"sale_date": d, "menu_item_name": n, "daypart": p, "channel": ch,
@@ -114,7 +120,7 @@ def sales_rows(rows, factor):
 
 def bengaluru_stockouts(loc_id):
     rows = [r for r in csv.DictReader(open(os.path.join(DATA, "item_sales_bengaluru.csv"), encoding="utf-8"))
-            if r["menu_item"] == "Paneer Butter Masala" and r["date"] in STOCKOUT_DAYS and r["daypart"] == "dinner"]
+            if r["menu_item"] == "Paneer Butter Masala" and iso(r["date"]) in STOCKOUT_DAYS and r["daypart"] == "dinner"]
     cut = sales_rows(rows, 0.25)
     if cut:
         ok(c.post("/sales/items", json={"location_id": loc_id, "rows": cut, "replace_existing": True}, headers=h))
@@ -173,7 +179,7 @@ if not ok(c.get("/waste/", params={"location_id": blr["id"]}, headers=h)):
             ok(c.post("/waste/", json={"location_id": loc["id"], "item_name": w["item_name"], "item_type": w["item_type"],
                                        "waste_lbs": round(float(w["waste_kg"]) / KG_PER_LB, 3),
                                        "waste_cost": float(w["waste_cost_inr"]), "reason": w["reason"],
-                                       "waste_date": w["waste_date"]}, headers=h))
+                                       "waste_date": iso(w["waste_date"])}, headers=h))
         print(f"{name}: {len(rows)} waste records")
 
 # ROI baseline: the 45 days before the last 30
@@ -205,8 +211,8 @@ if PUNE not in {l["name"]: 1 for l in ok(c.get(f"/organizations/{org}/locations"
         "analog_location_id": blr["id"], "analog_scale_factor": 0.6}, headers=h))
     ok(c.post("/starter-packs/import", json={"location_id": pune["id"], "dish_keys": keys}, headers=h))
     rows = list(csv.DictReader(open(os.path.join(DATA, "item_sales_bengaluru.csv"), encoding="utf-8")))
-    last10 = sorted({r["date"] for r in rows})[-10:]
-    mini = sales_rows([r for r in rows if r["date"] in last10], 0.6)
+    last10 = sorted({iso(r["date"]) for r in rows})[-10:]
+    mini = sales_rows([r for r in rows if iso(r["date"]) in last10], 0.6)
     for i in range(0, len(mini), 400):
         ok(c.post("/sales/items", json={"location_id": pune["id"], "rows": mini[i:i + 400]}, headers=h))
     f = ok(c.post("/forecast/generate", json={"location_id": pune["id"], "horizon_days": 14}, headers=h))

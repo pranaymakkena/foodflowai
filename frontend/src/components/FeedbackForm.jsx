@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { fmtDateLocal } from '../utils/market';
 import { getMeals, submitFeedback, parseApiError } from '../api/api';
 
 const FIELDS = [
@@ -69,7 +70,7 @@ export default function FeedbackForm() {
             <option value="">- Select a meal record -</option>
             {meals.map(m => (
               <option key={m.id} value={m.id}>
-                {m.date} · {m.meal_type.charAt(0).toUpperCase() + m.meal_type.slice(1)} (ID: {m.id})
+                {fmtDateLocal(m.date)} · {m.meal_type.charAt(0).toUpperCase() + m.meal_type.slice(1)} (ID: {m.id})
               </option>
             ))}
           </select>

@@ -4,10 +4,10 @@ import { Download, Printer } from 'lucide-react';
 import { api, parseApiError } from '../api/api';
 import useLocations, { LocationPicker } from '../hooks/useLocations';
 import { Card, ErrorBox, PageHeader, Spinner, Stat, btn, btnGhost, fmtDate, input, usd } from '../components/ui';
-import { fromLbs, weightUnit } from '../utils/market';
+import { fromLbs, isoLocal, weightUnit } from '../utils/market';
 import { useAuth } from '../context/AuthContext';
 
-const thisMonth = () => new Date().toISOString().slice(0, 7);
+const thisMonth = () => isoLocal().slice(0, 7);
 
 export default function ROIDashboard() {
   const { user } = useAuth();

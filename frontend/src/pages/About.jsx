@@ -17,7 +17,7 @@ export default function About() {
             <img 
               src="/foodsavo.png" 
               alt="FoodSavo Logo" 
-              className="h-8 w-auto object-contain"
+              className="h-11 w-auto object-contain"
             />
           </Link>
           <Link to="/" className="text-stone-600 hover:text-stone-900 font-semibold transition-colors">
@@ -219,7 +219,7 @@ export default function About() {
                 <img 
                   src="/foodsavo.png" 
                   alt="FoodSavo Logo" 
-                  className="h-8 w-auto object-contain"
+                  className="h-11 w-auto object-contain"
                 />
                 <span className="text-lg font-black text-white">FoodSavo</span>
               </div>

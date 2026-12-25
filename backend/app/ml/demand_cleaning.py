@@ -190,11 +190,11 @@ def clean_demand(sales: pd.DataFrame, depletion: Optional[Dict[str, Set[date]]] 
     if "on_promotion" not in df.columns:
         df["on_promotion"] = False
     df["on_promotion"] = df["on_promotion"].fillna(False).astype(bool)
-    agg = df.groupby(["sale_date", "daypart", "menu_item_name"], as_index=False).agg(
-        quantity=("quantity", "sum"),
-        revenue=("revenue", lambda s: s.sum(min_count=1)),
-        on_promotion=("on_promotion", "max"),
-    )
+    keys = ["sale_date", "daypart", "menu_item_name"]
+    grouped = df.groupby(keys, as_index=False)
+    agg = grouped.agg(quantity=("quantity", "sum"), on_promotion=("on_promotion", "max"))
+    # Revenue stays missing when every row of the group is missing (min_count=1); built-in sum, not a per-group lambda
+    agg.insert(4, "revenue", df.groupby(keys)["revenue"].sum(min_count=1).to_numpy())
     agg["raw_quantity"] = agg["quantity"].astype(float)
     agg["was_imputed"] = False
     depletion = {k.strip().lower(): v for k, v in (depletion or {}).items()}
