@@ -729,6 +729,13 @@ class PrepTask(Base):
     prep_minutes = Column(Float)                      # labor to make planned_qty
     labor_by_daypart = Column(Text)                   # JSON {daypart: minutes}, split by the item's daypart mix
     notes = Column(Text)
+    # Low-confidence forecasts (new dish or store, little history) get a bigger buffer; see app.demand_adjust
+    data_sufficiency = Column(String)                 # sufficient | limited | insufficient
+    buffer_pct = Column(Float)                        # extra share added to the forecast, e.g. 0.2 = +20%
+    # The chef changed the number to make: the plan's number before the change, and why
+    adjusted_from_qty = Column(Float)
+    adjust_reason = Column(Text)
+    sold_out = Column(Boolean, default=False)         # confirmed by staff: every plate made was sold
     completed_by_user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     completed_at = Column(DateTime(timezone=True))
     created_at = Column(DateTime(timezone=True), server_default=func.now())

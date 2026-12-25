@@ -32,6 +32,50 @@ from app.us_calendar import local_today
 
 router = APIRouter(prefix="/hq", tags=["hq"])
 
+MISSING_LOOKBACK_DAYS = 7
+PARTIAL_DAY_SHARE = 0.2
+
+
+def missing_sales_days(db: Session, org_id: int, location_id: int, today: date) -> list:
+    """
+    Days in the last week (not today) with no sales entered and no closure recorded, for a store that does enter
+    sales (some in the 4 weeks before). A missing day would otherwise be read as a day nobody came.
+    """
+    missing, _ = sales_entry_gaps(db, org_id, location_id, today)
+    return missing
+
+
+def sales_entry_gaps(db: Session, org_id: int, location_id: int, today: date):
+    """
+    (missing, partial) days in the last week, not counting today or recorded closures. Missing: no sales entered.
+    Partial: under PARTIAL_DAY_SHARE of the store's usual daily total (the median of the 4 weeks before), which
+    usually means only part of the day was entered. Both would be read by the forecast as quiet days.
+    Only for stores that already enter sales regularly.
+    """
+    from statistics import median
+    from app.models.db_models import StoreClosure
+    since = today - timedelta(days=MISSING_LOOKBACK_DAYS)
+    rows = db.query(ItemSale.sale_date, func.sum(ItemSale.quantity)).filter(
+        ItemSale.organization_id == org_id, ItemSale.location_id == location_id,
+        ItemSale.sale_date >= today - timedelta(days=MISSING_LOOKBACK_DAYS + 28), ItemSale.sale_date < today,
+    ).group_by(ItemSale.sale_date).all()
+    totals = {d: float(q or 0) for d, q in rows}
+    earlier = [q for d, q in totals.items() if d < since]
+    if not earlier:
+        return [], []                                # new store or no regular entry yet: nothing to compare with
+    usual = median(earlier)
+    closed = set()
+    for c in db.query(StoreClosure).filter(StoreClosure.organization_id == org_id, StoreClosure.location_id == location_id,
+                                           StoreClosure.end_date >= since, StoreClosure.start_date < today).all():
+        d = max(c.start_date, since)
+        while d <= min(c.end_date, today - timedelta(days=1)):
+            closed.add(d)
+            d += timedelta(days=1)
+    days = [since + timedelta(days=i) for i in range(MISSING_LOOKBACK_DAYS)]
+    missing = [d for d in days if d not in totals and d not in closed]
+    partial = [d for d in days if d in totals and d not in closed and usual > 0 and totals[d] < PARTIAL_DAY_SHARE * usual]
+    return missing, partial
+
 
 def _category_items(db, org_id, category):
     if not category:
@@ -278,6 +322,18 @@ def store(location_id: int, channel: str = "ALL", current_user: User = Depends(C
     if pending:
         actions.append({"type": "prep", "severity": "medium", "count": len(pending),
                         "message": f"{plural(len(pending), 'dish', 'dishes')} still to make today.", "link": "/prep"})
+    missing, partial = sales_entry_gaps(db, org, loc.id, today)
+
+    def days_txt(ds):
+        return ", ".join(d.strftime("%a %d %b") for d in ds[:4]) + (f" and {len(ds) - 4} more" if len(ds) > 4 else "")
+    if missing:
+        actions.append({"type": "missing_sales", "severity": "medium", "count": len(missing),
+                        "message": f"No sales entered for {days_txt(missing)}. Add them, or mark the store closed, so "
+                                   "the forecast doesn't read them as quiet days.", "link": "/import"})
+    if partial:
+        actions.append({"type": "missing_sales", "severity": "medium", "count": len(partial), "partial": True,
+                        "message": f"Sales look incomplete for {days_txt(partial)} (far below a usual day). Add the "
+                                   "rest so the forecast doesn't read them as quiet days.", "link": "/import"})
     from app.routers.forecast_quality import location_drift
     dr = location_drift(db, org, loc.id, today)
     if dr["status"] == "drift":

@@ -4,6 +4,7 @@ import { api, parseApiError } from '../api/api';
 import useLocations, { LocationPicker, NoLocations } from '../hooks/useLocations';
 import { Card, ChannelPills, ErrorBox, PageHeader, Spinner, Stat, TagPills, btn, usd } from '../components/ui';
 import OverrideDrawer from '../components/OverrideDrawer';
+import BulkOrderDialog from '../components/BulkOrderDialog';
 import { formatWeight } from '../utils/market';
 import { useAuth } from '../context/AuthContext';
 
@@ -15,7 +16,7 @@ const ACTION_STYLE = {
   medium: 'bg-yellow-50 hover:bg-yellow-100 text-yellow-900 border-yellow-200',
   low: 'bg-blue-50 hover:bg-blue-100 text-blue-900 border-blue-200',
 };
-const ACTION_ICON = { forecast: '📈', prep: '🍳', purchasing: '🛒', inventory: '📦' };
+const ACTION_ICON = { forecast: '📈', prep: '🍳', purchasing: '🛒', inventory: '📦', missing_sales: '🗓️' };
 
 export default function StoreDashboard() {
   const { user } = useAuth();
@@ -24,6 +25,7 @@ export default function StoreDashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [drawer, setDrawer] = useState(false);
+  const [bulk, setBulk] = useState(false);
   const canAdjust = ['owner', 'admin', 'manager'].includes(user?.role);
 
   const [channel, setChannel] = useState('ALL');
@@ -53,6 +55,7 @@ export default function StoreDashboard() {
     <div className="max-w-5xl mx-auto space-y-5 py-4 px-4">
       <PageHeader title={data.location.name} subtitle={`Today, ${new Date(`${data.location.today}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}`}>
         <LocationPicker locations={locations} locationId={locationId} setLocationId={setLocationId} />
+        {canAdjust && <button type="button" className={btn} onClick={() => setBulk(true)}>🍱 Bulk order</button>}
         {canAdjust && <button type="button" className={btn} onClick={() => setDrawer(true)}>📣 Busy day / promo</button>}
         {['owner', 'admin'].includes(user?.role) && <Link to="/hq" className="text-sm font-semibold text-orange-600 self-center min-h-[44px] flex items-center">All stores →</Link>}
       </PageHeader>
@@ -117,6 +120,8 @@ export default function StoreDashboard() {
           )}
         </Card>
       </div>
+      <BulkOrderDialog open={bulk} onClose={() => setBulk(false)} locationId={locationId} today={data.location.today}
+        items={data.override_items} onChanged={load} />
       <OverrideDrawer open={drawer} onClose={() => setDrawer(false)} locationId={locationId} today={data.location.today}
         items={data.override_items} overrides={data.active_overrides} canAllLocations={['owner', 'admin'].includes(user?.role)}
         onChanged={load} />

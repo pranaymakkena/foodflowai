@@ -73,6 +73,11 @@ def _task_out(t: PrepTask) -> dict:
         "covered_by_carry_over": (t.planned_qty or 0) <= 0,
         "prep_minutes": t.prep_minutes or 0.0,
         "labor_by_daypart": json.loads(t.labor_by_daypart) if t.labor_by_daypart else {},
+        "data_sufficiency": t.data_sufficiency,
+        "low_confidence": t.data_sufficiency in ("limited", "insufficient"),
+        "buffer_pct": t.buffer_pct or 0.0,
+        "adjusted_from_qty": t.adjusted_from_qty, "adjust_reason": t.adjust_reason,
+        "sold_out": bool(t.sold_out),
     }
 
 
@@ -135,6 +140,10 @@ class TaskUpdate(BaseModel):
     shortage_qty: Optional[float] = Field(default=None, ge=0)
     excess_qty: Optional[float] = Field(default=None, ge=0)
     notes: Optional[str] = Field(default=None, max_length=1000)
+    # The chef's own number to make (servings), and why; the plan's number is kept in adjusted_from_qty
+    planned_qty: Optional[float] = Field(default=None, ge=0, le=100000)
+    adjust_reason: Optional[str] = Field(default=None, max_length=200)
+    sold_out: Optional[bool] = None
 
 
 @router.patch("/tasks/{task_id}")
@@ -149,9 +158,21 @@ def update_task(
     ).first()
     if not t:
         raise HTTPException(status_code=404, detail="Prep task not found")
+    get_location_or_404(db, current_user, t.location_id)     # staff limited to some stores can't edit others
     data = req.model_dump(exclude_none=True)
     if "status" in data and data["status"] not in PREP_STATUSES:
         raise HTTPException(status_code=400, detail=f"status must be one of {sorted(PREP_STATUSES)}")
+    new_qty = data.pop("planned_qty", None)
+    reason = data.pop("adjust_reason", None)
+    if new_qty is not None and abs(new_qty - (t.planned_qty or 0)) > 1e-9:
+        original = t.adjusted_from_qty if t.adjusted_from_qty is not None else t.planned_qty
+        t.planned_qty = float(new_qty)
+        if abs(new_qty - (original or 0)) < 1e-9:          # set back to the plan's number: no longer a change
+            t.adjusted_from_qty, t.adjust_reason = None, None
+        else:
+            t.adjusted_from_qty, t.adjust_reason = original, (reason or "").strip() or None
+    elif reason is not None and t.adjusted_from_qty is not None:
+        t.adjust_reason = reason.strip() or None
     for k, v in data.items():
         setattr(t, k, v)
     if data.get("status") == "done":

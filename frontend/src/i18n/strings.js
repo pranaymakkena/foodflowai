@@ -65,7 +65,8 @@ const en = {
   q_foreign_object: 'Hair or object', q_other: 'Other',
   ch_all: 'All', ch_dine_in: 'Dine-in', ch_pickup: 'Pickup', ch_delivery: 'Delivery',
   // Sold today
-  s_how_many: 'How many sold today?', s_order_type: 'Order type (you can skip)', s_saved: 'Saved: {qty} {item}',
+  s_how_many: 'How many sold today?',
+  so_q: 'You sold {sold} {item}. {made} were made. Did it sell out?', so_yes: 'Yes, all gone', so_no: 'No, some left', so_saved: 'Marked {item} as sold out', s_order_type: 'Order type (you can skip)', s_saved: 'Saved: {qty} {item}',
   s_so_far: 'Already saved today: {n}',
 };
 
@@ -120,7 +121,8 @@ const hi = {
   q_not_fresh: 'ताज़ा नहीं', q_soggy: 'गीला हो गया', q_small_portion: 'मात्रा कम', q_poor_presentation: 'दिखने में खराब',
   q_foreign_object: 'बाल या कोई चीज़', q_other: 'अन्य',
   ch_all: 'सभी', ch_dine_in: 'यहीं खाया', ch_pickup: 'पार्सल ले गए', ch_delivery: 'डिलीवरी',
-  s_how_many: 'आज कितने बिके?', s_order_type: 'ऑर्डर का प्रकार (छोड़ सकते हैं)', s_saved: 'सेव: {item} {qty}',
+  s_how_many: 'आज कितने बिके?',
+  so_q: 'आपने {sold} {item} बेचे। {made} बने थे। क्या सब बिक गया?', so_yes: 'हाँ, सब खत्म', so_no: 'नहीं, कुछ बचा है', so_saved: '{item}: सब बिक गया, दर्ज किया', s_order_type: 'ऑर्डर का प्रकार (छोड़ सकते हैं)', s_saved: 'सेव: {item} {qty}',
   s_so_far: 'आज पहले से सेव: {n}',
 };
 
@@ -176,7 +178,8 @@ const te = {
   q_not_fresh: 'తాజాగా లేదు', q_soggy: 'మెత్తబడిపోయింది', q_small_portion: 'పరిమాణం తక్కువ', q_poor_presentation: 'చూడటానికి బాగాలేదు',
   q_foreign_object: 'వెంట్రుక లేదా వస్తువు', q_other: 'ఇతర',
   ch_all: 'అన్నీ', ch_dine_in: 'ఇక్కడే తిన్నారు', ch_pickup: 'పార్సిల్ తీసుకెళ్లారు', ch_delivery: 'డెలివరీ',
-  s_how_many: 'ఈరోజు ఎన్ని అమ్ముడయ్యాయి?', s_order_type: 'ఆర్డర్ రకం (వదిలేయవచ్చు)', s_saved: 'సేవ్: {item} {qty}',
+  s_how_many: 'ఈరోజు ఎన్ని అమ్ముడయ్యాయి?',
+  so_q: 'మీరు {sold} {item} అమ్మారు. {made} తయారు చేశారు. అన్నీ అమ్ముడయ్యాయా?', so_yes: 'అవును, అన్నీ అయిపోయాయి', so_no: 'లేదు, కొంత మిగిలింది', so_saved: '{item}: అన్నీ అమ్ముడయ్యాయి అని నమోదు చేశాం', s_order_type: 'ఆర్డర్ రకం (వదిలేయవచ్చు)', s_saved: 'సేవ్: {item} {qty}',
   s_so_far: 'ఈరోజు ఇప్పటికే సేవ్: {n}',
 };
 
@@ -232,7 +235,8 @@ const es = {
   q_not_fresh: 'No fresco', q_soggy: 'Aguado', q_small_portion: 'Porción pequeña', q_poor_presentation: 'Se veía mal',
   q_foreign_object: 'Pelo u objeto', q_other: 'Otro',
   ch_all: 'Todo', ch_dine_in: 'En el local', ch_pickup: 'Para llevar', ch_delivery: 'A domicilio',
-  s_how_many: '¿Cuántos se vendieron hoy?', s_order_type: 'Tipo de pedido (puedes omitirlo)', s_saved: 'Guardado: {qty} {item}',
+  s_how_many: '¿Cuántos se vendieron hoy?',
+  so_q: 'Vendiste {sold} {item}. Se hicieron {made}. ¿Se agotó?', so_yes: 'Sí, se acabó', so_no: 'No, quedó algo', so_saved: '{item} marcado como agotado', s_order_type: 'Tipo de pedido (puedes omitirlo)', s_saved: 'Guardado: {qty} {item}',
   s_so_far: 'Ya guardado hoy: {n}',
 };
 

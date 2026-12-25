@@ -11,10 +11,16 @@ const todayISO = () => {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 };
 
+// Why the chef changed the number (kept with the task, so managers can see how often the plan was overruled)
+const CHANGE_REASONS = ['Bulk order', 'More guests expected', 'Fewer guests expected', 'Festival / event', 'Ingredient short', 'Other'];
+
 function TaskCard({ task, onSave }) {
   const [actual, setActual] = useState(task.actual_prepared_qty ?? '');
   const [mode, setMode] = useState(null); // 'short' | 'excess'
   const [amount, setAmount] = useState('');
+  const [editing, setEditing] = useState(false);
+  const [newQty, setNewQty] = useState('');
+  const [reason, setReason] = useState('');
   const [saving, setSaving] = useState(false);
   const done = task.status === 'done';
 
@@ -45,8 +51,42 @@ function TaskCard({ task, onSave }) {
         <div className="text-right">
           <p className="text-3xl font-black text-slate-900">{task.planned_qty}</p>
           <p className="text-xs text-slate-500">to prep</p>
+          {!editing && (
+            <button type="button" onClick={() => { setEditing(true); setNewQty(String(task.planned_qty)); setReason(task.adjust_reason || ''); }}
+              className="mt-1 text-xs font-bold text-orange-600 min-h-[32px]">✏️ Change number</button>)}
         </div>
       </div>
+      {task.low_confidence && (
+        <p className="mt-2 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5">
+          ⚠️ Low confidence: {task.data_sufficiency === 'insufficient' ? 'new dish or very little history' : 'limited history'}.
+          {task.buffer_pct > 0 && ` ${Math.round(task.buffer_pct * 100)}% extra is included.`} Check the number.
+        </p>)}
+      {task.adjusted_from_qty !== null && task.adjusted_from_qty !== undefined && (
+        <p className="mt-2 text-xs font-bold text-sky-800 bg-sky-50 border border-sky-200 rounded-xl px-3 py-1.5">
+          👨‍🍳 Chef changed {num(task.adjusted_from_qty)} → {num(task.planned_qty)}{task.adjust_reason ? `: ${task.adjust_reason}` : ''}
+        </p>)}
+      {task.sold_out && <p className="mt-2 text-xs font-bold text-red-800 bg-red-50 border border-red-200 rounded-xl px-3 py-1.5">🚫 Sold out: every plate made was sold</p>}
+      {editing && (
+        <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3 space-y-2">
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">Plates to make
+            <input type="number" inputMode="numeric" min="0" value={newQty} onChange={(e) => setNewQty(e.target.value)}
+              className="w-24 border border-slate-300 rounded-xl px-3 py-2 text-lg font-bold text-center bg-white" autoFocus />
+          </label>
+          <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Reason">
+            {CHANGE_REASONS.map((r) => (
+              <button key={r} type="button" role="radio" aria-checked={reason === r} onClick={() => setReason(r)}
+                className={`px-3 min-h-[36px] rounded-full text-xs font-bold border ${reason === r ? 'bg-slate-900 text-white border-slate-900' : 'bg-white border-slate-200 text-slate-600'}`}>{r}</button>))}
+          </div>
+          <div className="flex gap-2">
+            <button type="button" disabled={saving || newQty === '' || Number(newQty) < 0}
+              onClick={async () => { await save({ planned_qty: Number(newQty), adjust_reason: reason || null }); setEditing(false); }}
+              className="flex-1 py-2.5 rounded-xl bg-slate-900 text-white font-bold disabled:opacity-50">Save</button>
+            {task.adjusted_from_qty !== null && task.adjusted_from_qty !== undefined && (
+              <button type="button" disabled={saving} onClick={async () => { await save({ planned_qty: task.adjusted_from_qty }); setEditing(false); }}
+                className="px-3 rounded-xl border border-slate-300 bg-white text-sm font-bold">Back to {num(task.adjusted_from_qty)}</button>)}
+            <button type="button" onClick={() => setEditing(false)} className="px-3 rounded-xl border border-slate-300 bg-white text-sm font-bold">Cancel</button>
+          </div>
+        </div>)}
       {hasMath && (task.carry_over_qty > 0 || batched) && (
         <p className="mt-2 text-xs text-slate-500">
           Forecast {Math.round(task.forecast_qty)}

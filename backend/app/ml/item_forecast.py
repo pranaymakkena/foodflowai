@@ -41,7 +41,7 @@ SUFFICIENT_ITEM_DAYS = 56
 LIMITED_ITEM_DAYS = 14
 MIN_DAYS_FOR_30_DAY_HORIZON = 90
 MIN_RESIDUALS_FOR_INTERVAL = 30
-BACKTEST_ORIGINS = 4             # weekly origins
+BACKTEST_ORIGINS = 8             # weekly origins (8 rolling windows; fewer when history is short)
 BACKTEST_HORIZON = 7
 
 # Velocity tiers

@@ -16,6 +16,7 @@ export default function SalesCount() {
   const [qty, setQty] = useState(0);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
+  const [ask, setAsk] = useState(null);          // {id, item, made, sold}: "did it sell out?"
 
   const loadToday = useCallback(() => {
     if (!locationId) return;
@@ -43,6 +44,7 @@ export default function SalesCount() {
         data: { location_id: locationId, replace_existing: true, rows: [row] } });
       const saved = t('s_saved', { qty: n, item: dish.dish_name });
       setResult({ ok: true, text: r.queued ? `${saved} · ${t('off_saved_later')}` : saved });
+      if (!r.queued) checkSoldOut(dish.dish_name, savedFor(dish.dish_name) - savedFor(dish.dish_name, channel) + n);
       if (r.queued) {
         // Show the new total straight away, and keep it on the phone until the internet is back
         const same = (x) => x.sale_date === today && x.menu_item_name.toLowerCase() === dish.dish_name.toLowerCase() && x.channel === channel && x.daypart === 'all_day';
@@ -55,11 +57,39 @@ export default function SalesCount() {
     finally { setBusy(false); }
   };
 
+  // Sold as many as the kitchen made? Then demand was probably higher: ask, so the forecast isn't pulled down
+  const checkSoldOut = async (name, sold) => {
+    try {
+      const plan = (await cachedGet(`/prep/plan?location_id=${locationId}`)).data;
+      const task = (plan.tasks || []).find((x) => x.menu_item_name.toLowerCase() === name.toLowerCase());
+      const made = task ? (task.actual_prepared_qty ?? task.planned_qty) : 0;
+      if (task && made > 0 && sold >= made && !task.sold_out) setAsk({ id: task.id, item: name, made, sold });
+    } catch { /* no prep list today: nothing to compare with */ }
+  };
+  const answerSoldOut = async (yes) => {
+    const a = ask;
+    setAsk(null);
+    if (!yes || !a) return;
+    try {
+      const r = await sendOrQueue({ method: 'patch', url: `/prep/tasks/${a.id}`, data: { sold_out: true }, label: `🚫 ${a.item}` });
+      const text = t('so_saved', { item: a.item });
+      setResult({ ok: true, text: r.queued ? `${text} · ${t('off_saved_later')}` : text });
+    } catch { setResult({ ok: false, text: t('error_save') }); }
+  };
+
   const speakText = () => (dish ? [dish.dish_name, t('s_how_many')] : [t('g_dish')]).join('. ');
   return (
     <KitchenScreen icon="💰" title={t('k_sales')} color="sales" speakText={speakText}
       store={<StorePicker locations={locations} locationId={locationId} setLocationId={setLocationId} />}>
       <Result ok={result?.ok} text={result?.text} />
+      {ask && (
+        <div role="alertdialog" aria-label={t('so_q', ask)} className="rounded-3xl border-2 border-red-300 bg-red-50 p-4 space-y-3">
+          <p className="text-xl font-black text-stone-900">🚫 {t('so_q', ask)}</p>
+          <div className="grid grid-cols-2 gap-3">
+            <button type="button" onClick={() => answerSoldOut(true)} className="rounded-2xl bg-red-600 text-white font-black text-lg min-h-[64px]">✓ {t('so_yes')}</button>
+            <button type="button" onClick={() => answerSoldOut(false)} className="rounded-2xl border-2 border-stone-300 bg-white font-black text-lg min-h-[64px]">✗ {t('so_no')}</button>
+          </div>
+        </div>)}
       {!dish ? (<>
         <Question>{t('g_dish')}</Question>
         {dishes.length === 0 ? <EmptyNote icon="🤷" text={t('no_dishes')} /> : (

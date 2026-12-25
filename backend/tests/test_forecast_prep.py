@@ -260,7 +260,11 @@ def test_velocity_tiers_split_20_50_30():
     assert tiers["Fries"]["label"] == "Top 20% Hero" and tiers["Pie"]["label"] == "Slow Mover"
 
 
-def test_quantile_models_promos_and_tier_a_calibration():
+def test_quantile_models_promos_and_tier_a_calibration(monkeypatch):
+    # This checks the XGBoost path (quantiles, promos, Tier A). With 8 windows the baseline wins on this synthetic
+    # data, so keep the 4 windows the scenario was built for.
+    from app.ml import item_forecast
+    monkeypatch.setattr(item_forecast, "BACKTEST_ORIGINS", 4)
     from app.ml.item_forecast import ForecastContext, forecast_location
     df = _grill_sales()
     last = df.sale_date.max()

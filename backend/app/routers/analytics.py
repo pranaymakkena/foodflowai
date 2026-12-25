@@ -39,7 +39,7 @@ def _dish_backtest_accuracy(db: Session, user: User, location_id: Optional[int])
         q = q.filter(ForecastRun.location_id.in_(allowed))
     run_ids = [rid for _, rid in q.group_by(ForecastRun.location_id).all()]
     n = abs_err = sold = net = 0.0
-    stores = 0
+    stores = weeks = 0
     for run in db.query(ForecastRun).filter(ForecastRun.id.in_(run_ids)).all() if run_ids else []:
         try:
             bt = (json.loads(run.metrics) if isinstance(run.metrics, str) else (run.metrics or {})).get("backtest") or {}
@@ -54,6 +54,7 @@ def _dish_backtest_accuracy(db: Session, user: User, location_id: Optional[int])
         units = e / float(m["wape"]) if e > 0 else 0.0  # a perfect backtest adds no error
         n += m["n"]; abs_err += e; sold += units; net += float(m.get("bias_pct") or 0.0) * units
         stores += 1
+        weeks = max(weeks, len(bt.get("origins") or []))
     if not n:
         return None
     mae, wape, bias = abs_err / n, (abs_err / sold * 100 if sold else 0.0), net / n
@@ -70,7 +71,7 @@ def _dish_backtest_accuracy(db: Session, user: User, location_id: Optional[int])
             "mape": f"Total error is {wape:.1f}% of plates sold",
             "bias": f"Forecasts {'over' if bias > 0 else 'under'}-estimate by {abs(bias):.1f} plates per dish-day",
         },
-        "note": f"Backtest on the last 4 weeks of sales, {stores} store{'s' if stores != 1 else ''}, dish level.",
+        "note": f"Backtest on {weeks or 'several'} weekly windows of recent sales, {stores} store{'s' if stores != 1 else ''}, dish level.",
     }
 
 

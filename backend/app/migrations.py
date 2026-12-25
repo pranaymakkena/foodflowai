@@ -226,6 +226,12 @@ def run_migrations():
             ("prep_tasks", "batches", "FLOAT"),
             ("prep_tasks", "prep_minutes", "FLOAT"),
             ("prep_tasks", "labor_by_daypart", "TEXT"),
+            # Low-confidence buffer, chef changes, sold-out confirmation
+            ("prep_tasks", "data_sufficiency", "VARCHAR"),
+            ("prep_tasks", "buffer_pct", "FLOAT"),
+            ("prep_tasks", "adjusted_from_qty", "FLOAT"),
+            ("prep_tasks", "adjust_reason", "TEXT"),
+            ("prep_tasks", "sold_out", "BOOLEAN DEFAULT FALSE"),
             # App language per user (en | hi | te | es)
             ("users", "language", "VARCHAR"),
             # Profit intelligence rates (JSON, see app.profit)

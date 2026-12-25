@@ -62,13 +62,30 @@ def ingredient_stockouts(db: Session, org_id: int, location_id: int) -> Dict[str
                      StockMovement.quantity).filter(
         StockMovement.organization_id == org_id, StockMovement.location_id == location_id,
     ).order_by(StockMovement.movement_date, StockMovement.id).all()
+    out = kitchen_sold_out_days(db, org_id, location_id)
     if not moves:
-        return {}
+        return out
     links = db.query(Recipe.ingredient_id, MenuItem.dish_name).join(MenuItem, MenuItem.id == Recipe.menu_item_id) \
         .join(Menu, Menu.id == MenuItem.menu_id).filter(
             Menu.organization_id == org_id, Menu.location_id == location_id, Recipe.ingredient_id.isnot(None),
         ).all()
-    return item_depletion(depletion_dates([tuple(m) for m in moves]), [tuple(l) for l in links])
+    for item, days in item_depletion(depletion_dates([tuple(m) for m in moves]), [tuple(l) for l in links]).items():
+        out.setdefault(item, set()).update(days)
+    return out
+
+
+def kitchen_sold_out_days(db: Session, org_id: int, location_id: int) -> Dict[str, set]:
+    """Days staff confirmed a dish sold out (or recorded it ran out). They are treated like an ingredient stock-out,
+    so a day cut short isn't read as low demand (see app.ml.demand_cleaning)."""
+    from app.models.db_models import PrepTask
+    rows = db.query(PrepTask.menu_item_name, PrepTask.prep_date).filter(
+        PrepTask.organization_id == org_id, PrepTask.location_id == location_id,
+        (PrepTask.sold_out.is_(True)) | (PrepTask.shortage_qty > 0),
+    ).all()
+    out: Dict[str, set] = {}
+    for name, d in rows:
+        out.setdefault(name.strip().lower(), set()).add(d)
+    return out
 
 
 def hourly_sales(db: Session, org_id: int, location_id: int) -> Optional[pd.DataFrame]:

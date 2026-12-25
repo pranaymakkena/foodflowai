@@ -224,6 +224,11 @@ def _latest_done_by_item(db: Session, org_id: int, location_id: int, d: date, lo
     return out
 
 
+# Extra servings for forecasts with little history behind them (a new dish or a new store): running out of a dish
+# the kitchen can't yet predict costs more than a few extra plates. Applied to the forecast before carry-over.
+LOW_CONFIDENCE_BUFFER = {"insufficient": 0.20, "limited": 0.10}
+
+
 def build_prep_plan(db: Session, org_id: int, location_id: int, d: date) -> Optional[dict]:
     """
     (Re)build the prep checklist for date d from effective forecasts. For each item:
@@ -248,15 +253,19 @@ def build_prep_plan(db: Session, org_id: int, location_id: int, d: date) -> Opti
     existing = db.query(PrepTask).filter(
         PrepTask.organization_id == org_id, PrepTask.location_id == location_id, PrepTask.prep_date == d,
     ).all()
+    # Kept on a rebuild: anything staff touched, including a number the chef changed
     touched = {t.menu_item_name.lower(): t for t in existing
-               if t.status != "pending" or t.actual_prepared_qty is not None}
+               if t.status != "pending" or t.actual_prepared_qty is not None or t.adjusted_from_qty is not None}
     for t in existing:
         if t.menu_item_name.lower() not in touched:
             db.delete(t)
     db.flush()
     created, top_ups, covered = 0, [], []
     for e in eff:
-        name, qty = e["menu_item_name"], e["predicted_qty"]
+        name, forecast = e["menu_item_name"], e["predicted_qty"]
+        suff = getattr(e.get("row"), "data_sufficiency", None)
+        buffer = LOW_CONFIDENCE_BUFFER.get(suff, 0.0)
+        qty = forecast * (1 + buffer)
         key = name.strip().lower()
         mi = menu.get(key)
         t = touched.get(name.lower())
@@ -268,7 +277,7 @@ def build_prep_plan(db: Session, org_id: int, location_id: int, d: date) -> Opti
                 top_ups.append({"menu_item_name": name, "prepared_qty": made, "needed_qty": math.ceil(need),
                                 "top_up_qty": extra})
             continue
-        if qty <= 0:
+        if forecast <= 0:
             continue
         carry, note = 0.0, ""
         prev = previous.get(key)
@@ -282,12 +291,13 @@ def build_prep_plan(db: Session, org_id: int, location_id: int, d: date) -> Opti
         parts = split_minutes(minutes, e["daypart_share"])
         db.add(PrepTask(
             organization_id=org_id, location_id=location_id, prep_date=d, menu_item_name=name,
-            planned_qty=float(made), forecast_qty=qty, need_qty=round(need, 3), carry_over_qty=carry,
+            planned_qty=float(made), forecast_qty=forecast, need_qty=round(need, 3), carry_over_qty=carry,
+            data_sufficiency=suff, buffer_pct=buffer or None,
             carry_over_note=note or None, batch_size=(mi.batch_size if mi else 1.0) or 1.0, batches=float(batches),
             prep_minutes=round(minutes, 2), labor_by_daypart=json.dumps(parts) if parts else None))
         created += 1
         if made <= 0:
-            covered.append({"menu_item_name": name, "forecast_qty": round(qty, 1), "carry_over_qty": carry})
+            covered.append({"menu_item_name": name, "forecast_qty": round(forecast, 1), "carry_over_qty": carry})
     db.flush()
     return {"prep_date": d.isoformat(), "tasks_created": created, "tasks_kept": len(touched), "top_ups": top_ups,
             "covered_by_carry_over": covered}
