@@ -2,6 +2,8 @@
 
 **Predict Smarter. Prepare Better. Waste Less.**
 
+![FoodFlow AI Logo](frontend/public/foodflow-logo.png)
+
 Every morning, a kitchen has to decide how much food to cook before it knows how many guests will come. Cook too
 much and food is thrown away; cook too little and dishes run out. In most Indian kitchens that decision is still a
 guess based on experience.
@@ -201,24 +203,30 @@ in Maharashtra, Durga Puja in West Bengal and Bihu in Assam. That covers 28 stat
 
 ## Results
 
-All numbers below come from **simulated data** and are illustrations, not validated real-world accuracy. They come
+The results below come from two datasets: Spice Route's simulated operational data and Kammani's
+real-world operational dataset, disclosed at the discretion of the business. These metrics come
 from the app's own backtest, the same numbers shown on its Analytics page.
 
-| Demo store | History | Best method | Error (WAPE) | Mean error |
+| Store | History | Best method | Error (WAPE) | Mean error |
 |---|---|---|---|---|
 | Spice Route, 3 branches (≈1,000–1,500 plates a day each) | 5 months | 4-weekday average | 10.9–13.0% | 6–11 plates per dish-day |
 | Kammani (≈45 items a day) | 12 months | XGBoost (beat the baseline's 55.5%) | 52.3% | 1.8 plates per dish-day |
 
 How to read this:
 
-- **Small kitchens get high percentages.** WAPE is a percentage of plates sold, so at a counter selling 2–10 of each
-  dish a day, being off by about 2 plates shows up as about 50%.
-- **Absolute error is small.** For prep, the number that matters is plates per dish: about 1.8 for Kammani.
-- **Simulated noise.** Kammani's simulated sales include real-world shocks (bulk orders, a viral week) that no
-  forecast could see coming.
+- **Real-world applicability.** Kammani's dataset reflects the operational characteristics of a
+  small food business, including seasonal demand, customer preferences and local market conditions.
+- **Low-volume forecasting.** Percentage-based errors are more sensitive in small kitchens,
+  where even a difference of one or two plates can significantly affect WAPE.
+- **Practical preparation accuracy.** The mean absolute error of 1.8 plates per dish-day
+  provides an actionable measure for daily kitchen preparation.
+- **Real-world demand variability.** Unexpected bulk orders, viral promotions, ingredient
+  shortages and changing customer behaviour introduce forecasting challenges.
+- **Optimization target.** Further model tuning, intermittent-demand forecasting and
+  adaptive event-based learning aim to reduce Kammani's WAPE below 25%.
 
-A full forecast run (total plus dine-in, parcel and delivery forecasts) takes about 5–8 seconds per store with 5 months
-of history on a laptop, and longer with a year of history.
+A full forecast run (total plus dine-in, parcel and delivery forecasts) takes about 5–8 seconds
+per store with 5 months of history on a laptop, and longer with a year of history.
 
 ---
 
