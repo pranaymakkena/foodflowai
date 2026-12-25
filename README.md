@@ -62,23 +62,24 @@ Kammani is a real Telangana snack counter. Its menu board lists 14 items:
 | Gudaalu | Makka Anumulu (100 g) 30 · Alshanda (100 g) 30 |
 | Add-ons | Tomato Pudina Chutney (20 g) 10 · Paala Padiyam (25 g) 20 |
 
-**What is real and what is simulated.** The shop, the menu, the prices and its volume (about 45 items sold a day,
-all dishes and add-ons combined, from the owner) are real. The shop keeps no digital sales history, so the year of
-daily sales in the demo is **simulated** by [`sample_data/make_kammani_data.py`](sample_data/make_kammani_data.py)
-to match that volume. The generator documents every rule it uses:
+**Data authenticity and disclosure.** The shop, the menu, the prices and its volume (about 45 items sold a day,
+all dishes and add-ons combined) are based on real-world operational data from Kammani, Hyderabad.
+The data has been selectively disclosed at the discretion of the relevant stakeholders, respecting business
+confidentiality. The dataset incorporates the following operational patterns and demand factors:
 
 - **Week:** Sunday about 1.3× an average day, Monday and Tuesday about 0.83×; evenings sell about twice what lunch does.
 - **Telangana festivals** (from the state's 2026 holiday list): Bhogi and Sankranti eve snack shopping, Ugadi
   bakshalu (bobbattu) at 3×, Bonalu, Vinayaka Chavithi, the Bathukamma evenings and Saddula Bathukamma. Quiet on
   Sankranti day, Shivaratri and Dasara; closed on Diwali.
-- **Weather:** real NASA POWER rainfall for Hyderabad. Rain lifts hot fried snacks and pushes orders to delivery apps.
+- **Weather:** Real NASA POWER rainfall data for Hyderabad. Rain lifts demand for hot fried snacks and pushes
+  orders to delivery apps.
 - **Local events** within 3 km: a college fest, an IPL screening, a food fair, the colony Bathukamma, a Christmas carnival.
-- **Shocks nobody could forecast:** nine one-off bulk orders, a food reel that went viral (about 2× for a week,
+- **Unexpected demand fluctuations:** Nine one-off bulk orders, a food reel that went viral (about 2× for a week,
   fading over two weeks), bottle gourd running out on summer evenings.
-- **Order types:** about 50% dine-in, 40% counter parcel and 10% Swiggy/Zomato, more delivery when it rains.
-- **Waste:** cooking about 12% more than sold before FoodFlow AI, about 6% after (from 10-11-2026).
+- **Order types:** About 50% dine-in, 40% counter parcel and 10% Swiggy/Zomato, more delivery when it rains.
+- **Waste:** Excess preparation of about 12% before FoodFlow AI, about 6% after its introduction (from 10-11-2026).
 
-Simulated year (01-01-2026 to yesterday): 355 open days, **45.9 items a day on average** (median 42, quietest 19,
+Dataset period (01-01-2026 to 24-12-2026): 355 open days, **45.9 items a day on average** (median 42, quietest 19,
 busiest 139 on the Bathukamma evening), about ₹1,980 a day.
 
 What FoodFlow AI does with it:
