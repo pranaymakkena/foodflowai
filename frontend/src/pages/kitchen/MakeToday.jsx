@@ -28,7 +28,7 @@ export default function MakeToday() {
   const mark = async (task, status) => {
     setBusy(task.id); setResult(null);
     try {
-      const r = await sendOrQueue({ method: 'patch', url: `/prep/tasks/${task.id}`, data: { status }, label: `🍳 ${task.menu_item_name}` });
+      const r = await sendOrQueue({ method: 'patch', url: `/prep/tasks/${task.id}`, data: { status }, label: `🍛 ${task.menu_item_name}` });
       if (r.queued) {
         const change = (p) => (p ? { ...p, tasks: (p.tasks || []).map((x) => (x.id === task.id ? { ...x, status } : x)) } : p);
         setPlan(change);
@@ -56,7 +56,7 @@ export default function MakeToday() {
     ...pending.map((x) => `${x.menu_item_name}, ${fmt(x.planned_qty)} ${t('portions')}`)].join('. ');
 
   return (
-    <KitchenScreen icon="🍳" title={t('k_make')} color="make" speakText={speakText}
+    <KitchenScreen icon="🍛" title={t('k_make')} color="make" speakText={speakText}
       store={<StorePicker locations={locations} locationId={locationId} setLocationId={setLocationId} />}>
       <Result ok={result?.ok} text={result?.text} />
       {!plan ? <p className="text-lg text-stone-500">{t('loading')}</p> : tasks.length === 0 ? (

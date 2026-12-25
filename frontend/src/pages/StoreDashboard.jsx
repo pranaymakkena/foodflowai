@@ -7,6 +7,7 @@ import OverrideDrawer from '../components/OverrideDrawer';
 import BulkOrderDialog from '../components/BulkOrderDialog';
 import { fmtDayDate, formatWeight } from '../utils/market';
 import { useAuth } from '../context/AuthContext';
+import RupeeIcon from '../components/RupeeIcon';
 
 const CHANNEL_NAME = { DINE_IN: 'dine-in', PICKUP: 'pickup', DELIVERY_3PD: 'delivery apps' };
 
@@ -16,7 +17,7 @@ const ACTION_STYLE = {
   medium: 'bg-yellow-50 hover:bg-yellow-100 text-yellow-900 border-yellow-200',
   low: 'bg-blue-50 hover:bg-blue-100 text-blue-900 border-blue-200',
 };
-const ACTION_ICON = { forecast: '📈', prep: '🍳', purchasing: '🛒', inventory: '📦', missing_sales: '🗓️' };
+const ACTION_ICON = { forecast: '📈', prep: '🍛', purchasing: '🛒', inventory: '📦', missing_sales: '🗓️' };
 
 export default function StoreDashboard() {
   const { user } = useAuth();
@@ -83,8 +84,8 @@ export default function StoreDashboard() {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <Stat icon="💰" tone="blue" label="Sold today" value={data.today_sales.units == null ? '—' : Math.round(data.today_sales.units)} sub={data.today_sales.revenue_usd == null ? 'no sales entered yet' : usd(data.today_sales.revenue_usd)} />
-        <Stat icon="🍳" label="Prep today" value={data.prep.total ? `${data.prep.done}/${data.prep.total}` : '—'} sub="dishes made"
+        <Stat icon={<RupeeIcon />} tone="blue" label="Sold today" value={data.today_sales.units == null ? '—' : Math.round(data.today_sales.units)} sub={data.today_sales.revenue_usd == null ? 'no sales entered yet' : usd(data.today_sales.revenue_usd)} />
+        <Stat icon="🍛" label="Prep today" value={data.prep.total ? `${data.prep.done}/${data.prep.total}` : '—'} sub="dishes made"
           tone={!data.prep.total ? 'slate' : data.prep.done >= data.prep.total ? 'green' : 'yellow'} />
         <Stat icon="🗑️" label="Waste, last 7 days" value={data.waste_last_7d.records ? usd(data.waste_last_7d.cost_usd) : '—'} sub={data.waste_last_7d.records ? formatWeight(data.waste_last_7d.lbs) : 'nothing logged'} tone={data.waste_last_7d.cost_usd ? 'red' : 'slate'} />
       </div>

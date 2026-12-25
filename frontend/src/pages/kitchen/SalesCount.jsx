@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { cachedGet, sendOrQueue, updateCache } from '../../utils/offline';
 import { useT } from '../../i18n/LanguageContext';
+import RupeeIcon from '../../components/RupeeIcon';
 import { EmptyNote, KitchenScreen, dishVisual, Question, Result, SaveButton, Stepper, StorePicker, Tile, TileGrid, useKitchenLocation } from './KitchenUI';
 const ORDER_TYPES = [['DINE_IN', '🍽', 'ch_dine_in'], ['PICKUP', '🛍', 'ch_pickup'], ['DELIVERY_3PD', '🛵', 'ch_delivery']];
 
@@ -40,7 +41,7 @@ export default function SalesCount() {
     try {
       // The number is the total sold today for this dish and order type, so it replaces an earlier entry
       const row = { sale_date: today, menu_item_name: dish.dish_name, quantity: n, daypart: 'all_day', channel };
-      const r = await sendOrQueue({ url: '/sales/items', label: `💰 ${dish.dish_name}`,
+      const r = await sendOrQueue({ url: '/sales/items', label: `₹ ${dish.dish_name}`,
         data: { location_id: locationId, replace_existing: true, rows: [row] } });
       const saved = t('s_saved', { qty: n, item: dish.dish_name });
       setResult({ ok: true, text: r.queued ? `${saved} · ${t('off_saved_later')}` : saved });
@@ -79,7 +80,7 @@ export default function SalesCount() {
 
   const speakText = () => (dish ? [dish.dish_name, t('s_how_many')] : [t('g_dish')]).join('. ');
   return (
-    <KitchenScreen icon="💰" title={t('k_sales')} color="sales" speakText={speakText}
+    <KitchenScreen icon={<RupeeIcon />} title={t('k_sales')} color="sales" speakText={speakText}
       store={<StorePicker locations={locations} locationId={locationId} setLocationId={setLocationId} />}>
       <Result ok={result?.ok} text={result?.text} />
       {ask && (

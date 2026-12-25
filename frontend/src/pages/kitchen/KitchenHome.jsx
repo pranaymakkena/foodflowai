@@ -5,11 +5,12 @@ import { useAuth } from '../../context/AuthContext';
 import { NoLocations } from '../../hooks/useLocations';
 import { ListenButton, useT } from '../../i18n/LanguageContext';
 import { StorePicker, TASK_COLORS, useKitchenLocation } from './KitchenUI';
+import RupeeIcon from '../../components/RupeeIcon';
 
 export const KITCHEN_TASKS = [
-  { key: 'make', path: '/kitchen/prep', icon: '🍳', label: 'k_make' },
+  { key: 'make', path: '/kitchen/prep', icon: '🍛', label: 'k_make' },
   { key: 'waste', path: '/kitchen/waste', icon: '🗑️', label: 'k_waste' },
-  { key: 'sales', path: '/kitchen/sales', icon: '💰', label: 'k_sales' },
+  { key: 'sales', path: '/kitchen/sales', icon: <RupeeIcon />, label: 'k_sales' },
 ];
 
 export default function KitchenHome() {
