@@ -271,7 +271,7 @@ def dish_profitability(db: Session, org: Organization, location_id: int, start: 
             continue
         costs = _dish_costs(db, org_id, mi, s, ing_cache) if mi else {
             "ingredients": 0.0, "packaging": 0.0, "labor": 0.0, "cost_source": "missing",
-            "issues": ["Not on the menu, so FoodSavo has no cost for it"]}
+            "issues": ["Not on the menu, so FoodFlow AI has no cost for it"]}
         waste_per = waste.get(key, 0.0) / units if units else 0.0
 
         # Units by channel: tagged sales as recorded; untagged (ALL) sales split by the item's mix, else the store's,

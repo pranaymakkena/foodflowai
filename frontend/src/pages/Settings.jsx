@@ -221,7 +221,7 @@ function Privacy({ me }) {
     try {
       const r = await api.get('/privacy/export', { responseType: 'blob' });
       const url = URL.createObjectURL(r.data);
-      Object.assign(document.createElement('a'), { href: url, download: 'foodsavo_export.json' }).click();
+      Object.assign(document.createElement('a'), { href: url, download: 'foodflow_export.json' }).click();
       URL.revokeObjectURL(url);
     } catch (x) { setErr(parseApiError(x, 'Export failed')); }
   };

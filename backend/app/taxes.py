@@ -1,11 +1,11 @@
 """
-Taxes on FoodSavo subscription payments. Plan prices everywhere are shown excluding tax; the tax is added only on the
+Taxes on FoodFlow AI subscription payments. Plan prices everywhere are shown excluding tax; the tax is added only on the
 payment request, so the customer pays (and staff confirm) the tax-inclusive total.
 
 India (GST)
-  GST is charged only when FOODSAVO_GSTIN is set: a supplier that is not GST-registered may not collect GST.
+  GST is charged only when SELLER_GSTIN is set: a supplier that is not GST-registered may not collect GST.
   Rate GST_RATE_PCT (18% for software services). Place of supply decides the split: a customer in the same state as
-  FOODSAVO_GST_STATE pays CGST + SGST (half each), any other state (or an unknown one) pays IGST.
+  SELLER_GST_STATE pays CGST + SGST (half each), any other state (or an unknown one) pays IGST.
 
 United States (sales tax)
   Whether software subscriptions are taxable, and at what rate, depends on the customer's state. Set
@@ -63,17 +63,17 @@ def compute(subtotal_minor: int, market: str, customer_state: Optional[str]) -> 
     state = _norm_state(customer_state, market)
     if market == "IN":
         rate = float(settings.GST_RATE_PCT or 0)
-        if settings.FOODSAVO_GSTIN and rate > 0:
-            home = _norm_state(settings.FOODSAVO_GST_STATE, "IN")
+        if settings.SELLER_GSTIN and rate > 0:
+            home = _norm_state(settings.SELLER_GST_STATE, "IN")
             if state and home and state == home:
                 half = rate / 2
                 lines = [{"label": f"CGST {half:g}%", "rate_pct": half, "amount": _pct(subtotal_minor, half)},
                          {"label": f"SGST {half:g}%", "rate_pct": half, "amount": _pct(subtotal_minor, half)}]
             else:
                 lines = [{"label": f"IGST {rate:g}%", "rate_pct": rate, "amount": _pct(subtotal_minor, rate)}]
-            note = f"GST charged by FoodSavo, GSTIN {settings.FOODSAVO_GSTIN}."
+            note = f"GST charged by FoodFlow AI, GSTIN {settings.SELLER_GSTIN}."
         else:
-            note = "GST not charged: FoodSavo is not registered for GST."
+            note = "GST not charged: FoodFlow AI is not registered for GST."
     else:
         rate = us_rates().get(state or "", 0.0)
         if rate > 0:

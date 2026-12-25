@@ -8,7 +8,7 @@ const resolveBaseUrl = () => {
     const isLocalhost = host === 'localhost' || host === '127.0.0.1';
 
     if (!isLocalhost) {
-      // In production always use the Azure backend, never foodsavo.com
+      // Deployed: a missing or local API address can't work, so use the same host's /api path
       if (
         !url ||
         url.includes('localhost') ||
@@ -17,7 +17,7 @@ const resolveBaseUrl = () => {
         url === 'azurewebsites.net' ||
         url === 'https://azurewebsites.net'
       ) {
-        return 'https://api.foodsavo.com';
+        return `${window.location.origin}/api`;
       }
     }
   }
@@ -38,7 +38,7 @@ const resolveBaseUrl = () => {
 
   // Enforce HTTPS in production
   if (
-    (url.includes('foodsavo.com') || url.includes('.azurewebsites.net')) &&
+    url.includes('.azurewebsites.net') &&
     url.startsWith('http://')
   ) {
     url = url.replace('http://', 'https://');
@@ -75,7 +75,7 @@ let refreshing = null;
 const signOutEverywhere = () => {
   AUTH_STORAGE_KEYS.forEach((k) => localStorage.removeItem(k));
   delete api.defaults.headers.common['Authorization'];
-  window.dispatchEvent(new Event('foodsavo:auth-logout'));
+  window.dispatchEvent(new Event('foodflow:auth-logout'));
 };
 
 api.interceptors.response.use(
@@ -156,7 +156,7 @@ export const parseApiError = (err, fallback = 'An unexpected error occurred') =>
   if (!err) return fallback;
   const status = err.response?.status;
   const detail = err.response?.data?.detail;
-  // FoodSavo's own 502/503 replies (e.g. "Razorpay is not accepting payments") carry a JSON detail;
+  // FoodFlow AI's own 502/503 replies (e.g. "Razorpay is not accepting payments") carry a JSON detail;
   // Azure's gateway errors while the server restarts don't.
   if ((status === 502 || status === 503 || status === 504) && typeof detail !== 'string') {
     return 'The backend server is temporarily unavailable. Please wait 10–15 seconds and try again.';

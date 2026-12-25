@@ -9,7 +9,7 @@ import { sendOrQueue } from '../../utils/offline';
 import { dishVisual, Question, Result, SaveButton, Stepper, Tile, TileGrid } from './KitchenUI';
 
 // Photo of the bin or tray (ideally on the scale) -> suggested waste entries. Staff check, then save.
-// The photo is shrunk on the phone (longest side 1280 px) and is not kept by FoodSavo.
+// The photo is shrunk on the phone (longest side 1280 px) and is not kept by FoodFlow AI.
 function shrink(file, max = 1280) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -45,7 +45,14 @@ export default function ScanWaste({ locationId, today, dishes, reasons, onSaved,
 
   useEffect(() => { onReviewing?.(Boolean(rows)); }, [rows, onReviewing]);
   useEffect(() => { api.get('/waste-scan/status').then((r) => setEnabled(!!r.data.enabled)).catch(() => setEnabled(false)); }, []);
-  if (!enabled) return null;
+  if (!enabled) {
+    // Staff just don't see the button; owners and managers are told how to switch it on
+    if (user?.role === 'kitchen_staff') return null;
+    return (
+      <p className="rounded-2xl border-2 border-dashed border-stone-300 bg-white px-4 py-3 text-base text-stone-600">
+        📷 {t('sc_off')}
+      </p>);
+  }
 
   const pick = async (e) => {
     const file = e.target.files?.[0];

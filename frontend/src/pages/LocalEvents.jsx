@@ -74,7 +74,7 @@ function EventForm({ locationId, initial, onSaved, onCancel }) {
           <input type="number" min="-90" max="300" step="1" className={`${input} w-full mt-1`} placeholder="e.g. 25 or -20"
             value={f.impact_pct} onChange={(e) => set('impact_pct', e.target.value)} /></label>
       </div>
-      <p className="text-xs text-slate-500 mt-2">Leave your own guess empty and FoodSavo estimates it from the size and distance, then learns from how past events went at this store. Use a minus number for events that keep guests away (road closures, a big match on TV).</p>
+      <p className="text-xs text-slate-500 mt-2">Leave your own guess empty and FoodFlow AI estimates it from the size and distance, then learns from how past events went at this store. Use a minus number for events that keep guests away (road closures, a big match on TV).</p>
       {f.id && (
         <label className="flex items-center gap-2 text-sm mt-3 min-h-[44px]">
           <input type="checkbox" className="w-5 h-5" checked={!f.is_active} onChange={(e) => set('is_active', !e.target.checked)} /> Doesn't affect us (ignore it)</label>)}
@@ -160,7 +160,7 @@ export default function LocalEvents() {
             disabled={!cal?.has_location} title={cal?.has_location ? '' : 'Add the store position in Settings first'}>⬇️ Find events ({s.name})</button>)}
         </div>)}
       {canEdit && configured.length === 0 && (
-        <p className="text-xs text-slate-500">Automatic event finding is off on this server. FoodSavo can look up events within 5 km with a Ticketmaster or PredictHQ key; until then, add events by hand.</p>)}
+        <p className="text-xs text-slate-500">Automatic event finding is off on this server. FoodFlow AI can look up events within 5 km with a Ticketmaster or PredictHQ key; until then, add events by hand.</p>)}
       {!data ? <Spinner /> : (<>
         <Card title="Coming up">
           {data.upcoming.length === 0 ? <Empty title="No events coming up">Add any concert, match, festival or fair near the store.</Empty> : (
@@ -175,7 +175,7 @@ export default function LocalEvents() {
         <p className="text-xs text-slate-500">
           {cal.events_used >= cal.needed
             ? `Learned from ${cal.events_used} past events here: estimates are multiplied by ${cal.factor}.`
-            : `After ${cal.needed} past events with sales recorded (${cal.events_used} so far), FoodSavo adjusts its estimates to how this store really reacts.`}
+            : `After ${cal.needed} past events with sales recorded (${cal.events_used} so far), FoodFlow AI adjusts its estimates to how this store really reacts.`}
           {' '}Estimate = size (3% small, 6% medium, 10% large, 15% huge, 5% not sure) × distance (full next door, 60% nearby, 30% in the area, none further), at most 50%.
         </p>
       </>)}

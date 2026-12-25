@@ -452,7 +452,7 @@ export default function Forecast() {
       {!result && (
         <div className="bg-white rounded-2xl border border-slate-200 p-5 text-sm text-slate-600">
           {latestRun
-            ? <>Last forecast: model v{latestRun.version} ({METHOD_LABEL[latestRun.method] || latestRun.method}), {fmtDateTime(latestRun.created_at)}. FoodSavo retrains every store daily, and sooner if accuracy slips. Click <strong>Update forecast</strong> to refresh now.</>
+            ? <>Last forecast: model v{latestRun.version} ({METHOD_LABEL[latestRun.method] || latestRun.method}), {fmtDateTime(latestRun.created_at)}. FoodFlow AI retrains every store daily, and sooner if accuracy slips. Click <strong>Update forecast</strong> to refresh now.</>
             : <>Click <strong>Update forecast</strong> to train on this location's sales history. This takes a few seconds.</>}
         </div>
       )}

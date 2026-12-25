@@ -71,7 +71,7 @@ def _send_verification(db: Session, user: User) -> str:
                                             EmailVerificationToken.verified_at.is_(None)).delete()
     tok = secrets.token_urlsafe(32)
     db.add(EmailVerificationToken(user_id=user.id, token=tok, expires_at=_now() + timedelta(hours=24)))
-    send_email(user.email, "Confirm your FoodSavo email",
+    send_email(user.email, "Confirm your FoodFlow AI email",
                f"Hi {user.full_name or ''},\n\nConfirm your email address:\n{link('/verify-email?token=' + tok)}\n\n"
                "This link expires in 24 hours.")
     return tok
@@ -279,7 +279,7 @@ def forgot_password(req: ForgotPasswordRequest, request: Request, db: Session = 
     tok = secrets.token_urlsafe(32)
     db.add(PasswordResetToken(user_id=user.id, token=tok, expires_at=_now() + timedelta(hours=1)))
     db.commit()
-    send_email(user.email, "Reset your FoodSavo password",
+    send_email(user.email, "Reset your FoodFlow AI password",
                f"Reset your password here (valid for 1 hour):\n{link('/reset-password?token=' + tok)}\n\n"
                "If you didn't ask for this, you can ignore this email.")
     return _dev(dict(generic), dev_token=tok)

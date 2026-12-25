@@ -186,7 +186,7 @@ if not ok(c.get("/waste/", params={"location_id": blr["id"]}, headers=h)):
 today = date.today()
 ok(c.post("/roi/baseline", json={"start_date": (today - timedelta(days=74)).isoformat(),
                                  "end_date": (today - timedelta(days=31)).isoformat(),
-                                 "notes": "Before FoodSavo"}, headers=h))
+                                 "notes": "Before FoodFlow AI"}, headers=h))
 
 # Tomorrow's prep list for Bengaluru, with a few tasks already done
 tomorrow = (today + timedelta(days=1)).isoformat()

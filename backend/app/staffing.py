@@ -1,5 +1,5 @@
 """
-Staffing suggestions from the forecast (suggestions only: FoodSavo does not publish schedules or run payroll).
+Staffing suggestions from the forecast (suggestions only: FoodFlow AI does not publish schedules or run payroll).
 
 Demand per daypart
   units[daypart] = sum over dishes of forecast servings x the dish's daypart share. A dish with no daypart mix

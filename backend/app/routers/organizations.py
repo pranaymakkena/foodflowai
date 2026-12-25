@@ -252,8 +252,8 @@ def invite_user(
                     entity_type="User", entity_id=user.id))
     db.commit()
     org = db.query(Organization).filter(Organization.id == org_id).first()
-    sent = send_email(email, f"You're invited to {org.name} on FoodSavo",
-                      f"{current_user.full_name or 'A teammate'} invited you to FoodSavo.\n\n"
+    sent = send_email(email, f"You're invited to {org.name} on FoodFlow AI",
+                      f"{current_user.full_name or 'A teammate'} invited you to FoodFlow AI.\n\n"
                       f"Set your password to get started (link valid 7 days):\n{link('/accept-invite?token=' + tok)}")
     out = {"id": user.id, "email": user.email, "full_name": user.full_name, "role": user.role.value,
            "location_ids": req.location_ids or [], "created_at": user.created_at, "email_sent": sent}

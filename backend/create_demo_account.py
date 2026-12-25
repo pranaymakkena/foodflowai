@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-Create demo account for FoodSavo testing
+Create demo account for FoodFlow AI testing
 """
 import sys
 from datetime import datetime, timedelta
@@ -25,10 +25,10 @@ def create_demo_account():
     
     try:
         # Check if demo account already exists
-        existing = db.query(User).filter(User.email == 'demo@foodsavo.com').first()
+        existing = db.query(User).filter(User.email == 'demo@example.com').first()
         if existing:
             print('✓ Demo account already exists')
-            print(f'  Email: demo@foodsavo.com')
+            print(f'  Email: demo@example.com')
             print(f'  Password: Demo@123456')
             return
         
@@ -38,7 +38,7 @@ def create_demo_account():
         org = Organization(
             name='Demo Kitchen',
             business_type='restaurant',
-            email='demo@foodsavo.com',
+            email='demo@example.com',
         )
         db.add(org)
         db.flush()
@@ -47,7 +47,7 @@ def create_demo_account():
         # Create user
         user = User(
             organization_id=org.id,
-            email='demo@foodsavo.com',
+            email='demo@example.com',
             password_hash=hash_password('Demo@123456'),
             full_name='Demo User',
             role=UserRole.OWNER,
@@ -92,7 +92,7 @@ def create_demo_account():
         
         print('\n✅ Demo account created successfully!')
         print('\n📝 Login Credentials:')
-        print('   Email: demo@foodsavo.com')
+        print('   Email: demo@example.com')
         print('   Password: Demo@123456')
         print('\n🔗 Access at: http://localhost:3000/login')
         

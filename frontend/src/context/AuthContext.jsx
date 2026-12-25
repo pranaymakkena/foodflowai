@@ -13,13 +13,15 @@ import { clearOfflineCache } from '../utils/offline';
  *  - The current user is validated once here via /auth/me, instead of each
  *    Navbar remount doing its own fetch.
  *  - A 401 anywhere (token expired/invalid) clears the session globally and
- *    notifies every tab via the `foodsavo:auth-logout` event + the `storage`
+ *    notifies every tab via the `foodflow:auth-logout` event + the `storage`
  *    event (cross-tab).
  */
 const AuthContext = createContext(null);
 
-const USER_CACHE_KEY = 'foodsavo_user_cache';
-const AUTH_KEYS = ['access_token', 'refresh_token', 'organization_id', 'role', 'user_id', USER_CACHE_KEY];
+const USER_CACHE_KEY = 'foodflow_user_cache';
+// The chosen store is per account: forget it on logout so the next login doesn't ask for another account's store
+const AUTH_KEYS = ['access_token', 'refresh_token', 'organization_id', 'role', 'user_id', USER_CACHE_KEY,
+  'selected_location_id', 'location_id'];
 
 export function AuthProvider({ children }) {
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
@@ -60,7 +62,7 @@ export function AuthProvider({ children }) {
         } catch { /* ignore */ }
       }
       // 401 is also handled by the api response interceptor, which clears
-      // localStorage and dispatches `foodsavo:auth-logout`. Clear here too so
+      // localStorage and dispatches `foodflow:auth-logout`. Clear here too so
       // local state is consistent regardless of event ordering.
       if (err.response?.status === 401) {
         clearSession();
@@ -102,10 +104,10 @@ export function AuthProvider({ children }) {
       delete api.defaults.headers.common['Authorization'];
     };
     window.addEventListener('storage', handleStorage);
-    window.addEventListener('foodsavo:auth-logout', handleLogoutEvent);
+    window.addEventListener('foodflow:auth-logout', handleLogoutEvent);
     return () => {
       window.removeEventListener('storage', handleStorage);
-      window.removeEventListener('foodsavo:auth-logout', handleLogoutEvent);
+      window.removeEventListener('foodflow:auth-logout', handleLogoutEvent);
     };
   }, [fetchUser]);
 

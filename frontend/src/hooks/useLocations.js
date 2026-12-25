@@ -40,7 +40,10 @@ export default function useLocations() {
   };
 
   const location = locations.find((l) => l.id === locationId) || null;
-  return { orgId, locations, locationId, setLocationId, location, loading, error };
+  // Only hand out a store that belongs to this account. A store remembered from another login (or a deleted one)
+  // would otherwise be requested before the list loads and the API answers "Location not found".
+  const validId = location ? locationId : null;
+  return { orgId, locations, locationId: validId, setLocationId, location, loading, error };
 }
 
 export function LocationPicker({ locations, locationId, setLocationId, className = '' }) {

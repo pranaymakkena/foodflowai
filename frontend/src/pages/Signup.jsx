@@ -118,7 +118,7 @@ export default function Signup() {
       <nav className="bg-white/80 backdrop-blur-sm border-b border-stone-100 px-4 py-3">
         <div className="max-w-lg mx-auto flex items-center justify-between">
           <button onClick={() => navigate('/')} className="flex items-center gap-2 group hover:opacity-80 transition-opacity">
-            <img src="/foodsavo.png" alt="FoodSavo Logo" width="2087" height="495" className="h-12 w-auto object-contain" />
+            <img src="/foodflow-logo.png" alt="FoodFlow AI Logo" width="2087" height="495" className="h-12 w-auto object-contain" />
           </button>
           <button
             onClick={() => navigate('/')}

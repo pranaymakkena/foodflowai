@@ -1,0 +1,259 @@
+waste_date,item_name,portions,waste_kg,waste_cost_inr,reason
+27-08-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+27-08-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+27-08-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+27-08-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,overproduction
+28-08-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,overproduction
+29-08-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+29-08-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+29-08-2026,Alshanda Gudaalu (100 g),1,0.1,12.83,overproduction
+30-08-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+30-08-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+30-08-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+30-08-2026,Alshanda Gudaalu (100 g),1,0.1,12.83,spoilage
+31-08-2026,Kaaram Makka Garelu (5 pcs),2,0.3,34.18,overproduction
+31-08-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+31-08-2026,Alshanda Gudaalu (100 g),1,0.1,12.83,overproduction
+01-09-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+02-09-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+02-09-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+02-09-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+03-09-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+03-09-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+03-09-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+04-09-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+04-09-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+04-09-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+04-09-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+05-09-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+06-09-2026,Ulligadda Sarvapindi,2,0.32,33.44,overproduction
+06-09-2026,Kaaram Makka Garelu (5 pcs),2,0.3,34.18,overproduction
+06-09-2026,Pappu Vadalu (5 pcs),2,0.3,45.9,overproduction
+08-09-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+09-09-2026,Karimnagar Kaaram Sarvapindi,2,0.3,33.44,overproduction
+09-09-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+09-09-2026,Alshanda Gudaalu (100 g),1,0.1,12.83,overproduction
+10-09-2026,Jonna Sarvapindi,2,0.3,29.1,overproduction
+12-09-2026,Ulligadda Sarvapindi,2,0.32,33.44,overproduction
+12-09-2026,Sorakaya Sarvapindi,3,0.51,53.61,overproduction
+12-09-2026,Jonna Sarvapindi,2,0.3,29.1,overproduction
+12-09-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+12-09-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+12-09-2026,Alshanda Gudaalu (100 g),1,0.1,12.83,spoilage
+13-09-2026,Ulligadda Sarvapindi,2,0.32,33.44,overproduction
+13-09-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+13-09-2026,Kaaram Makka Garelu (5 pcs),2,0.3,34.18,overproduction
+13-09-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+13-09-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+14-09-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+14-09-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+14-09-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+14-09-2026,Pappu Vadalu (5 pcs),2,0.3,45.9,overproduction
+14-09-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+14-09-2026,Alshanda Gudaalu (100 g),1,0.1,12.83,overproduction
+15-09-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+15-09-2026,Kaaram Makka Garelu (5 pcs),2,0.3,34.18,overproduction
+15-09-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+15-09-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+16-09-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+16-09-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+17-09-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+17-09-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+17-09-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+18-09-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+18-09-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,spoilage
+19-09-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+19-09-2026,Sorakaya Sarvapindi,2,0.34,35.74,overproduction
+19-09-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+19-09-2026,Alshanda Gudaalu (100 g),2,0.2,25.66,overproduction
+20-09-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+20-09-2026,Sorakaya Sarvapindi,2,0.34,35.74,overproduction
+20-09-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+20-09-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+20-09-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+20-09-2026,Makka Anumulu Gudaalu (100 g),2,0.2,24.52,overproduction
+21-09-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+21-09-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+22-09-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+22-09-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,overproduction
+23-09-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+23-09-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+23-09-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+24-09-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+24-09-2026,Alshanda Gudaalu (100 g),1,0.1,12.83,overproduction
+25-09-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+25-09-2026,Pappu Vadalu (5 pcs),2,0.3,45.9,overproduction
+25-09-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+25-09-2026,Biyyam Pindi Rotte (1 pc),2,0.16,11.08,overproduction
+26-09-2026,Ulligadda Sarvapindi,4,0.64,66.88,overproduction
+26-09-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+26-09-2026,Alshanda Gudaalu (100 g),2,0.2,25.66,overproduction
+27-09-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+27-09-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+27-09-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+27-09-2026,Alshanda Gudaalu (100 g),2,0.2,25.66,overproduction
+28-09-2026,Kaaram Makka Garelu (5 pcs),2,0.3,34.18,overproduction
+28-09-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+28-09-2026,Alshanda Gudaalu (100 g),1,0.1,12.83,overproduction
+29-09-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+29-09-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+29-09-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+29-09-2026,Alshanda Gudaalu (100 g),1,0.1,12.83,overproduction
+30-09-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+01-10-2026,Karimnagar Kaaram Sarvapindi,2,0.3,33.44,overproduction
+01-10-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+02-10-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+02-10-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+03-10-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+03-10-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+04-10-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+04-10-2026,Ulligadda Sarvapindi,3,0.48,50.16,overproduction
+04-10-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+04-10-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+05-10-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+06-10-2026,Karimnagar Kaaram Sarvapindi,2,0.3,33.44,overproduction
+06-10-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+06-10-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+07-10-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+07-10-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+08-10-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+08-10-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,overproduction
+09-10-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+10-10-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+10-10-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+11-10-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+11-10-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+11-10-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,overproduction
+12-10-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+12-10-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+13-10-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+13-10-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+14-10-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+14-10-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+15-10-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+15-10-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+16-10-2026,Karimnagar Kaaram Sarvapindi,3,0.45,50.16,overproduction
+17-10-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+17-10-2026,Ulligadda Sarvapindi,2,0.32,33.44,overproduction
+17-10-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+17-10-2026,Jonna Sarvapindi,4,0.6,58.2,overproduction
+17-10-2026,Kaaram Makka Garelu (5 pcs),4,0.6,68.36,overproduction
+17-10-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+17-10-2026,Alshanda Gudaalu (100 g),2,0.2,25.66,spoilage
+18-10-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+18-10-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+18-10-2026,Kaaram Makka Garelu (5 pcs),2,0.3,34.18,overproduction
+18-10-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+18-10-2026,Alshanda Gudaalu (100 g),1,0.1,12.83,overproduction
+19-10-2026,Jonna Rotte (1 pc),2,0.16,12.92,overproduction
+19-10-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,spoilage
+21-10-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+21-10-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+21-10-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+22-10-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+22-10-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+23-10-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+23-10-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+23-10-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+24-10-2026,Ulligadda Sarvapindi,4,0.64,66.88,overproduction
+24-10-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+24-10-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+24-10-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+24-10-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,overproduction
+25-10-2026,Ulligadda Sarvapindi,2,0.32,33.44,overproduction
+26-10-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+27-10-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+27-10-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+27-10-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+28-10-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+28-10-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+28-10-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,overproduction
+30-10-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+30-10-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+31-10-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+31-10-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+31-10-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+31-10-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+31-10-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+01-11-2026,Ulligadda Sarvapindi,2,0.32,33.44,overproduction
+01-11-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+01-11-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+01-11-2026,Jonna Rotte (1 pc),2,0.16,12.92,overproduction
+01-11-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,overproduction
+02-11-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+03-11-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+03-11-2026,Jonna Rotte (1 pc),2,0.16,12.92,overproduction
+04-11-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+04-11-2026,Jonna Rotte (1 pc),2,0.16,12.92,overproduction
+06-11-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,overproduction
+07-11-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+07-11-2026,Kaaram Makka Garelu (5 pcs),2,0.3,34.18,overproduction
+07-11-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+07-11-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+09-11-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+11-11-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+11-11-2026,Alshanda Gudaalu (100 g),1,0.1,12.83,overproduction
+12-11-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+12-11-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+12-11-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+12-11-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+12-11-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+12-11-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+13-11-2026,Ulligadda Sarvapindi,2,0.32,33.44,overproduction
+13-11-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+16-11-2026,Alshanda Gudaalu (100 g),1,0.1,12.83,spoilage
+17-11-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+18-11-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+18-11-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+19-11-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+19-11-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+19-11-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+20-11-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+20-11-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+21-11-2026,Karimnagar Kaaram Sarvapindi,2,0.3,33.44,overproduction
+21-11-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+21-11-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+22-11-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+23-11-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+23-11-2026,Ulligadda Sarvapindi,2,0.32,33.44,overproduction
+23-11-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+23-11-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,overproduction
+24-11-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+24-11-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+25-11-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+26-11-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+28-11-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+28-11-2026,Ulligadda Sarvapindi,2,0.32,33.44,overproduction
+28-11-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+28-11-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+02-12-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+02-12-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+03-12-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+03-12-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+04-12-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+05-12-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+05-12-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction
+06-12-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+06-12-2026,Biyyam Pindi Rotte (1 pc),1,0.08,5.54,overproduction
+08-12-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+08-12-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+08-12-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+09-12-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+09-12-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+10-12-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+10-12-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+12-12-2026,Karimnagar Kaaram Sarvapindi,1,0.15,16.72,overproduction
+12-12-2026,Ulligadda Sarvapindi,1,0.16,16.72,overproduction
+13-12-2026,Sorakaya Sarvapindi,2,0.34,35.74,overproduction
+14-12-2026,Jonna Rotte (1 pc),1,0.08,6.46,overproduction
+15-12-2026,Karimnagar Kaaram Sarvapindi,2,0.3,33.44,overproduction
+16-12-2026,Ulligadda Sarvapindi,2,0.32,33.44,overproduction
+17-12-2026,Sorakaya Sarvapindi,1,0.17,17.87,overproduction
+18-12-2026,Kaaram Makka Garelu (5 pcs),3,0.45,51.27,overproduction
+18-12-2026,Makka Anumulu Gudaalu (100 g),1,0.1,12.26,spoilage
+19-12-2026,Ulligadda Sarvapindi,2,0.32,33.44,overproduction
+19-12-2026,Kaaram Makka Garelu (5 pcs),1,0.15,17.09,overproduction
+19-12-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+20-12-2026,Sorakaya Sarvapindi,2,0.34,35.74,overproduction
+20-12-2026,Pappu Vadalu (5 pcs),1,0.15,22.95,overproduction
+23-12-2026,Jonna Sarvapindi,1,0.15,14.55,overproduction

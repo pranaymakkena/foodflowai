@@ -15,8 +15,8 @@ export default function Cookies() {
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <button onClick={() => navigate('/')} className="flex items-center gap-2 group">
             <img 
-              src="/foodsavo.png" 
-              alt="FoodSavo" 
+              src="/foodflow-logo.png" 
+              alt="FoodFlow AI" 
               className="h-11 w-auto object-contain"
             />
           </button>
@@ -36,7 +36,7 @@ export default function Cookies() {
           <section>
             <h2 className="text-2xl font-bold text-stone-900 mb-4">1. What Are Cookies</h2>
             <p className="text-stone-600 leading-relaxed">
-              Cookies are small pieces of data stored on your device that help us remember information about you. They are widely used to make websites work, as well as to provide information to the owners of the site. At FoodSavo, we use cookies to enhance your experience on our platform.
+              Cookies are small pieces of data stored on your device that help us remember information about you. They are widely used to make websites work, as well as to provide information to the owners of the site. At FoodFlow AI, we use cookies to enhance your experience on our platform.
             </p>
           </section>
 
@@ -130,7 +130,7 @@ export default function Cookies() {
               If you have any questions about our Cookie Policy, please contact us at:
             </p>
             <p className="text-stone-600 mt-3">
-              Email: <span className="font-semibold">support@foodsavo.com</span>
+              Use the <a href="/feedback" className="font-semibold text-orange-600 underline">Feedback</a> page in the app.
             </p>
           </section>
 

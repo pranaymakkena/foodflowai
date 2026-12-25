@@ -33,7 +33,7 @@ export default function HQDashboard() {
     try {
       const r = await api.get(`/hq/overview.csv?${query()}`, { responseType: 'blob' });
       const url = URL.createObjectURL(r.data);
-      Object.assign(document.createElement('a'), { href: url, download: `foodsavo_locations_${fmtDateLocal(start)}_${fmtDateLocal(end)}.csv` }).click();
+      Object.assign(document.createElement('a'), { href: url, download: `foodflow_locations_${fmtDateLocal(start)}_${fmtDateLocal(end)}.csv` }).click();
       URL.revokeObjectURL(url);
     } catch (e) { setError(parseApiError(e, 'Export failed')); }
   };

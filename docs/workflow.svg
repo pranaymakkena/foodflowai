@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.15"/>
+    </filter>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7ed"/><stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="800" y="70" text-anchor="middle" font-size="44" font-weight="800" fill="#0f172a">FoodFlow AI: how it works</text>
+  <text x="800" y="112" text-anchor="middle" font-size="24" fill="#ea580c" font-weight="700">Predict smarter. Prepare better. Waste less.</text>
+
+  <!-- Demand signals -->
+  <g filter="url(#sh)">
+    <rect x="40" y="170" width="330" height="580" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="40" y="170" width="330" height="64" rx="22" fill="#1e293b"/>
+    <rect x="40" y="210" width="330" height="24" fill="#1e293b"/>
+  </g>
+  <text x="205" y="212" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">DEMAND SIGNALS</text>
+  <g font-size="21" fill="#1e293b">
+    <circle cx="72" cy="282" r="8" fill="#2563eb"/><text x="92" y="289">Past sales per dish</text>
+    <circle cx="72" cy="340" r="8" fill="#2563eb"/><text x="92" y="347">Day and meal period</text>
+    <circle cx="72" cy="398" r="8" fill="#0ea5e9"/><text x="92" y="405">Weather and rain</text>
+    <circle cx="72" cy="456" r="8" fill="#f59e0b"/><text x="92" y="463">Festivals (India + state)</text>
+    <circle cx="72" cy="514" r="8" fill="#f59e0b"/><text x="92" y="521">Local events nearby</text>
+    <circle cx="72" cy="572" r="8" fill="#ef4444"/><text x="92" y="579">Bulk orders, guests</text>
+    <circle cx="72" cy="630" r="8" fill="#16a34a"/><text x="92" y="637">Menu and recipes</text>
+    <circle cx="72" cy="688" r="8" fill="#7c3aed"/><text x="92" y="695">Dine-in vs delivery</text>
+  </g>
+
+  <!-- Arrow: signals -> Predict -->
+  <line x1="372" y1="280" x2="432" y2="280" stroke="#334155" stroke-width="5" marker-end="url(#arr)"/>
+
+  <!-- Step cards: top row -->
+  <g filter="url(#sh)">
+    <rect x="440" y="170" width="340" height="220" rx="22" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+    <rect x="840" y="170" width="340" height="220" rx="22" fill="#ffffff" stroke="#ea580c" stroke-width="3"/>
+    <rect x="1240" y="170" width="320" height="220" rx="22" fill="#ffffff" stroke="#16a34a" stroke-width="3"/>
+  </g>
+  <rect x="440" y="170" width="340" height="66" rx="22" fill="#2563eb"/><rect x="440" y="212" width="340" height="24" fill="#2563eb"/>
+  <rect x="840" y="170" width="340" height="66" rx="22" fill="#ea580c"/><rect x="840" y="212" width="340" height="24" fill="#ea580c"/>
+  <rect x="1240" y="170" width="320" height="66" rx="22" fill="#16a34a"/><rect x="1240" y="212" width="320" height="24" fill="#16a34a"/>
+  <g font-weight="800" font-size="30" fill="#ffffff">
+    <text x="470" y="215">1  PREDICT</text>
+    <text x="870" y="215">2  PREPARE</text>
+    <text x="1270" y="215">3  SERVE</text>
+  </g>
+  <g font-size="21" fill="#1e293b">
+    <text x="466" y="278">AI forecast for every dish</text>
+    <text x="466" y="312">and meal: plates expected,</text>
+    <text x="466" y="346">with a low–high range</text>
+    <text x="866" y="278">Prep list for the kitchen:</text>
+    <text x="866" y="312">plates to make + buffer,</text>
+    <text x="866" y="346">ingredients in kg / litres</text>
+    <text x="1264" y="278">Kitchen cooks and serves.</text>
+    <text x="1264" y="312">Dish selling fast? Prep</text>
+    <text x="1264" y="346">goes up the same day</text>
+  </g>
+
+  <!-- Step cards: bottom row (flow runs right to left) -->
+  <g filter="url(#sh)">
+    <rect x="1240" y="530" width="320" height="220" rx="22" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>
+    <rect x="840" y="530" width="340" height="220" rx="22" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+    <rect x="440" y="530" width="340" height="220" rx="22" fill="#ffffff" stroke="#0d9488" stroke-width="3"/>
+  </g>
+  <rect x="1240" y="530" width="320" height="66" rx="22" fill="#dc2626"/><rect x="1240" y="572" width="320" height="24" fill="#dc2626"/>
+  <rect x="840" y="530" width="340" height="66" rx="22" fill="#7c3aed"/><rect x="840" y="572" width="340" height="24" fill="#7c3aed"/>
+  <rect x="440" y="530" width="340" height="66" rx="22" fill="#0d9488"/><rect x="440" y="572" width="340" height="24" fill="#0d9488"/>
+  <g font-weight="800" font-size="30" fill="#ffffff">
+    <text x="1270" y="575">4  RECORD</text>
+    <text x="870" y="575">5  LEARN</text>
+    <text x="470" y="575">6  OPTIMIZE</text>
+  </g>
+  <g font-size="21" fill="#1e293b">
+    <text x="1264" y="638">Staff tap big buttons:</text>
+    <text x="1264" y="672">sold, thrown away,</text>
+    <text x="1264" y="706">sold out? (4 languages)</text>
+    <text x="866" y="638">Retrains on real sales.</text>
+    <text x="866" y="672">XGBoost vs simple models:</text>
+    <text x="866" y="706">the more accurate one wins</text>
+    <text x="466" y="638">Reports: waste per plate,</text>
+    <text x="466" y="672">money saved, online vs</text>
+    <text x="466" y="706">offline, all branches</text>
+  </g>
+
+  <!-- Arrows between steps -->
+  <line x1="782" y1="280" x2="832" y2="280" stroke="#334155" stroke-width="5" marker-end="url(#arr)"/>
+  <line x1="1182" y1="280" x2="1232" y2="280" stroke="#334155" stroke-width="5" marker-end="url(#arr)"/>
+  <line x1="1400" y1="392" x2="1400" y2="522" stroke="#334155" stroke-width="5" marker-end="url(#arr)"/>
+  <line x1="1238" y1="640" x2="1188" y2="640" stroke="#334155" stroke-width="5" marker-end="url(#arr)"/>
+  <line x1="838" y1="640" x2="788" y2="640" stroke="#334155" stroke-width="5" marker-end="url(#arr)"/>
+  <line x1="610" y1="528" x2="610" y2="398" stroke="#334155" stroke-width="5" marker-end="url(#arr)"/>
+
+  <!-- Loop label -->
+  <rect x="740" y="428" width="540" height="64" rx="32" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="1010" y="469" text-anchor="middle" font-size="23" font-weight="700" fill="#92400e">Repeats every day: forecasts keep improving</text>
+
+  <!-- Outcomes -->
+  <text x="800" y="830" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">Result for the kitchen</text>
+  <g filter="url(#sh)">
+    <rect x="190" y="860" width="380" height="80" rx="40" fill="#16a34a"/>
+    <rect x="610" y="860" width="380" height="80" rx="40" fill="#2563eb"/>
+    <rect x="1030" y="860" width="380" height="80" rx="40" fill="#ea580c"/>
+  </g>
+  <g font-size="26" font-weight="800" fill="#ffffff" text-anchor="middle">
+    <text x="380" y="910">Less food waste</text>
+    <text x="800" y="910">Fewer shortages</text>
+    <text x="1220" y="910">Lower food cost</text>
+  </g>
+</svg>

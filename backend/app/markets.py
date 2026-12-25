@@ -5,7 +5,7 @@ An organization's market comes from `Organization.country` ("IN" → India, anyt
 signup. Everything market-specific lives here so US behaviour is untouched:
 
   * currency and display locale,
-  * plan prices (INR amounts are set by FoodSavo, not converted from USD),
+  * plan prices (INR amounts are set by FoodFlow AI, not converted from USD),
   * public holidays and festivals used by the forecast,
   * how money is written in emails.
 
@@ -110,7 +110,7 @@ def format_money(amount_major: float, currency: str, decimals: int = 2) -> str:
 # Holidays (used by the forecast through a context variable, so no signature changes ripple through the model code)
 # ---------------------------------------------------------------------------
 
-_current_market: ContextVar[str] = ContextVar("foodsavo_market", default=DEFAULT_MARKET)
+_current_market: ContextVar[str] = ContextVar("foodflow_market", default=DEFAULT_MARKET)
 
 
 @contextmanager
@@ -187,7 +187,7 @@ def fmt_ts_ist(value) -> str:
 
 
 # The store's Indian state code while one store is being forecast or shown (see use_region)
-_current_region: ContextVar[Optional[str]] = ContextVar("foodsavo_region", default=None)
+_current_region: ContextVar[Optional[str]] = ContextVar("foodflow_region", default=None)
 
 
 def state_code(state: Optional[str]) -> Optional[str]:

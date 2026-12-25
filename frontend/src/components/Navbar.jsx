@@ -104,8 +104,8 @@ export default function Navbar() {
     // Full link bar only from 1280px (xl); phones and tablets use the menu button.
     <nav className="bg-white border-b border-stone-200 px-3 sm:px-6 py-2 sticky top-0 z-50 shadow-sm">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-        <button onClick={() => navigate(staff ? '/kitchen' : '/store')} className="flex items-center gap-2 flex-shrink-0 min-h-[48px] hover:opacity-80" aria-label="FoodSavo">
-          <img src="/foodsavo.png" alt="FoodSavo Logo" className="h-10 sm:h-11 w-auto object-contain" />
+        <button onClick={() => navigate(staff ? '/kitchen' : '/store')} className="flex items-center gap-2 flex-shrink-0 min-h-[48px] hover:opacity-80" aria-label="FoodFlow AI">
+          <img src="/foodflow-logo.png" alt="FoodFlow AI Logo" className="h-10 sm:h-11 w-auto object-contain" />
         </button>
 
         {/* Desktop bar (≥1280px) */}

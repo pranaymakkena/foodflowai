@@ -154,7 +154,7 @@ export default function ImportWizard() {
       </button>
       <h2 className="text-xl font-black text-slate-900">Upload your file</h2>
       <p className="text-slate-500 text-sm">
-        Accepts CSV or XLSX. FoodSavo will auto-detect your columns in the next step.
+        Accepts CSV or XLSX. FoodFlow AI will auto-detect your columns in the next step.
       </p>
 
       {error && (
@@ -199,7 +199,7 @@ export default function ImportWizard() {
       </button>
       <h2 className="text-xl font-black text-slate-900">Map columns</h2>
       <p className="text-slate-500 text-sm">
-        FoodSavo detected <strong>{preview?.total_rows}</strong> rows in <span className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">{preview?.filename}</span>.
+        FoodFlow AI detected <strong>{preview?.total_rows}</strong> rows in <span className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">{preview?.filename}</span>.
         Review and adjust the column mapping below.
       </p>
 
@@ -434,7 +434,7 @@ export default function ImportWizard() {
     <div className="max-w-2xl mx-auto py-8 px-4">
       <div className="mb-6">
         <h1 className="text-2xl font-black text-slate-900">Import data</h1>
-        <p className="text-slate-500 text-sm mt-1">Bring your existing restaurant data into FoodSavo in minutes.</p>
+        <p className="text-slate-500 text-sm mt-1">Bring your existing restaurant data into FoodFlow AI in minutes.</p>
       </div>
 
       <StepBar current={step} />

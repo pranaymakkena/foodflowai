@@ -32,7 +32,7 @@ MAX_FAILURES = 5
 LOCK_MINUTES = 15
 RECOVERY_COUNT = 10
 RECOVERY_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"        # no 0/O/1/I/L
-ISSUER = "FoodSavo"
+ISSUER = "FoodFlow AI"
 
 
 # ---------------------------------------------------------------------------
@@ -41,7 +41,7 @@ ISSUER = "FoodSavo"
 def _fernet() -> Fernet:
     if settings.MFA_ENCRYPTION_KEY:
         return Fernet(settings.MFA_ENCRYPTION_KEY.encode())
-    key = hashlib.sha256(b"foodsavo-mfa-v1|" + settings.JWT_SECRET.encode()).digest()
+    key = hashlib.sha256(b"foodflow-mfa-v1|" + settings.JWT_SECRET.encode()).digest()
     return Fernet(base64.urlsafe_b64encode(key))
 
 
@@ -59,7 +59,7 @@ def decrypt_secret(token: Optional[str]) -> Optional[str]:
 
 
 def _recovery_key() -> bytes:
-    return hashlib.sha256(b"foodsavo-recovery-v1|" + (settings.MFA_ENCRYPTION_KEY or settings.JWT_SECRET).encode()).digest()
+    return hashlib.sha256(b"foodflow-recovery-v1|" + (settings.MFA_ENCRYPTION_KEY or settings.JWT_SECRET).encode()).digest()
 
 
 # ---------------------------------------------------------------------------

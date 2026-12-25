@@ -9,11 +9,11 @@ import { api } from '../api/api';
  * The queue is sent in order, one at a time. A save the server refuses (for example the dish was deleted) is
  * moved to a "could not save" list instead of blocking the rest.
  */
-const QUEUE_KEY = 'foodsavo_offline_queue';
-const FAILED_KEY = 'foodsavo_offline_failed';
-const CACHE_PREFIX = 'foodsavo_cache:';
+const QUEUE_KEY = 'foodflow_offline_queue';
+const FAILED_KEY = 'foodflow_offline_failed';
+const CACHE_PREFIX = 'foodflow_cache:';
 const MAX_CACHE_CHARS = 400000;
-const EVENT = 'foodsavo:offline-queue';
+const EVENT = 'foodflow:offline-queue';
 
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
 const write = (k, v) => { localStorage.setItem(k, JSON.stringify(v)); window.dispatchEvent(new Event(EVENT)); };
@@ -96,7 +96,7 @@ export function flushQueue() {
 /** On sign-out: forget saved page data, so the next person on this phone never sees it. Unsent saves stay. */
 export function clearOfflineCache() {
   Object.keys(localStorage).filter((k) => k.startsWith(CACHE_PREFIX)).forEach((k) => localStorage.removeItem(k));
-  localStorage.removeItem('foodsavo_user_cache');
+  localStorage.removeItem('foodflow_user_cache');
 }
 
 export function clearFailed() { write(FAILED_KEY, read(FAILED_KEY).filter((x) => x.user_id && x.user_id !== me())); }

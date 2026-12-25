@@ -43,7 +43,7 @@ def _enable(client, h, email):
     assert st.status_code == 200, st.text
     body = st.json()
     secret = body["otpauth_uri"].split("secret=")[1].split("&")[0]
-    assert body["qr_svg"].lstrip().startswith("<?xml") and "issuer=FoodSavo" in body["otpauth_uri"]
+    assert body["qr_svg"].lstrip().startswith("<?xml") and "issuer=FoodFlow%20AI" in body["otpauth_uri"]
     assert body["secret"].replace(" ", "") == secret
     en = client.post("/auth/mfa/enable", json={"code": _code(secret, -1)}, headers=h)
     assert en.status_code == 200, en.text

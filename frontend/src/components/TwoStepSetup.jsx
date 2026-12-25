@@ -77,7 +77,7 @@ export default function TwoStepSetup() {
             <li>No camera? Choose "enter a key" and type: <code className="font-mono font-bold bg-slate-100 px-1.5 py-0.5 rounded">{setup.secret}</code></li>
             <li>Type the 6-digit code the app shows now.</li>
           </ol>
-          <img alt="QR code to add FoodSavo to your authenticator app" className="w-44 h-44 border border-slate-200 rounded-xl bg-white p-1"
+          <img alt="QR code to add FoodFlow AI to your authenticator app" className="w-44 h-44 border border-slate-200 rounded-xl bg-white p-1"
             src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(setup.qr_svg)}`} />
           <form className="flex flex-wrap gap-2 items-center" onSubmit={(e) => { e.preventDefault(); finish(); }}>
             <input required inputMode="numeric" autoComplete="one-time-code" maxLength={7} className={`${input} w-40 text-center text-lg tracking-widest font-bold`}

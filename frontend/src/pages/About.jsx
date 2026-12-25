@@ -15,8 +15,8 @@ export default function About() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
           <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <img 
-              src="/foodsavo.png" 
-              alt="FoodSavo Logo" 
+              src="/foodflow-logo.png" 
+              alt="FoodFlow AI Logo" 
               className="h-11 w-auto object-contain"
             />
           </Link>
@@ -30,7 +30,7 @@ export default function About() {
       <section className="py-16 sm:py-24 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto text-center mb-16">
           <h1 className="text-4xl sm:text-5xl font-black text-stone-900 mb-6">
-            About FoodSavo
+            About FoodFlow AI
           </h1>
           <p className="text-lg sm:text-xl text-stone-600 font-semibold mb-4">
             Built to help food service teams cut waste, reduce costs, and serve smarter
@@ -49,7 +49,7 @@ export default function About() {
             margins disappear before the doors even close.
           </p>
           <p className="text-stone-600 font-semibold text-lg leading-relaxed">
-            FoodSavo was born from the belief that data-driven insights should be simple, actionable, 
+            FoodFlow AI was born from the belief that data-driven insights should be simple, actionable, 
             and within reach for every kitchen. We're building the tools that turn sales history, 
             patterns, and real-time data into one clear forecast—so your team can focus on what they 
             do best: preparing amazing food.
@@ -63,7 +63,7 @@ export default function About() {
           <div className="text-center mb-14">
             <p className="text-xs font-black uppercase tracking-widest text-brand-500 mb-3">The Team</p>
             <h2 className="text-3xl sm:text-4xl font-black text-stone-900 mb-2">Meet the founders</h2>
-            <p className="text-stone-500 font-semibold">The people behind FoodSavo</p>
+            <p className="text-stone-500 font-semibold">The people behind FoodFlow AI</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -87,7 +87,7 @@ export default function About() {
               <h3 className="text-xl font-black text-stone-900 mt-3 mb-3">Pranay Makkena</h3>
               <p className="text-stone-500 text-sm font-semibold leading-relaxed mb-6">
                 Pranay builds operational systems for food service networks. His background in supply
-                chain optimization and data analysis shapes FoodSavo's core mission: making kitchen
+                chain optimization and data analysis shapes FoodFlow AI's core mission: making kitchen
                 operations more predictable, efficient, and profitable.
               </p>
 
@@ -127,7 +127,7 @@ export default function About() {
               <h3 className="text-xl font-black text-stone-900 mt-3 mb-3">Shwethan Kumar Anumalla</h3>
               <p className="text-stone-500 text-sm font-semibold leading-relaxed mb-6">
                 Shwethan is a machine learning engineer who turns complex data into intuitive insights.
-                He engineered FoodSavo's forecasting engine to be accurate, scalable, and actionable
+                He engineered FoodFlow AI's forecasting engine to be accurate, scalable, and actionable
                 for every kitchen size.
               </p>
 
@@ -191,7 +191,7 @@ export default function About() {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl sm:text-4xl font-black text-stone-900 mb-4">Ready to transform your kitchen?</h2>
           <p className="text-lg text-stone-600 font-semibold mb-8">
-            Join food service teams cutting waste and boosting profits with FoodSavo.
+            Join food service teams cutting waste and boosting profits with FoodFlow AI.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link
@@ -217,11 +217,11 @@ export default function About() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <img 
-                  src="/foodsavo.png" 
-                  alt="FoodSavo Logo" 
+                  src="/foodflow-logo.png" 
+                  alt="FoodFlow AI Logo" 
                   className="h-11 w-auto object-contain"
                 />
-                <span className="text-lg font-black text-white">FoodSavo</span>
+                <span className="text-lg font-black text-white">FoodFlow AI</span>
               </div>
               <p className="text-sm font-semibold">Smarter forecasting for food service.</p>
             </div>
@@ -251,7 +251,7 @@ export default function About() {
             </div>
           </div>
           <div className="border-t border-stone-700 pt-8 flex flex-col sm:flex-row justify-between items-center">
-            <p className="text-xs font-semibold mb-4 sm:mb-0">© 2026 FoodSavo. All rights reserved.</p>
+            <p className="text-xs font-semibold mb-4 sm:mb-0">© 2026 FoodFlow AI. All rights reserved.</p>
             <div className="flex gap-6">
               <a href="#" className="text-stone-400 hover:text-white transition-colors">
                 <Linkedin className="w-4 h-4" />

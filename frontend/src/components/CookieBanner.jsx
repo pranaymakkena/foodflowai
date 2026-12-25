@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const STORAGE_KEY = 'foodsavo_cookie_consent';
+const STORAGE_KEY = 'foodflow_cookie_consent';
 
 function getInitialConsent() {
   try {

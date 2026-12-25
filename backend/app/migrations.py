@@ -317,11 +317,11 @@ def run_migrations():
             # 4. Check if demo user exists; create if no users exist
             user_count = db.query(models.User).count()
             if user_count == 0:
-                logger.info("[Migration] Creating default demo account (demo@foodsavo.com)...")
+                logger.info("[Migration] Creating default demo account (demo@example.com)...")
                 org = models.Organization(
                     name="Demo Kitchen",
                     business_type="restaurant",
-                    email="demo@foodsavo.com",
+                    email="demo@example.com",
                 )
                 db.add(org)
                 db.flush()
@@ -343,7 +343,7 @@ def run_migrations():
 
                 demo_user = models.User(
                     organization_id=org.id,
-                    email="demo@foodsavo.com",
+                    email="demo@example.com",
                     password_hash=hash_password("Demo@123456"),
                     full_name="Demo User",
                     role=models.UserRole.OWNER,

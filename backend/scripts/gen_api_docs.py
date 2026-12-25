@@ -18,9 +18,9 @@ for r in app.routes:
     for m in sorted(r.methods - {"HEAD", "OPTIONS"}):
         groups[(r.tags or ["system"])[0]].append((r.path, m, doc))
 
-lines = ["# FoodSavo API reference", "",
+lines = ["# FoodFlow AI API reference", "",
          "Generated from the running application (`python backend/scripts/gen_api_docs.py`).",
-         "Interactive docs with request/response schemas: `https://api.foodsavo.com/docs`.", "",
+         "Interactive docs with request/response schemas: `/docs` on your API server.", "",
          "Authentication: `Authorization: Bearer <access_token>` from `/auth/login`. Access tokens last "
          "`ACCESS_TOKEN_MINUTES`; renew with `POST /auth/refresh`. Every endpoint is scoped to the caller's "
          "organization; location-scoped endpoints return 404 for locations the caller can't access.",

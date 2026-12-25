@@ -1,0 +1,158 @@
+{
+ "events": [
+  {
+   "name": "College fest at the engineering college",
+   "start_date": "2026-02-20",
+   "end_date": "2026-02-21",
+   "daypart": "dinner",
+   "expected_attendance": 3000,
+   "distance_km": 0.8,
+   "category": "festival"
+  },
+  {
+   "name": "IPL screening at the colony ground",
+   "start_date": "2026-04-25",
+   "end_date": "2026-04-25",
+   "daypart": "dinner",
+   "expected_attendance": 800,
+   "distance_km": 0.5,
+   "category": "sports"
+  },
+  {
+   "name": "Telangana food and crafts fair",
+   "start_date": "2026-05-23",
+   "end_date": "2026-05-24",
+   "daypart": "all_day",
+   "expected_attendance": 15000,
+   "distance_km": 2.5,
+   "category": "festival"
+  },
+  {
+   "name": "Bathukamma celebration at the colony ground",
+   "start_date": "2026-10-17",
+   "end_date": "2026-10-17",
+   "daypart": "dinner",
+   "expected_attendance": 1500,
+   "distance_km": 0.4,
+   "category": "festival"
+  },
+  {
+   "name": "Christmas carnival at the nearby mall",
+   "start_date": "2026-12-19",
+   "end_date": "2026-12-20",
+   "daypart": "all_day",
+   "expected_attendance": 5000,
+   "distance_km": 1.5,
+   "category": "community"
+  },
+  {
+   "name": "New Year's Eve street party",
+   "start_date": "2026-12-31",
+   "end_date": "2026-12-31",
+   "daypart": "dinner",
+   "expected_attendance": 2000,
+   "distance_km": 0.6,
+   "category": "community"
+  },
+  {
+   "name": "Sankranti muggulu (rangoli) contest in the colony",
+   "start_date": "2027-01-14",
+   "end_date": "2027-01-14",
+   "daypart": "lunch",
+   "expected_attendance": 400,
+   "distance_km": 0.3,
+   "category": "community"
+  }
+ ],
+ "closures": [
+  {
+   "date": "2026-06-03",
+   "reason": "Family function"
+  },
+  {
+   "date": "2026-06-04",
+   "reason": "Family function"
+  },
+  {
+   "date": "2026-11-08",
+   "reason": "Diwali"
+  }
+ ],
+ "bulk_orders": [
+  {
+   "date": "2026-02-07",
+   "daypart": "lunch",
+   "items": {
+    "Jonna Rotte (1 pc)": 30,
+    "Tomato Pudina Chutney (20 g)": 20
+   },
+   "who": "Office lunch"
+  },
+  {
+   "date": "2026-03-18",
+   "daypart": "dinner",
+   "items": {
+    "Ghee Bellam Baksha (1 pc)": 40
+   },
+   "who": "Ugadi family order"
+  },
+  {
+   "date": "2026-05-12",
+   "daypart": "dinner",
+   "items": {
+    "Ulligadda Sarvapindi": 25
+   },
+   "who": "Housewarming"
+  },
+  {
+   "date": "2026-06-29",
+   "daypart": "dinner",
+   "items": {
+    "Pappu Vadalu (5 pcs)": 20,
+    "Kaaram Makka Garelu (5 pcs)": 20
+   },
+   "who": "Office party"
+  },
+  {
+   "date": "2026-08-09",
+   "daypart": "dinner",
+   "items": {
+    "Sorakaya Sarvapindi": 30
+   },
+   "who": "Bonalu family gathering"
+  },
+  {
+   "date": "2026-09-13",
+   "daypart": "lunch",
+   "items": {
+    "Ghee Bellam Baksha (1 pc)": 50
+   },
+   "who": "Vinayaka Chavithi prasadam"
+  },
+  {
+   "date": "2026-10-17",
+   "daypart": "dinner",
+   "items": {
+    "Jonna Sarvapindi": 25,
+    "Alshanda Gudaalu (100 g)": 25
+   },
+   "who": "Bathukamma group order"
+  },
+  {
+   "date": "2026-11-06",
+   "daypart": "lunch",
+   "items": {
+    "Ghee Sugar Baksha (1 pc)": 40
+   },
+   "who": "Diwali gift boxes"
+  },
+  {
+   "date": "2026-12-18",
+   "daypart": "lunch",
+   "items": {
+    "Kaaram Makka Garelu (5 pcs)": 30
+   },
+   "who": "School annual day"
+  }
+ ]
+}

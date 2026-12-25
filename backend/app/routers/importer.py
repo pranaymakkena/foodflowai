@@ -144,7 +144,7 @@ import hashlib as _hashlib
 import os as _os
 import tempfile as _tempfile
 
-_LOCAL_DIR = _os.path.join(_tempfile.gettempdir(), "foodsavo_pending_uploads")
+_LOCAL_DIR = _os.path.join(_tempfile.gettempdir(), "foodflow_pending_uploads")
 
 
 def _local_path(key: str) -> str:
@@ -941,5 +941,5 @@ def download_template(name: str):
     return Response(
         content=content.encode("utf-8"),
         media_type="text/csv",
-        headers={"Content-Disposition": f"attachment; filename=foodsavo_{name}_template.csv"},
+        headers={"Content-Disposition": f"attachment; filename=foodflow_{name}_template.csv"},
     )

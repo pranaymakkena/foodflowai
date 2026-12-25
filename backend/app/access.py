@@ -144,7 +144,7 @@ def require_feature(feature: str):
 
 
 async def platform_admin(current_user: User = Depends(CurrentUser())) -> User:
-    """FoodSavo staff only (PLATFORM_ADMIN_EMAILS). Customers get 404 so the endpoint isn't discoverable."""
+    """FoodFlow AI staff only (PLATFORM_ADMIN_EMAILS). Customers get 404 so the endpoint isn't discoverable."""
     from app.config import settings
     if current_user.email.lower() not in settings.platform_admin_emails:
         raise HTTPException(status_code=404, detail="Not found")

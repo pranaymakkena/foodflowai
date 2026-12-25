@@ -1,12 +1,12 @@
 /*
- * FoodSavo service worker: lets Kitchen mode open without internet.
+ * FoodFlow AI service worker: lets Kitchen mode open without internet.
  *  - Pages: network first, so a new release shows as soon as it is online; the last copy is used offline.
  *  - App files under /static/ (their names change with each release): cache first.
  *  - Dish photos (/menu/photos/..., never change): cache first.
  * API data is not cached here; the app keeps its own copy of the last answer (src/utils/offline.js).
  */
-const VERSION = 'foodsavo-v1';
-const SHELL = ['/', '/index.html', '/foodsavo.png', '/site.webmanifest'];
+const VERSION = 'foodflow-v1';
+const SHELL = ['/', '/index.html', '/foodflow-logo.png', '/site.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

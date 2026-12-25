@@ -6,7 +6,7 @@
  * currencies: an Indian organization's money fields are rupees. Waste weight is stored in pounds on the server, so
  * Indian screens convert to and from kilograms here.
  */
-const KEY = 'foodsavo_market';
+const KEY = 'foodflow_market';
 export const KG_PER_LB = 0.45359237;
 
 export const getMarket = () => {

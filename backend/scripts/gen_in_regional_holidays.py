@@ -14,6 +14,20 @@ import holidays
 FIRST, LAST = 2024, 2035
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "app", "in_regional_holidays_data.py")
 
+# Festivals the `holidays` package does not list for a state, from the state government's own holiday list.
+# Telangana 2026: Government of Telangana general and regional holidays for 2026 (as listed by comply360.in, updated
+# 04-05-2026). Only days that change how many people eat out are kept (major festivals and the day after Dasara);
+# Telangana uses the national list for other years until their lists are added here.
+EXTRA = {
+    "TS": {2026: {
+        "2026-01-14": "Bhogi", "2026-01-15": "Sankranti", "2026-01-16": "Kanumu",
+        "2026-02-15": "Maha Shivaratri", "2026-03-19": "Ugadi", "2026-03-27": "Sri Rama Navami",
+        "2026-08-10": "Bonalu", "2026-08-21": "Varalakshmi Vratham", "2026-08-28": "Rakhi Purnima",
+        "2026-09-14": "Vinayaka Chavithi", "2026-10-18": "Saddula Bathukamma", "2026-10-19": "Maharnavami",
+        "2026-10-21": "Day after Vijaya Dasami", "2026-12-24": "Christmas Eve",
+    }},
+}
+
 aliases = {name.lower(): code for name, code in getattr(holidays.India, "subdivisions_aliases", {}).items()}
 for code in holidays.India.subdivisions:
     aliases[code.lower()] = code
@@ -33,6 +47,7 @@ for code in holidays.India.subdivisions:
         national = dict(holidays.India(years=[y]).items())
         state = dict(holidays.India(subdiv=code, years=[y]).items())
         extra = {d.isoformat(): n for d, n in state.items() if national.get(d) != n}
+        extra.update(EXTRA.get(code, {}).get(y, {}))
         if extra:
             years[y] = extra
     if not years:

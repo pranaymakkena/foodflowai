@@ -50,12 +50,11 @@ app.add_middleware(SlowAPIMiddleware)
 from app.idempotency import IdempotencyMiddleware  # noqa: E402
 app.add_middleware(IdempotencyMiddleware)
 
-# CORS: only FoodSavo domains, origins listed in ALLOWED_ORIGINS, and localhost outside
+# CORS: only origins listed in ALLOWED_ORIGINS, and localhost outside
 # production. Third-party preview hosts (*.vercel.app, *.azurestaticapps.net, …) are NOT
 # trusted by default: anyone can create a site there. Add specific preview URLs to
 # ALLOWED_ORIGINS when you need them.
 _allowed = [o.rstrip("/").lower() for o in settings.allowed_origins_list if o != "*"]
-_FOODSAVO_RE = re.compile(r"^https://([a-z0-9-]+\.)*foodsavo\.com$")
 _LOCAL_RE = re.compile(r"^http://(localhost|127\.0\.0\.1)(:\d+)?$")
 
 
@@ -63,7 +62,7 @@ def is_origin_allowed(origin: str) -> bool:
     if not origin:
         return False
     norm = origin.rstrip("/").lower()
-    if norm in _allowed or _FOODSAVO_RE.match(norm):
+    if norm in _allowed:
         return True
     return settings.ENVIRONMENT != "production" and bool(_LOCAL_RE.match(norm))
 
@@ -71,8 +70,7 @@ def is_origin_allowed(origin: str) -> bool:
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_allowed,
-    allow_origin_regex=r"^https://([a-zA-Z0-9-]+\.)*foodsavo\.com$"
-    + ("" if settings.ENVIRONMENT == "production" else r"|^http://(localhost|127\.0\.0\.1)(:\d+)?$"),
+    allow_origin_regex=None if settings.ENVIRONMENT == "production" else r"^http://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"],
     allow_headers=["Authorization", "Content-Type", "Accept", "Origin", "X-Requested-With", "Idempotency-Key"],

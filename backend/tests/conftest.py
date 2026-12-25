@@ -20,7 +20,7 @@ os.environ["PAYPAL_EMAIL"] = ""
 os.environ["UPI_VPA"] = ""
 # Never reach real payment gateways from tests (backend/.env may hold live PayPal / Razorpay keys)
 for _k in ("PAYPAL_CLIENT_ID", "PAYPAL_CLIENT_SECRET", "RAZORPAY_KEY_ID", "RAZORPAY_KEY_SECRET",
-           "SQUARE_WEBHOOK_SIGNATURE_KEY", "OPENWEATHER_API_KEY", "FOODSAVO_GSTIN", "US_SALES_TAX_RATES",
+           "SQUARE_WEBHOOK_SIGNATURE_KEY", "OPENWEATHER_API_KEY", "SELLER_GSTIN", "US_SALES_TAX_RATES",
            "CLOVER_APP_ID", "CLOVER_APP_SECRET", "VISION_API_KEY", "TICKETMASTER_API_KEY", "PREDICTHQ_API_TOKEN",
            "RAZORPAY_WEBHOOK_SECRET", "PAYPAL_WEBHOOK_ID", "SENTRY_DSN", "MFA_ENCRYPTION_KEY"):
     os.environ[_k] = ""

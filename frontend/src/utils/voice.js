@@ -3,7 +3,7 @@ import { getMarket } from './market';
 
 /**
  * Voice input with the browser's own speech recognition (Chrome, Edge, Android and Safari; not Firefox).
- * Nothing is recorded by FoodSavo: the browser turns speech into text and only the text is used.
+ * Nothing is recorded by FoodFlow AI: the browser turns speech into text and only the text is used.
  */
 const Recognition = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
 export const voiceSupported = () => Boolean(Recognition);

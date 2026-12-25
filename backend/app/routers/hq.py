@@ -249,12 +249,12 @@ def overview_csv(start: Optional[date] = None, end: Optional[date] = None, days:
             "forecast_wape", "forecast_bias_pct", "low_stock_items"]
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow([f"FoodSavo location report {fmt_day(data['start'])} to {fmt_day(data['end'])}"])
+    w.writerow([f"FoodFlow AI location report {fmt_day(data['start'])} to {fmt_day(data['end'])}"])
     w.writerow(cols)
     for r in data["locations"]:
         w.writerow([r.get(c) for c in cols])
     return Response(buf.getvalue(), media_type="text/csv",
-                    headers={"Content-Disposition": f"attachment; filename=foodsavo_locations_{fmt_day(data['start'])}_{fmt_day(data['end'])}.csv"})
+                    headers={"Content-Disposition": f"attachment; filename=foodflow_locations_{fmt_day(data['start'])}_{fmt_day(data['end'])}.csv"})
 
 
 @router.get("/store/{location_id}")

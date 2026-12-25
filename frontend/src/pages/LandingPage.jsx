@@ -73,7 +73,7 @@ export default function LandingPage() {
       <header className="absolute top-0 inset-x-0 z-20 px-4 sm:px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
           <Link to="/" className="bg-white/95 rounded-xl px-3 py-2 shadow-sm" aria-label={BRAND.name}>
-            <img src="/foodsavo.png" alt={`${BRAND.name} logo`} className="h-10 sm:h-12 w-auto" />
+            <img src="/foodflow-logo.png" alt={`${BRAND.name} logo`} className="h-10 sm:h-12 w-auto" />
           </Link>
           <nav className="flex items-center gap-2">
             {!user && (
@@ -227,7 +227,7 @@ export default function LandingPage() {
 
       <footer className="bg-stone-900 text-stone-400 px-4 sm:px-6 py-8">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-sm">
-          <p>© {new Date().getFullYear()} {BRAND.name}{BRAND.parent && <span data-brand-keep>, a {BRAND.parent} product</span>}</p>
+          <p>© {new Date().getFullYear()} {BRAND.name}</p>
           <nav className="flex gap-5">
             <Link to="/privacy" className="hover:text-white">Privacy</Link>
             <Link to="/terms" className="hover:text-white">Terms</Link>

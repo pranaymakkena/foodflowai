@@ -21,6 +21,15 @@ def test_state_festivals_are_added_for_the_stores_state_only():
     assert holiday_name(ugadi, "US", region="KA") is None
 
 
+def test_telangana_festivals_from_the_state_list():
+    # Not in the `holidays` package; added from Telangana's 2026 holiday list (scripts/gen_in_regional_holidays.py)
+    assert holiday_name(date(2026, 10, 18), "IN", region="TS") == "Saddula Bathukamma"
+    assert holiday_name(date(2026, 8, 10), "IN", region="TS") == "Bonalu"
+    with use_market("IN"), use_region("Telangana"):              # the store's State field, as the forecast passes it
+        assert holiday_name(date(2026, 3, 19)) == "Ugadi"
+    assert holiday_name(date(2026, 10, 18), "IN", region="KA") is None
+
+
 def test_state_names_map_to_codes():
     assert state_code("Karnataka") == "KA" and state_code(" tamil nadu ") == "TN"
     assert state_code("Telangana") == "TS" and state_code("TG") == "TS" and state_code("KA") == "KA"

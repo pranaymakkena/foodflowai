@@ -78,7 +78,7 @@ def export(current_user: m.User = Depends(RoleRequired("owner")), db: Session = 
     db.add(m.AuditLog(organization_id=org_id, user_id=current_user.id, action="data_export"))
     db.commit()
     return Response(json.dumps(data, default=str, indent=1), media_type="application/json",
-                    headers={"Content-Disposition": f"attachment; filename=foodsavo_export_org{org_id}.json"})
+                    headers={"Content-Disposition": f"attachment; filename=foodflow_export_org{org_id}.json"})
 
 
 class RetentionIn(BaseModel):

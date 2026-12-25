@@ -685,7 +685,7 @@ export default function Onboarding() {
         {/* Logo */}
         <div className="text-center mb-6">
           <div className="inline-flex items-center gap-2 mb-1">
-            <img src="/foodsavo.png" alt="FoodSavo" className="h-11 w-auto object-contain" />
+            <img src="/foodflow-logo.png" alt="FoodFlow AI" className="h-11 w-auto object-contain" />
           </div>
           <p className="text-stone-500 text-sm font-semibold">Let's get your kitchen set up</p>
         </div>

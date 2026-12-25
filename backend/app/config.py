@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     MODEL_PATH: str = "ml_model.pkl"
 
     # App
-    APP_NAME: str = "FoodSavo"
+    APP_NAME: str = "FoodFlow AI"
     ENVIRONMENT: str = "development"
 
     # JWT — set JWT_SECRET as an env var in production, must be stable across restarts
@@ -26,10 +26,10 @@ class Settings(BaseSettings):
     JWT_EXPIRY_HOURS: int = 24
 
     # CORS — comma-separated, no spaces. Production frontend included by default.
-    ALLOWED_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000,https://foodsavo.com,https://www.foodsavo.com"
+    ALLOWED_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
 
     # Azure — set these in App Service → Configuration → App settings
-    AZURE_WEBAPP_NAME: str = ""          # e.g. foodsavo-api
+    AZURE_WEBAPP_NAME: str = ""          # e.g. foodflow-api
     WEBSITE_HOSTNAME: str = ""           # injected automatically by Azure App Service
 
     # Trial
@@ -55,22 +55,22 @@ class Settings(BaseSettings):
     REFRESH_TOKEN_DAYS: int = 30
 
     # Public URL of the web app (used in emails and OAuth redirects)
-    APP_BASE_URL: str = "https://foodsavo.com"
-    API_BASE_URL: str = "https://api.foodsavo.com"
+    APP_BASE_URL: str = "http://localhost:3000"
+    API_BASE_URL: str = "http://localhost:8000"
 
     # Email (any SMTP relay: SendGrid, Azure Communication Services, SES…). Empty = email disabled.
     SMTP_HOST: str = ""
     SMTP_PORT: int = 587
     SMTP_USER: str = ""
     SMTP_PASSWORD: str = ""
-    EMAIL_FROM: str = "FoodSavo <support@foodsavo.com>"   # must be a verified sender at the SMTP provider
+    EMAIL_FROM: str = "FoodFlow AI <no-reply@example.com>"   # must be a verified sender at the SMTP provider
 
     # PayPal with manual confirmation. Set at least one; both empty = pilot mode (nothing to pay).
-    PAYPAL_ME_HANDLE: str = ""       # e.g. "foodsavo" → https://paypal.me/foodsavo/297USD
+    PAYPAL_ME_HANDLE: str = ""       # e.g. "yourbusiness" → https://paypal.me/yourbusiness/297USD
     PAYPAL_EMAIL: str = ""           # shown to customers who pay from the PayPal app/site instead
-    # India: customers pay by UPI to this ID and enter the UTR; FoodSavo staff confirm by hand (same flow as PayPal)
-    UPI_VPA: str = ""                # e.g. "foodsavo@okhdfcbank". Empty = Indian accounts stay on the free trial.
-    UPI_PAYEE_NAME: str = "FoodSavo"
+    # India: customers pay by UPI to this ID and enter the UTR; FoodFlow AI staff confirm by hand (same flow as PayPal)
+    UPI_VPA: str = ""                # e.g. "yourbusiness@okhdfcbank". Empty = Indian accounts stay on the free trial.
+    UPI_PAYEE_NAME: str = "FoodFlow AI"
     BILLING_GRACE_DAYS: int = 7      # days after a paid period ends before features lock
     PAYMENT_REQUEST_TTL_DAYS: int = 14  # unpaid payment requests expire after this
     # Online card / wallet checkout. When set, payments are confirmed automatically by the gateway; the manual
@@ -90,8 +90,8 @@ class Settings(BaseSettings):
     RAZORPAY_WEBHOOK_SECRET: str = ""
     PAYPAL_WEBHOOK_ID: str = ""
     # Taxes on payments (plan prices are shown excluding tax; see app/taxes.py)
-    FOODSAVO_GSTIN: str = ""         # India: GST is only charged when this is set
-    FOODSAVO_GST_STATE: str = ""     # state of the GST registration, e.g. "Telangana" (same state = CGST + SGST)
+    SELLER_GSTIN: str = ""         # India: GST is only charged when this is set
+    SELLER_GST_STATE: str = ""     # state of the GST registration, e.g. "Telangana" (same state = CGST + SGST)
     GST_RATE_PCT: float = 18.0
     US_SALES_TAX_RATES: str = ""     # e.g. "TX:6.25,NY:4" — states where sales tax is collected
 
@@ -105,7 +105,7 @@ class Settings(BaseSettings):
     # webhook subscription in the Square Developer Console; the URL must match it exactly, because Square signs
     # the URL together with the body. Without a key the webhook endpoint refuses every request.
     SQUARE_WEBHOOK_SIGNATURE_KEY: str = ""
-    SQUARE_WEBHOOK_URL: str = "https://api.foodsavo.com/pos-integrations/square/webhook"
+    SQUARE_WEBHOOK_URL: str = ""
     # Clover (OAuth v2, app secret). The app's Site URL in the Clover developer dashboard must be
     # {API_BASE_URL}/pos-integrations/clover/callback. CLOVER_REGION (production only): na | eu | la.
     CLOVER_APP_ID: str = ""
@@ -116,7 +116,7 @@ class Settings(BaseSettings):
     # (hours; 0 = only when someone presses Sync now)
     CLOVER_AUTO_SYNC_HOURS: int = 6
     # Two-step login. MFA_ENCRYPTION_KEY: a Fernet key (python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())");
-    # empty = derived from JWT_SECRET. ADMIN_REQUIRE_MFA: FoodSavo staff (PLATFORM_ADMIN_EMAILS) must have it on to use /admin.
+    # empty = derived from JWT_SECRET. ADMIN_REQUIRE_MFA: FoodFlow AI staff (PLATFORM_ADMIN_EMAILS) must have it on to use /admin.
     MFA_ENCRYPTION_KEY: str = ""
     ADMIN_REQUIRE_MFA: bool = False
     # Error monitoring (optional). Empty = nothing is sent anywhere.
@@ -140,7 +140,7 @@ class Settings(BaseSettings):
     # retrain forward. Runs in a background thread of the API process (app.scheduler).
     AUTO_FORECAST_HOURS: int = 24
 
-    # FoodSavo staff allowed to see platform-wide metrics (comma-separated emails)
+    # FoodFlow AI staff allowed to see platform-wide metrics (comma-separated emails)
     PLATFORM_ADMIN_EMAILS: str = ""
 
     # Uploads
@@ -166,11 +166,6 @@ class Settings(BaseSettings):
             if not o.startswith(("http://", "https://")):
                 o = "https://" + o
             origins.append(o)
-        # Always guarantee the production frontends are allowed, even if the
-        # env var was set incorrectly on the hosting dashboard.
-        for guaranteed in ("https://foodsavo.com", "https://www.foodsavo.com"):
-            if guaranteed not in origins:
-                origins.append(guaranteed)
         return origins
 
 

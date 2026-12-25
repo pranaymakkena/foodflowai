@@ -62,7 +62,7 @@ export default function ForgotPassword() {
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2">
             <span className="text-2xl">🍽️</span>
-            <span className="text-xl font-black text-slate-900">FoodSavo</span>
+            <span className="text-xl font-black text-slate-900">FoodFlow AI</span>
           </Link>
         </div>
 

@@ -13,7 +13,7 @@ python scripts/seed_demo_in.py http://localhost:8000
 Sign in as `demo.owner@example.com` / `Spice2026x`. The script refuses to run against anything except localhost.
 
 ## By hand in the app
-1. Sign up from `foodsavo.com/in` (India is preselected), then add 3 locations:
+1. Sign up in the app, then add 3 locations:
    Bengaluru - Indiranagar, Hyderabad - Gachibowli, Chennai - T. Nagar.
 2. Recipes → **Add Indian dishes** → tick the 16 dishes in `menu.csv` (adds each dish with its recipe).
    Do this for each location. (You can also import `menu.csv` as a Menu, but then dishes have no recipes.)

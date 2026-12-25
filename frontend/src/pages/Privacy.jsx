@@ -15,8 +15,8 @@ export default function Privacy() {
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <button onClick={() => navigate('/')} className="flex items-center gap-2 group">
             <img 
-              src="/foodsavo.png" 
-              alt="FoodSavo" 
+              src="/foodflow-logo.png" 
+              alt="FoodFlow AI" 
               className="h-11 w-auto object-contain"
             />
           </button>
@@ -36,7 +36,7 @@ export default function Privacy() {
           <section>
             <h2 className="text-2xl font-bold text-stone-900 mb-4">1. Introduction</h2>
             <p className="text-stone-600 leading-relaxed">
-              FoodSavo company operates the FoodSavo platform. This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.
+              FoodFlow AI operates the FoodFlow AI platform. This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.
             </p>
           </section>
 
@@ -61,7 +61,7 @@ export default function Privacy() {
           <section>
             <h2 className="text-2xl font-bold text-stone-900 mb-4">3. Use of Data</h2>
             <p className="text-stone-600 leading-relaxed mb-4">
-              FoodSavo uses the collected data for various purposes:
+              FoodFlow AI uses the collected data for various purposes:
             </p>
             <ul className="list-disc list-inside text-stone-600 space-y-2">
               <li>To provide and maintain our Service</li>
@@ -95,7 +95,7 @@ export default function Privacy() {
               If you have any questions about this Privacy Policy, please contact us at:
             </p>
             <p className="text-stone-600 mt-3">
-              Email: <span className="font-semibold">support@foodsavo.com</span>
+              Use the <a href="/feedback" className="font-semibold text-orange-600 underline">Feedback</a> page in the app.
             </p>
           </section>
 

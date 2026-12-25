@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { getWasteSummary, getWasteRecords, createWasteRecord, parseApiError } from '../api/api';
 import useLocations, { LocationPicker, NoLocations } from '../hooks/useLocations';
-import { Plus, AlertCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Plus, AlertCircle, Camera } from 'lucide-react';
 import { fmtDateLocal, fromLbs, getMarket, isoLocal, marketInfo, money, toLbs } from '../utils/market';
 
 const REASONS = [
@@ -90,6 +91,12 @@ export default function WasteTracking() {
         </div>
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto min-w-0">
         <LocationPicker locations={locations} locationId={locationId} setLocationId={setLocationId} />
+        {/* Computer-vision waste scan lives in Kitchen mode (phone camera, big buttons); staff confirm before saving */}
+        <Link to="/kitchen/waste"
+          className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-xl transition-colors text-sm">
+          <Camera className="w-4 h-4" aria-hidden />
+          Scan with camera
+        </Link>
         <button
           onClick={() => setShowForm(s => !s)}
           className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-4 py-2.5 rounded-xl transition-colors text-sm"

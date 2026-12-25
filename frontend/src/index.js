@@ -4,10 +4,8 @@ import './index.css';
 import App from './App';
 import ErrorBoundary from './components/ErrorBoundary';
 import { installErrorReporting } from './utils/monitor';
-import { installBrand } from './brand';
 
 installErrorReporting();
-installBrand();          // only does anything in a branded build (npm run build:foodflow)
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>

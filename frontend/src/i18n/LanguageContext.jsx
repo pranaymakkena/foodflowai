@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { getMarket } from '../utils/market';
 import { LANGUAGES, STRINGS } from './strings';
 
-const STORAGE_KEY = 'foodsavo_lang';
+const STORAGE_KEY = 'foodflow_lang';
 const CODES = LANGUAGES.map((l) => l.code);
 const LanguageContext = createContext(null);
 

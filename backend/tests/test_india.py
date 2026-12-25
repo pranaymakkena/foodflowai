@@ -7,8 +7,8 @@ from app.markets import format_money, holiday_name, plan_price_minor, use_market
 from tests.conftest import register
 from tests.test_core import make_location
 
-ADMIN_EMAIL = "staff@foodsavo.com"
-UPI_ID = "foodsavo@okhdfcbank"
+ADMIN_EMAIL = "staff@example.com"
+UPI_ID = "yourbusiness@okhdfcbank"
 
 
 def india(client, name="Spice Route"):
@@ -33,7 +33,7 @@ def admin_headers(client):
     r = client.post("/auth/login", json={"email": ADMIN_EMAIL, "password": "StaffPassw0rd"})
     if r.status_code != 200:
         r = client.post("/auth/signup", json={"email": ADMIN_EMAIL, "password": "StaffPassw0rd",
-                                              "full_name": "FoodSavo Staff", "business_name": "FoodSavo HQ"})
+                                              "full_name": "FoodFlow AI Staff", "business_name": "FoodFlow AI HQ"})
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
 
 

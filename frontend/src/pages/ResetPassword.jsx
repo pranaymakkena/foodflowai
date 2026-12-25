@@ -79,13 +79,13 @@ export default function ResetPassword() {
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2">
             <span className="text-2xl">🍽️</span>
-            <span className="text-xl font-black text-slate-900">FoodSavo</span>
+            <span className="text-xl font-black text-slate-900">FoodFlow AI</span>
           </Link>
         </div>
 
         <h1 className="text-2xl font-black text-slate-900 mb-1">Set new password</h1>
         <p className="text-slate-500 text-sm mb-6">
-          Choose a strong password for your FoodSavo account.
+          Choose a strong password for your FoodFlow AI account.
         </p>
 
         {error && (

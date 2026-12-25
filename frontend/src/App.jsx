@@ -16,7 +16,6 @@ import Feedback from './pages/Feedback';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import Cookies from './pages/Cookies';
-import { KeepBusinessName } from './brand';
 import About from './pages/About';
 import ImportWizard from './pages/ImportWizard';
 import WasteTracking from './pages/WasteTracking';
@@ -119,9 +118,9 @@ function AppRoutes() {
       <Route path="/accept-invite" element={<AcceptInvite />} />
       <Route path="/verify-email" element={<VerifyEmail />} />
       <Route path="/about" element={<About />} />
-      <Route path="/privacy" element={<KeepBusinessName><Privacy /></KeepBusinessName>} />
-      <Route path="/terms" element={<KeepBusinessName><Terms /></KeepBusinessName>} />
-      <Route path="/cookies" element={<KeepBusinessName><Cookies /></KeepBusinessName>} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/cookies" element={<Cookies />} />
 
       {/* Protected Routes */}
       {/* Onboarding - requires auth but no onboarding check */}

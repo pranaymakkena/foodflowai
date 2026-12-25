@@ -1,5 +1,5 @@
 /**
- * Logs uncaught browser errors to the console. (The full FoodSavo app sends them to its monitoring endpoint.)
+ * Logs uncaught browser errors to the console. (The full FoodFlow AI app sends them to its monitoring endpoint.)
  */
 export function reportError(message, stack, kind = 'error') {
   try {

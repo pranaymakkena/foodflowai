@@ -185,7 +185,7 @@ class Subscription(Base):
     billing_date = Column(DateTime(timezone=True))
     next_billing_date = Column(DateTime(timezone=True))
     cancelled_at = Column(DateTime(timezone=True))
-    # Billing (set only when FoodSavo staff confirm a PayPal payment; stripe_* columns are unused legacy)
+    # Billing (set only when FoodFlow AI staff confirm a PayPal payment; stripe_* columns are unused legacy)
     plan_code = Column(String)                 # starter | growth | enterprise (legacy: core/intelligence/command)
     billing_interval = Column(String)          # month | year
     quantity = Column(Integer, default=1)      # billed locations
@@ -790,7 +790,7 @@ class StockMovement(Base):
 
 
 class RoiBaseline(Base):
-    """Reference period the customer chose before (or at the start of) using FoodSavo."""
+    """Reference period the customer chose before (or at the start of) using FoodFlow AI."""
     __tablename__ = "roi_baselines"
 
     id = Column(Integer, primary_key=True, index=True)
@@ -798,7 +798,7 @@ class RoiBaseline(Base):
     location_id = Column(Integer, ForeignKey("locations.id"), nullable=True, index=True)  # null = whole org
     start_date = Column(Date, nullable=False)
     end_date = Column(Date, nullable=False)
-    # Optional manual figure, e.g. from the customer's own pre-FoodSavo waste log
+    # Optional manual figure, e.g. from the customer's own pre-FoodFlow AI waste log
     manual_waste_cost_usd = Column(Float)
     manual_sales_usd = Column(Float)
     notes = Column(Text)
@@ -808,7 +808,7 @@ class RoiBaseline(Base):
 
 class PaymentRequest(Base):
     """
-    A PayPal payment the customer intends to make, confirmed by FoodSavo staff by hand.
+    A PayPal payment the customer intends to make, confirmed by FoodFlow AI staff by hand.
     awaiting_payment → submitted (customer gave a PayPal transaction ID) → confirmed | rejected
     awaiting_payment → cancelled | expired
     """
@@ -914,7 +914,7 @@ class SquareOrder(Base):
     updated event never counts twice. square_order_id is unique.
     """
     __tablename__ = "square_orders"
-    # Unique per FoodSavo location, so two locations connected to the same Square location each keep their own copy
+    # Unique per FoodFlow AI location, so two locations connected to the same Square location each keep their own copy
     __table_args__ = (UniqueConstraint("location_id", "square_order_id", name="uq_square_order_location"),)
 
     id = Column(Integer, primary_key=True, index=True)
@@ -1234,7 +1234,7 @@ class BillingWebhookEvent(Base):
 
 
 class StatusNotice(Base):
-    """A message on the public status page, posted by FoodSavo staff (app.routers.status)."""
+    """A message on the public status page, posted by FoodFlow AI staff (app.routers.status)."""
     __tablename__ = "status_notices"
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String, nullable=False)

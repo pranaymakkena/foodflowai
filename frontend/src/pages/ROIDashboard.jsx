@@ -55,7 +55,7 @@ export default function ROIDashboard() {
       const r = await api.get(`/roi/report.${kind}?${q}`, { responseType: kind === 'csv' ? 'blob' : 'text' });
       if (kind === 'csv') {
         const url = URL.createObjectURL(r.data);
-        Object.assign(document.createElement('a'), { href: url, download: `foodsavo_roi_${month}.csv` }).click();
+        Object.assign(document.createElement('a'), { href: url, download: `foodflow_roi_${month}.csv` }).click();
         URL.revokeObjectURL(url);
       } else {
         const w = window.open('', '_blank', 'noopener');
@@ -69,7 +69,7 @@ export default function ROIDashboard() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-5 py-4 px-4">
-      <PageHeader title="Financial impact" subtitle="Waste cost compared with your baseline, and what FoodSavo costs you.">
+      <PageHeader title="Financial impact" subtitle="Waste cost compared with your baseline, and what FoodFlow AI costs you.">
         <select value={scope} onChange={(e) => setScope(e.target.value)} className={input} aria-label="Scope">
           <option value="org">All locations</option><option value="location">One location</option>
         </select>
@@ -95,7 +95,7 @@ export default function ROIDashboard() {
             <tr className="border-b border-slate-50"><td className="py-1.5 text-slate-600">Baseline waste ({fmtDate(roi.baseline.start)} – {fmtDate(roi.baseline.end)})</td><td className="py-1.5 text-right font-semibold">{usd(roi.baseline.waste_cost_usd, 2)}</td></tr>
             <tr className="border-b border-slate-50"><td className="py-1.5 text-slate-600">This period ({fmtDate(roi.period.start)} – {fmtDate(roi.period.end)})</td><td className="py-1.5 text-right font-semibold">{usd(roi.period.waste_cost_usd, 2)}</td></tr>
             <tr className="border-b border-slate-50"><td className="py-1.5 text-slate-600">Waste savings ({roi.savings_method || '—'})</td><td className="py-1.5 text-right font-semibold">{usd(roi.estimated_savings_usd, 2)}</td></tr>
-            <tr className="border-b border-slate-50"><td className="py-1.5 text-slate-600">FoodSavo subscription</td><td className="py-1.5 text-right font-semibold">− {usd(roi.subscription_cost_usd, 2)}</td></tr>
+            <tr className="border-b border-slate-50"><td className="py-1.5 text-slate-600">FoodFlow AI subscription</td><td className="py-1.5 text-right font-semibold">− {usd(roi.subscription_cost_usd, 2)}</td></tr>
             <tr><td className="py-1.5 font-bold">Net benefit (verified only)</td><td className="py-1.5 text-right font-black">{usd(roi.net_benefit_usd, 2)}</td></tr>
           </tbody></table>
           <ul className="mt-3 space-y-1 text-xs text-slate-500 list-disc list-inside">{roi.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>
@@ -106,7 +106,7 @@ export default function ROIDashboard() {
             <p className="text-sm text-slate-700 mb-3">Using <strong>{fmtDate(baseline.start_date)} – {fmtDate(baseline.end_date)}</strong>
               {baseline.manual_waste_cost_usd != null ? ` with ${usd(baseline.manual_waste_cost_usd, 2)} entered manually` : ''}.</p>
           ) : (
-            <p className="text-sm text-slate-600 mb-3">Pick a period from before you started using FoodSavo (at least 7 days). Without one, savings stay "estimated".</p>
+            <p className="text-sm text-slate-600 mb-3">Pick a period from before you started using FoodFlow AI (at least 7 days). Without one, savings stay "estimated".</p>
           )}
           {canEdit && (
             <form onSubmit={saveBaseline} className="grid grid-cols-2 gap-2 text-sm">

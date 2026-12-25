@@ -28,7 +28,7 @@ export function KitchenBar() {
     <header className="bg-white border-b border-stone-200 sticky top-0 z-50 shadow-sm">
       <div className="max-w-5xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2">
         <Link to="/kitchen" className="flex items-center min-h-[48px]" aria-label={t('home')}>
-          <img src="/foodsavo.png" alt="FoodSavo" className="h-10 sm:h-11 w-auto" />
+          <img src="/foodflow-logo.png" alt="FoodFlow AI" className="h-10 sm:h-11 w-auto" />
         </Link>
         <div className="flex items-center gap-2">
           <LanguagePicker />

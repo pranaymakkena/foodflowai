@@ -2774,6 +2774,24 @@ REGIONAL_HOLIDAYS = {
             '2035-10-09': 'Mahashtami',
         },
     },
+    'TS': {
+        2026: {
+            '2026-01-14': 'Bhogi',
+            '2026-01-15': 'Sankranti',
+            '2026-01-16': 'Kanumu',
+            '2026-02-15': 'Maha Shivaratri',
+            '2026-03-19': 'Ugadi',
+            '2026-03-27': 'Sri Rama Navami',
+            '2026-08-10': 'Bonalu',
+            '2026-08-21': 'Varalakshmi Vratham',
+            '2026-08-28': 'Rakhi Purnima',
+            '2026-09-14': 'Vinayaka Chavithi',
+            '2026-10-18': 'Saddula Bathukamma',
+            '2026-10-19': 'Maharnavami',
+            '2026-10-21': 'Day after Vijaya Dasami',
+            '2026-12-24': 'Christmas Eve',
+        },
+    },
     'UK': {
         2024: {
             '2024-03-24': 'Holika Dahan',

@@ -1,0 +1,585 @@
+{
+ "ingredients": {
+  "Rice Flour": {
+   "unit": "kg",
+   "unit_cost": 60,
+   "supplier": "Wholesale Market"
+  },
+  "Jowar Flour": {
+   "unit": "kg",
+   "unit_cost": 70,
+   "supplier": "Wholesale Market"
+  },
+  "Maize Flour": {
+   "unit": "kg",
+   "unit_cost": 60,
+   "supplier": "Wholesale Market"
+  },
+  "Maida": {
+   "unit": "kg",
+   "unit_cost": 45,
+   "supplier": "Wholesale Market"
+  },
+  "Chana Dal": {
+   "unit": "kg",
+   "unit_cost": 100,
+   "supplier": "Wholesale Market"
+  },
+  "Peanuts": {
+   "unit": "kg",
+   "unit_cost": 140,
+   "supplier": "Wholesale Market"
+  },
+  "Onion": {
+   "unit": "kg",
+   "unit_cost": 35,
+   "supplier": "Vegetable Market"
+  },
+  "Bottle Gourd (Sorakaya)": {
+   "unit": "kg",
+   "unit_cost": 40,
+   "supplier": "Vegetable Market"
+  },
+  "Green Chilli": {
+   "unit": "kg",
+   "unit_cost": 80,
+   "supplier": "Vegetable Market"
+  },
+  "Curry Leaves": {
+   "unit": "kg",
+   "unit_cost": 100,
+   "supplier": "Vegetable Market"
+  },
+  "Tomato": {
+   "unit": "kg",
+   "unit_cost": 30,
+   "supplier": "Vegetable Market"
+  },
+  "Mint (Pudina)": {
+   "unit": "kg",
+   "unit_cost": 100,
+   "supplier": "Vegetable Market"
+  },
+  "Sweet Corn": {
+   "unit": "kg",
+   "unit_cost": 80,
+   "supplier": "Vegetable Market"
+  },
+  "Coconut (grated)": {
+   "unit": "kg",
+   "unit_cost": 80,
+   "supplier": "Vegetable Market"
+  },
+  "Red Chilli Powder": {
+   "unit": "kg",
+   "unit_cost": 300,
+   "supplier": "Wholesale Market"
+  },
+  "Salt": {
+   "unit": "kg",
+   "unit_cost": 20,
+   "supplier": "Wholesale Market"
+  },
+  "Cooking Oil": {
+   "unit": "l",
+   "unit_cost": 150,
+   "supplier": "Wholesale Market"
+  },
+  "Jaggery": {
+   "unit": "kg",
+   "unit_cost": 70,
+   "supplier": "Wholesale Market"
+  },
+  "Sugar": {
+   "unit": "kg",
+   "unit_cost": 45,
+   "supplier": "Wholesale Market"
+  },
+  "Ghee": {
+   "unit": "kg",
+   "unit_cost": 600,
+   "supplier": "Dairy"
+  },
+  "Field Beans (Anumulu)": {
+   "unit": "kg",
+   "unit_cost": 120,
+   "supplier": "Wholesale Market"
+  },
+  "Cowpeas (Alasandalu)": {
+   "unit": "kg",
+   "unit_cost": 110,
+   "supplier": "Wholesale Market"
+  }
+ },
+ "menu": [
+  {
+   "dish_name": "Karimnagar Kaaram Sarvapindi",
+   "category": "Sarvapindi",
+   "selling_price": 50,
+   "serving_size": 150,
+   "shelf_life_hours": 6,
+   "cost_per_serving": 16.72,
+   "recipe": [
+    {
+     "ingredient": "Rice Flour",
+     "quantity": 110,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Chana Dal",
+     "quantity": 12,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Peanuts",
+     "quantity": 12,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Curry Leaves",
+     "quantity": 2,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Cooking Oil",
+     "quantity": 20,
+     "unit": "ml"
+    },
+    {
+     "ingredient": "Salt",
+     "quantity": 3,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Red Chilli Powder",
+     "quantity": 6,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Ulligadda Sarvapindi",
+   "category": "Sarvapindi",
+   "selling_price": 60,
+   "serving_size": 160,
+   "shelf_life_hours": 6,
+   "cost_per_serving": 16.72,
+   "recipe": [
+    {
+     "ingredient": "Rice Flour",
+     "quantity": 110,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Chana Dal",
+     "quantity": 12,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Peanuts",
+     "quantity": 12,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Curry Leaves",
+     "quantity": 2,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Cooking Oil",
+     "quantity": 20,
+     "unit": "ml"
+    },
+    {
+     "ingredient": "Salt",
+     "quantity": 3,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Onion",
+     "quantity": 40,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Green Chilli",
+     "quantity": 5,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Sorakaya Sarvapindi",
+   "category": "Sarvapindi",
+   "selling_price": 70,
+   "serving_size": 170,
+   "shelf_life_hours": 6,
+   "cost_per_serving": 17.87,
+   "recipe": [
+    {
+     "ingredient": "Rice Flour",
+     "quantity": 110,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Chana Dal",
+     "quantity": 12,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Peanuts",
+     "quantity": 12,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Curry Leaves",
+     "quantity": 2,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Cooking Oil",
+     "quantity": 20,
+     "unit": "ml"
+    },
+    {
+     "ingredient": "Salt",
+     "quantity": 3,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Bottle Gourd (Sorakaya)",
+     "quantity": 60,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Green Chilli",
+     "quantity": 5,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Jonna Sarvapindi",
+   "category": "Sarvapindi",
+   "selling_price": 55,
+   "serving_size": 150,
+   "shelf_life_hours": 6,
+   "cost_per_serving": 14.55,
+   "recipe": [
+    {
+     "ingredient": "Jowar Flour",
+     "quantity": 110,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Onion",
+     "quantity": 25,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Chana Dal",
+     "quantity": 10,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Green Chilli",
+     "quantity": 4,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Cooking Oil",
+     "quantity": 18,
+     "unit": "ml"
+    },
+    {
+     "ingredient": "Salt",
+     "quantity": 3,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Kaaram Makka Garelu (5 pcs)",
+   "category": "Vadalu",
+   "selling_price": 65,
+   "serving_size": 150,
+   "shelf_life_hours": 8,
+   "cost_per_serving": 17.09,
+   "recipe": [
+    {
+     "ingredient": "Maize Flour",
+     "quantity": 120,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Onion",
+     "quantity": 30,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Green Chilli",
+     "quantity": 5,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Red Chilli Powder",
+     "quantity": 3,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Cooking Oil",
+     "quantity": 35,
+     "unit": "ml"
+    },
+    {
+     "ingredient": "Salt",
+     "quantity": 3,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Pappu Vadalu (5 pcs)",
+   "category": "Vadalu",
+   "selling_price": 70,
+   "serving_size": 150,
+   "shelf_life_hours": 8,
+   "cost_per_serving": 22.95,
+   "recipe": [
+    {
+     "ingredient": "Chana Dal",
+     "quantity": 130,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Onion",
+     "quantity": 30,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Green Chilli",
+     "quantity": 5,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Curry Leaves",
+     "quantity": 2,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Cooking Oil",
+     "quantity": 35,
+     "unit": "ml"
+    },
+    {
+     "ingredient": "Salt",
+     "quantity": 3,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Jonna Rotte (1 pc)",
+   "category": "Roti",
+   "selling_price": 20,
+   "serving_size": 80,
+   "shelf_life_hours": 4,
+   "cost_per_serving": 6.46,
+   "recipe": [
+    {
+     "ingredient": "Jowar Flour",
+     "quantity": 80,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Salt",
+     "quantity": 1,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Biyyam Pindi Rotte (1 pc)",
+   "category": "Roti",
+   "selling_price": 20,
+   "serving_size": 80,
+   "shelf_life_hours": 4,
+   "cost_per_serving": 5.54,
+   "recipe": [
+    {
+     "ingredient": "Rice Flour",
+     "quantity": 80,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Salt",
+     "quantity": 1,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Ghee Bellam Baksha (1 pc)",
+   "category": "Bakshalu",
+   "selling_price": 30,
+   "serving_size": 70,
+   "shelf_life_hours": 48,
+   "cost_per_serving": 12.62,
+   "recipe": [
+    {
+     "ingredient": "Maida",
+     "quantity": 35,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Chana Dal",
+     "quantity": 25,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Jaggery",
+     "quantity": 30,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Ghee",
+     "quantity": 8,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Ghee Sugar Baksha (1 pc)",
+   "category": "Bakshalu",
+   "selling_price": 25,
+   "serving_size": 70,
+   "shelf_life_hours": 48,
+   "cost_per_serving": 11.66,
+   "recipe": [
+    {
+     "ingredient": "Maida",
+     "quantity": 35,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Chana Dal",
+     "quantity": 25,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Sugar",
+     "quantity": 28,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Ghee",
+     "quantity": 8,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Makka Anumulu Gudaalu (100 g)",
+   "category": "Gudaalu",
+   "selling_price": 30,
+   "serving_size": 100,
+   "shelf_life_hours": 8,
+   "cost_per_serving": 12.26,
+   "recipe": [
+    {
+     "ingredient": "Sweet Corn",
+     "quantity": 50,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Field Beans (Anumulu)",
+     "quantity": 45,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Coconut (grated)",
+     "quantity": 8,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Cooking Oil",
+     "quantity": 4,
+     "unit": "ml"
+    },
+    {
+     "ingredient": "Salt",
+     "quantity": 1,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Alshanda Gudaalu (100 g)",
+   "category": "Gudaalu",
+   "selling_price": 30,
+   "serving_size": 100,
+   "shelf_life_hours": 8,
+   "cost_per_serving": 12.83,
+   "recipe": [
+    {
+     "ingredient": "Cowpeas (Alasandalu)",
+     "quantity": 90,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Coconut (grated)",
+     "quantity": 8,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Cooking Oil",
+     "quantity": 4,
+     "unit": "ml"
+    },
+    {
+     "ingredient": "Salt",
+     "quantity": 1,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Tomato Pudina Chutney (20 g)",
+   "category": "Add-ons",
+   "selling_price": 10,
+   "serving_size": 20,
+   "shelf_life_hours": 24,
+   "cost_per_serving": 1.22,
+   "recipe": [
+    {
+     "ingredient": "Tomato",
+     "quantity": 15,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Mint (Pudina)",
+     "quantity": 3,
+     "unit": "g"
+    },
+    {
+     "ingredient": "Cooking Oil",
+     "quantity": 2,
+     "unit": "ml"
+    },
+    {
+     "ingredient": "Salt",
+     "quantity": 0.5,
+     "unit": "g"
+    }
+   ]
+  },
+  {
+   "dish_name": "Paala Padiyam (25 g)",
+   "category": "Add-ons",
+   "selling_price": 20,
+   "serving_size": 25,
+   "shelf_life_hours": 24,
+   "cost_per_serving": 0.0,
+   "recipe": []
+  }
+ ]
+}

@@ -126,7 +126,7 @@ def mfa_disable(req: PasswordCodeIn, request: Request, current_user: User = Depe
     current_user.totp_last_step = 0
     _audit(db, current_user, "mfa_disabled")
     db.commit()
-    send_email(current_user.email, "Two-step login was turned off on your FoodSavo account",
+    send_email(current_user.email, "Two-step login was turned off on your FoodFlow AI account",
                "Two-step login was just turned off on your account. If this wasn't you, change your password now.")
     return {"enabled": False}
 
@@ -169,7 +169,7 @@ def login_mfa(req: MfaLoginIn, request: Request, db: Session = Depends(get_db)):
     tokens = issue_tokens(db, user)
     db.commit()
     if how == "recovery":
-        send_email(user.email, "A recovery code was used to sign in to FoodSavo",
+        send_email(user.email, "A recovery code was used to sign in to FoodFlow AI",
                    f"A recovery code was used to sign in. You have {mfa.recovery_left(user.recovery_codes)} left. "
                    "If this wasn't you, change your password and turn two-step login off and on again.")
     return LoginResponse(**_login_payload(user, tokens))
