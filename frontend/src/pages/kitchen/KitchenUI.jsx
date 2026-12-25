@@ -72,9 +72,24 @@ export function OfflineBanner() {
 }
 
 /** A dish's photo when it has one, else its food icon. */
-export function dishVisual(d, size = 'w-16 h-16') {
+// Cut-out pictures (transparent background) for the Indian starter dishes: public/dishes/<name>.png.
+// Matched on the dish name without the "(2 pcs)" part, so "Idli (2 pcs)" and "Idli" both find idli.png.
+const DISH_PICTURES = new Set(['butter-chicken', 'butter-naan', 'chicken-biryani', 'chole-bhature', 'dal-makhani',
+  'gulab-jamun', 'idli', 'masala-chai', 'masala-dosa', 'medu-vada', 'paneer-butter-masala', 'samosa', 'sweet-lassi',
+  'tandoori-roti', 'veg-biryani', 'veg-thali', 'mysore-masala-dosa']);
+const pictureSlug = (name) => String(name || '').toLowerCase().split('(')[0].trim()
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+export function dishPicture(name) {
+  const s = pictureSlug(name);
+  return DISH_PICTURES.has(s) ? `/dishes/${s}.png` : null;
+}
+
+export function dishVisual(d, size = 'w-20 h-20 sm:w-24 sm:h-24') {
   const name = d?.dish_name || d?.name;
   if (d?.photo_url) return <img src={`${BASE_URL}${d.photo_url}`} alt="" loading="lazy" className={`${size} rounded-2xl object-cover`} />;
+  const pic = dishPicture(name);
+  if (pic) return <img src={pic} alt="" loading="lazy" draggable={false} className={`${size} object-contain drop-shadow-sm`} />;
   return dishIcon(name, d?.category);
 }
 

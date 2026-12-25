@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { cachedGet, sendOrQueue } from '../../utils/offline';
 import { useT } from '../../i18n/LanguageContext';
-import { dishIcon, ingredientIcon } from '../../utils/foodIcons';
+import { ingredientIcon } from '../../utils/foodIcons';
 import { getMarket, toLbs, weightUnit } from '../../utils/market';
 import ScanWaste from './ScanWaste';
 import { EmptyNote, KitchenScreen, dishVisual, Question, Result, SaveButton, Stepper, StorePicker, Tile, TileGrid, useKitchenLocation } from './KitchenUI';
@@ -85,7 +85,7 @@ export default function ThrownAway() {
         </>)}
       </>) : (<>
         <div className="flex items-center gap-3 rounded-3xl bg-white border-2 border-red-200 p-3">
-          <span className="text-5xl" aria-hidden>{item.kind === 'dish' ? (item.photo_url ? dishVisual(item) : dishIcon(item.name)) : ingredientIcon(item.name)}</span>
+          <span className="text-5xl" aria-hidden>{item.kind === 'dish' ? dishVisual(item) : ingredientIcon(item.name)}</span>
           <p className="flex-1 text-xl font-black">{item.name}</p>
           <button type="button" onClick={() => setItem(null)} className="rounded-2xl border-2 border-stone-200 px-4 min-h-[52px] font-bold">{t('cancel')}</button>
         </div>
